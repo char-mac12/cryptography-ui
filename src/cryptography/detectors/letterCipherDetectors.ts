@@ -8,7 +8,7 @@ import { calculateChiSquared } from "../analysis/chiSquared";
 import { calculateIndexOfCoincidence } from "../analysis/indexOfCoincidence";
 import { friedmanTest, likelyKeyLengthFromColumns, splitIntoColumns } from "../analysis/friedman";
 import { kasiskiReport } from "../analysis/kasiski";
-import { applyFrequencySubstitution } from "../analysis/characterFrequency";
+import { solveSubstitution } from "../solvers/substitutionSolver";
 import { normaliseText } from "../utils/textNormaliser";
 import { LETTERS } from "../utils/alphabet";
 import type { CipherPrediction } from "./types";
@@ -294,17 +294,26 @@ export function detectSubstitution(profile: LetterProfile): CipherPrediction | n
         return null;
     }
 
+    const solution = solveSubstitution(profile.text);
+    const solvedScore = calculateEnglishScore(solution.plaintext);
+    const solved = solvedScore >= READABLE_SCORE;
+
     return {
         id: "substitution",
         cipher: "Simple Substitution Cipher",
-        confidence: 40,
+        // Unsolved, it's still a plausible guess; solved, it's as sure as the decryption reads.
+        confidence: solved ? confidenceFromScore(solvedScore) : 40,
         reasons: [
             `Index of coincidence ${profile.ic.toFixed(3)} fits a single alphabet, but the letters aren't English`,
-            "No Caesar, Atbash or Affine key fits, so the alphabet may be scrambled with a keyword",
-            "The decryption shown is a first guess from frequency ranks, not a solution",
+            "No Caesar, Atbash or Affine key fits, so the alphabet is probably scrambled",
+            solved
+                ? "Solved by hill climbing: swapping key letters until the text scores as English"
+                : "Hill climbing didn't find readable English, so the decryption shown is the best attempt",
+            ...(profile.letterCount < 100 ? ["Short texts can solve with a few letters wrong; more ciphertext helps"] : []),
         ],
-        decryption: applyFrequencySubstitution(profile.text),
-        key: "frequency guess",
+        solved,
+        decryption: solution.plaintext,
+        keyMapping: solution.key,
         analysisIds: ["frequency-analysis", "n-gram-analysis"],
     };
 }

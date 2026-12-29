@@ -25,3 +25,22 @@ export function quadgramLogProbability(gram: string): number | undefined {
     const code = CODES.charCodeAt(index);
     return code === ABSENT ? undefined : LOW + (code - FIRST_LEVEL) * STEP;
 }
+
+let scoreTable: Float32Array | undefined;
+
+/**
+ * Every quadgram's log10 probability in one array, indexed by
+ * a*26^3 + b*26^2 + c*26 + d (letters as 0-25), with `floor` for quadgrams
+ * English never uses. Built once on first use, for fast inner loops such as
+ * the substitution solver.
+ */
+export function quadgramScoreTable(floor = -6): Float32Array {
+    if (scoreTable) return scoreTable;
+
+    scoreTable = new Float32Array(CODES.length);
+    for (let index = 0; index < CODES.length; index++) {
+        const code = CODES.charCodeAt(index);
+        scoreTable[index] = code === ABSENT ? floor : LOW + (code - FIRST_LEVEL) * STEP;
+    }
+    return scoreTable;
+}

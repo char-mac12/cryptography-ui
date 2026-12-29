@@ -192,3 +192,42 @@
     background: var(--accent-primary);
     color: var(--bg-card);
 }
+
+.prediction-mapping {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 0.75rem 0;
+    font-size: 0.8rem;
+}
+
+.prediction-mapping th {
+    padding-right: 0.75rem;
+    color: var(--text-muted);
+    font-weight: normal;
+    text-align: left;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.prediction-mapping td {
+    min-width: 1.3rem;
+    padding: 0.2rem 0.15rem;
+    border: 1px solid var(--border-default);
+    text-align: center;
+}
+
+.prediction-mapping tr:first-child td {
+    color: var(--text-muted);
+}
+
+.prediction-mapping tr:last-child td {
+    color: var(--accent-primary);
+}
+
+.detector-pending {
+    margin: 0.5rem 0;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
