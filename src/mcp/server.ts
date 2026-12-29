@@ -14,7 +14,7 @@ const encodingList = Object.entries(ENCODINGS).map(([id, spec]) => `- ${id}: ${s
 
 const cipherParams = {
     key: z.string().optional().describe("Keyword or key (Vigenère, Beaufort, Autokey, keyword-substitution, columnar, Playfair, Four-square first key, Bifid, Hill, ADFGVX transposition keyword)."),
-    key2: z.string().optional().describe("Second key: Four-square's second keyword, or ADFGVX's 36-character square."),
+    key2: z.string().optional().describe("Second key: Four-square's or double transposition's second keyword, ADFGVX's 36-character square, or the straddling checkerboard's number to add."),
     shift: z.number().int().min(0).max(25).optional().describe("Caesar shift."),
     a: z.number().int().optional().describe("Affine multiplier (coprime with 26)."),
     b: z.number().int().min(0).max(25).optional().describe("Affine offset."),

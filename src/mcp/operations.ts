@@ -34,6 +34,9 @@ import { base32ToText, textToBase32 } from "../cryptography/encodings/base32";
 import { textToUrlEncoding, urlEncodingToText } from "../cryptography/encodings/urlEncoding";
 import { baudotToText, textToBaudot } from "../cryptography/encodings/baudot";
 import { multiTapToText, textToMultiTap } from "../cryptography/encodings/phoneKeypad";
+import { decryptRunningKey, encryptRunningKey } from "../cryptography/ciphers/runningKey";
+import { decryptDoubleTransposition, encryptDoubleTransposition } from "../cryptography/ciphers/doubleTransposition";
+import { buildCheckerboard, decryptCheckerboard, encryptCheckerboard } from "../cryptography/ciphers/straddlingCheckerboard";
 import { analyseText } from "../cryptography/analysis/analyser";
 import { quadgramScore } from "../cryptography/analysis/quadgramScore";
 import { kasiskiReport } from "../cryptography/analysis/kasiski";
@@ -153,6 +156,21 @@ export const CIPHERS = {
         description: 'Columnar transposition: write in rows under "key", read columns in its alphabetical order (irregular grid, no padding).',
         encrypt: (text, p) => encryptColumnar(text, need(p.key, "key", "Columnar")),
         decrypt: (text, p) => decryptColumnar(text, need(p.key, "key", "Columnar")),
+    },
+    "running-key": {
+        description: 'Vigenère keyed by a long passage: "key" is the passage text (letters past its end are left unchanged).',
+        encrypt: (text, p) => encryptRunningKey(text, need(p.key, "key", "Running key")),
+        decrypt: (text, p) => decryptRunningKey(text, need(p.key, "key", "Running key")),
+    },
+    "double-transposition": {
+        description: 'Columnar transposition with "key", then again with "key2".',
+        encrypt: (text, p) => encryptDoubleTransposition(text, need(p.key, "key", "Double transposition"), need(p.key2, "key2", "Double transposition")),
+        decrypt: (text, p) => decryptDoubleTransposition(text, need(p.key, "key", "Double transposition"), need(p.key2, "key2", "Double transposition")),
+    },
+    "straddling-checkerboard": {
+        description: 'Letters to digits: top row from "key" (default ETAONRIS) with blanks at 2 and 6; optional "key2" is a number added digit by digit without carrying.',
+        encrypt: (text, p) => encryptCheckerboard(text, buildCheckerboard(p.key || undefined), p.key2 ?? ""),
+        decrypt: (text, p) => decryptCheckerboard(text, buildCheckerboard(p.key || undefined), p.key2 ?? ""),
     },
     playfair: {
         description: 'Digraph cipher on a 5×5 square from "key" (J merged into I; doubled letters split with X).',

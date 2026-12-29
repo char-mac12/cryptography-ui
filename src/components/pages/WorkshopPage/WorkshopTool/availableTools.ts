@@ -39,6 +39,9 @@ export const AVAILABLE_TOOL_IDS = [
     "url-encoding",
     "baudot",
     "phone-keypad",
+    "running-key",
+    "double-transposition",
+    "straddling-checkerboard",
 ] as const;
 
 export type AvailableToolId = (typeof AVAILABLE_TOOL_IDS)[number];
