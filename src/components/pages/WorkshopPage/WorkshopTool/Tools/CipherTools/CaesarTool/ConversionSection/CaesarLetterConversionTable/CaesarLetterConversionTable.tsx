@@ -52,7 +52,7 @@ function CaesarLetterConversionTable({
     });
 
     return (
-        <table className="letter-conversion-table">
+        <table className="letter-conversion-table" tabIndex={0} aria-label="Letter conversions (scrolls sideways on small screens)">
             <thead>
                 <tr>
                     <th>{mode === 'encrypt' ? 'Plain' : 'Cipher'}</th>
