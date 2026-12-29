@@ -30,6 +30,6 @@
 }
 
 .atbash-table td {
-    background-color: var(--background-secondary);
+    background-color: var(--bg-card);
     color: var(--text-muted);
 }

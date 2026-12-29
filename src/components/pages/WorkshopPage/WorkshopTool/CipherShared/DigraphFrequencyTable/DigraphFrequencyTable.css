@@ -24,7 +24,7 @@
 }
 
 .digraph-frequency-table td:nth-child(2) {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     color: var(--accent-primary);
     letter-spacing: 0.15em;
 }

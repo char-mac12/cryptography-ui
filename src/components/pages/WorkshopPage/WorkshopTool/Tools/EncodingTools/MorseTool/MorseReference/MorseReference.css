@@ -26,8 +26,7 @@
     padding: 12px;
     border-radius: 8px;
 
-    background-color: var(--panel-background);
-    border: 1px solid var(--border-color);
+    /* Deliberately plain: no card background or border, so the grid stays uncluttered. */
 
     gap: 6px;
 }
@@ -41,5 +40,5 @@
 .morse-entry span {
     font-family: monospace;
     letter-spacing: 2px;
-    color: var(--secondary-text);
+    color: var(--text-muted);
 }

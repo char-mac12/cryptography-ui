@@ -14,7 +14,7 @@
 
     padding: 0.75rem 1rem;
 
-    background: var(--background-secondary);
+    background: var(--bg-card);
     border: 1px solid var(--border-default);
     border-radius: 0.5rem;
 }
@@ -60,7 +60,7 @@
     width: 70px;
     height: 70px;
 
-    background: var(--background-secondary);
+    background: var(--bg-card);
 
     border: 1px solid var(--border-default);
     border-radius: 50%;
@@ -85,6 +85,6 @@
 
 
 .morse-node.root {
-    background: var(--accent);
+    background: var(--accent-primary);
     color: white;
 }

@@ -17,7 +17,7 @@
 .cipher-parameter select {
     padding: 0.5rem 0.7rem;
 
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 0.8rem;
     color: var(--accent-primary);
 
@@ -43,6 +43,6 @@
 }
 
 .cipher-parameter select option {
-    background-color: var(--background-primary);
-    color: var(--text-primary);
+    background-color: var(--bg-main);
+    color: var(--text-body);
 }
