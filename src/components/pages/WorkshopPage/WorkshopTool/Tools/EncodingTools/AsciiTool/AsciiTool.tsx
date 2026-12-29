@@ -18,6 +18,7 @@ function AsciiTool() {
     useHandoff("ascii", handoff => {
         setMode("decode");
         setInput(handoff.text);
+        if (handoff.params?.format === "hex" || handoff.params?.format === "decimal") setFormat(handoff.params.format);
     });
 
     const output = mode === 'encode' ? textToAscii(input, format) : asciiToText(input, format);

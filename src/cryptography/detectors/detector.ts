@@ -5,6 +5,9 @@ import {
     detectGridCoordinates,
     detectMorse,
     detectNatoPhonetic,
+    detectAscii,
+    detectSemaphore,
+    detectBookCipher,
 } from "./encodingDetectors";
 import {
     detectAffine,
@@ -47,6 +50,9 @@ export function detectCipher(text: string): DetectionResult {
         detectNatoPhonetic(trimmed),
         detectBase64(trimmed),
         ...detectGridCoordinates(trimmed),
+        ...detectAscii(trimmed),
+        detectSemaphore(trimmed),
+        detectBookCipher(trimmed),
     ].filter(isPrediction);
 
     const profile = profileLetters(trimmed);
