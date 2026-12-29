@@ -19,12 +19,10 @@ afterEach(() => {
 })
 
 describe('light theme', () => {
-    it('defines every colour the dark theme does, in both places it applies', () => {
+    it('defines every colour the dark theme does', () => {
         const dark = [...variablesIn(':root')].filter(name => !name.startsWith('--font'))
         const light = variablesIn(':root[data-theme="light"]')
-        const system = variablesIn(':root:not([data-theme])')
         expect(dark.filter(name => !light.has(name))).toEqual([])
-        expect(dark.filter(name => !system.has(name))).toEqual([])
     })
 
     it('stylesheets use variables, not fixed colours, apart from illustrations', () => {
@@ -55,11 +53,16 @@ describe('light theme', () => {
         expect(readTheme()).toBe('dark')
     })
 
-    it('starts in light when the system prefers it and nothing is saved', () => {
+    it('starts dark when nothing is saved, even if the device prefers light', () => {
         vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('light'), addEventListener() {}, removeEventListener() {} }))
         render(<ThemeToggle />)
-        expect(screen.getByRole('button', { name: 'Light theme' })).toHaveAttribute('aria-pressed', 'true')
-        expect(document.documentElement).not.toHaveAttribute('data-theme')
+        expect(readTheme()).toBe('dark')
+        expect(screen.getByRole('button', { name: 'Light theme' })).toHaveAttribute('aria-pressed', 'false')
+    })
+
+    it('the stylesheet no longer follows the device setting', () => {
+        const all = globSync('src/**/*.css').map(path => readFileSync(path, 'utf8')).join('\n')
+        expect(all).not.toContain('prefers-color-scheme')
     })
 })
 
