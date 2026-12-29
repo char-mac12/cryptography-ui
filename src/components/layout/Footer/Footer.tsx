@@ -45,8 +45,8 @@ function Footer() {
                         Puzzles
                     </Link>
                     <p></p>
-                    <Link to="/reference">
-                        Reference
+                    <Link to="/learn">
+                        Learn
                     </Link>
                 </div>
                 <div className="about-section">

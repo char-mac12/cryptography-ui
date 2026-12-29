@@ -2,6 +2,10 @@
 
 All notable changes to the Cryptography Guide. The version is shown in the site footer.
 
+## Unreleased
+
+- **Learn:** learning paths, guided lessons that walk through breaking a cipher with the site's tools, checking an answer at each step. Three to start: *Your first codebreak* (Caesar), *Shuffled, not substituted* (transposition) and *Beyond one alphabet* (Vigenère). The Reference tab is now Learn, with the reference pages below the paths; old `#/reference` links still work.
+
 ## 1.0.0 (2026-12-29)
 
 First release: every tool in the catalog is usable.

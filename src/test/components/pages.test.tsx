@@ -3,6 +3,7 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import App from '../../App'
 import { catalog } from '../../data/catalog'
 import { analyses } from '../../data/analysis'
+import { LEARNING_PATHS } from '../../data/lessons'
 import { isToolAvailable } from '../../components/pages/WorkshopPage/WorkshopTool/availableTools'
 
 const routes = [
@@ -10,7 +11,8 @@ const routes = [
     ...catalog.map(tool => `/workshop/${tool.id}`),
     ...analyses.map(analysis => `/analysis/${analysis.id}`),
     '/detector',
-    '/reference',
+    '/learn',
+    ...LEARNING_PATHS.map(path => `/learn/${path.id}`),
     '/reference/timeline',
     '/reference/definitions',
     '/reference/tables',
@@ -64,11 +66,17 @@ describe('navigation', () => {
     })
 })
 
-describe('reference navigation', () => {
-    it('highlights the Reference tab on reference subpages', async () => {
-        renderAt('/reference/timeline')
+describe('learn navigation', () => {
+    it.each(['/reference/timeline', '/learn/first-codebreak'])('highlights the Learn tab on %s', path => {
+        renderAt(path)
 
         const nav = within(screen.getByRole('navigation', { name: 'Main' }))
-        expect(nav.getByRole('link', { name: /Reference/ })).toHaveClass('selected')
+        expect(nav.getByRole('link', { name: /Learn/ })).toHaveClass('selected')
+    })
+
+    it('sends old Reference links to Learn', async () => {
+        renderAt('/reference')
+        expect(await screen.findByRole('heading', { name: 'Learn', level: 1 })).toBeInTheDocument()
+        expect(window.location.hash).toBe('#/learn')
     })
 })

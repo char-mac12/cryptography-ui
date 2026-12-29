@@ -6,7 +6,7 @@ const PAGES = [
     '/catalog', '/workshop/caesar', '/workshop/vigenere', '/workshop/playfair', '/workshop/enigma',
     '/workshop/morse', '/workshop/autokey', '/workshop/beaufort', '/workshop/keyword-substitution', '/workshop/scytale', '/workshop/hill', '/workshop/bifid', '/workshop/four-square', '/workshop/adfgvx', '/workshop/pigpen', '/workshop/semaphore', '/workshop/rail-fence',
     '/analysis/overview', '/analysis/frequency-analysis', '/analysis/index-of-coincidence',
-    '/analysis/kasiski-examination', '/detector', '/puzzles', '/puzzles/first-steps', '/reference', '/reference/timeline',
+    '/analysis/kasiski-examination', '/detector', '/puzzles', '/puzzles/first-steps', '/learn', '/learn/first-codebreak', '/learn/beyond-one-alphabet', '/reference/timeline',
     '/reference/glossary', '/reference/tables', '/reference/modern/one-time-pad', '/reference/modern/diffie-hellman', '/reference/modern/rsa', '/reference/modern/hashing',
 ]
 

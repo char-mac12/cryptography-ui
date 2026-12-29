@@ -41,10 +41,11 @@ function NavBar() {
             />
 
             <NavItem
-                title="Reference"
-                description="Learn about cryptography"
-                path="/reference"
-                matchPath="/reference/*"
+                title="Learn"
+                description="Guided lessons and reference"
+                path="/learn"
+                matchPath={["/learn/*", "/reference/*"]}
+                rememberLast
             />
         </nav>
     )

@@ -58,9 +58,9 @@ Coded messages to crack, from beginner to advanced, plus a new daily puzzle. The
 
 <p align="center"><img src="docs/images/puzzles.png" alt="The Puzzles page: today's puzzle and the beginner puzzles" width="80%"></p>
 
-### 📚 Reference
+### 🎓 Learn: guided paths and reference
 
-A timeline of cryptography through history, a glossary, and English letter-frequency tables.
+Step-by-step learning paths walk you through breaking real ciphers with the site's own tools: your first Caesar codebreak, spotting and breaking transposition ciphers, and taking apart the Vigenère cipher. Each step explains one idea, opens the right tool with the message loaded, and checks your answer. Alongside them: a timeline of cryptography through history, a glossary, and English letter-frequency tables.
 
 ## A quick taste
 

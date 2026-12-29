@@ -16,7 +16,8 @@ import { lazyPage, schedulePagePreload } from './components/pages/Shared/lazyPag
 const WorkshopPage = lazyPage(() => import('./components/pages/WorkshopPage/WorkshopPage'))
 const AnalysisPage = lazyPage(() => import('./components/pages/AnalysisPage/AnalysisPage'))
 const DetectorPage = lazyPage(() => import('./components/pages/DetectorPage/DetectorPage'))
-const ReferencePage = lazyPage(() => import('./components/pages/ReferencePage/ReferencePage'))
+const LearnPage = lazyPage(() => import('./components/pages/LearnPage/LearnPage'))
+const LessonPage = lazyPage(() => import('./components/pages/LearnPage/LessonPage'))
 const TimelinePage = lazyPage(() => import('./components/pages/ReferencePage/TimelinePage/TimelinePage'))
 const DefinitionsPage = lazyPage(() => import('./components/pages/ReferencePage/DefinitionsPage/DefinitionsPage'))
 const TablesPage = lazyPage(() => import('./components/pages/ReferencePage/TablesPage/TablesPage'))
@@ -105,7 +106,9 @@ function App() {
 
                             <Route path="/puzzles" element={<PuzzlesPage />} />
                             <Route path="/puzzles/:puzzleId" element={<PuzzlePage />} />
-                            <Route path="/reference" element={<ReferencePage />} />
+                            <Route path="/learn" element={<LearnPage />} />
+                            <Route path="/learn/:pathId" element={<LessonPage />} />
+                            <Route path="/reference" element={<Navigate to="/learn" replace />} />
                             <Route path="/reference/timeline" element={<TimelinePage />} />
                             <Route path="/reference/definitions" element={<DefinitionsPage />} />
                             <Route path="/reference/tables" element={<TablesPage />} />
