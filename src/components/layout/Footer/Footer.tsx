@@ -47,7 +47,7 @@ function Footer() {
             <div className="footer-bottom">
                 <p>2026 Cryptography Guide</p>
                 <p>MIT License</p>
-                <p>v0.0.0</p>
+                <p>v{__APP_VERSION__}</p>
             </div>
         </footer>
     )
