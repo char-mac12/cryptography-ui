@@ -66,7 +66,15 @@ test.describe('main navigation on phones', () => {
                 expect(Math.abs(box.width - boxes[0].width)).toBeLessThanOrEqual(1)
                 expect(Math.abs(box.height - boxes[0].height)).toBeLessThanOrEqual(1)
             }
-            expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+            const overflow = await page.evaluate(limit => ({
+                width: document.documentElement.scrollWidth,
+                // Name anything sticking out, so a failure says what to fix.
+                culprits: [...document.querySelectorAll('body *')]
+                    .filter(element => element.getBoundingClientRect().right > limit + 0.5)
+                    .slice(-3)
+                    .map(element => `${element.tagName.toLowerCase()}.${String(element.className).split(' ')[0]} "${(element.textContent ?? '').trim().slice(0, 30)}"`),
+            }), width)
+            expect(overflow.width, overflow.culprits.join(', ')).toBeLessThanOrEqual(width)
         })
     }
 })
