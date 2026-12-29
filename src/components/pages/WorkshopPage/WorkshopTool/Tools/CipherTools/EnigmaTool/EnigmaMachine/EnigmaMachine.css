@@ -1,0 +1,242 @@
+.enigma-machine {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+}
+
+/* Rotor windows */
+.enigma-drums {
+    display: flex;
+    gap: 1rem;
+}
+
+.enigma-drum {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.enigma-drum-label {
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.enigma-drum-face {
+    width: 3rem;
+    height: 5.4rem;
+    overflow: hidden;
+    background: linear-gradient(var(--bg-main), var(--bg-card) 35%, var(--bg-card) 65%, var(--bg-main));
+    border: 1px solid var(--border-default);
+}
+
+.enigma-drum.stepped .enigma-drum-face {
+    border-color: var(--accent-primary);
+}
+
+.enigma-drum-strip {
+    display: flex;
+    flex-direction: column;
+}
+
+.enigma-drum-strip span {
+    height: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+}
+
+.enigma-drum-strip .enigma-drum-window {
+    color: var(--text-heading);
+    font-size: 1.3rem;
+    font-weight: 700;
+    border-top: 1px solid var(--border-default);
+    border-bottom: 1px solid var(--border-default);
+}
+
+.enigma-drum.stepped .enigma-drum-strip {
+    animation: enigma-roll 0.3s ease-out;
+}
+
+@keyframes enigma-roll {
+    from { transform: translateY(1.8rem); }
+    to { transform: translateY(0); }
+}
+
+.enigma-step-note {
+    margin: 0;
+    min-height: 1.3rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.enigma-step-note strong {
+    color: var(--accent-primary);
+}
+
+/* Wiring diagram */
+.enigma-diagram-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.enigma-diagram {
+    display: block;
+    width: 100%;
+    min-width: 480px;
+    max-width: 620px;
+    height: auto;
+    margin: 0 auto;
+}
+
+.enigma-stage-label {
+    fill: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-anchor: middle;
+    text-transform: uppercase;
+}
+
+.enigma-stage-line {
+    stroke: var(--border-default);
+    stroke-width: 2;
+}
+
+.enigma-stage-letter {
+    fill: var(--text-muted);
+    fill-opacity: 0.55;
+    font-family: var(--font-body);
+    font-size: 9px;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+.enigma-stage-letter.on {
+    fill: var(--text-heading);
+    fill-opacity: 1;
+    font-weight: 700;
+}
+
+.enigma-wire {
+    fill: none;
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.enigma-wire.forward {
+    stroke: var(--accent-primary);
+}
+
+.enigma-wire.back {
+    stroke: var(--text-heading);
+    stroke-dasharray: 5 3;
+}
+
+/* Lampboard and keyboard */
+.enigma-boards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.enigma-lampboard,
+.enigma-keyboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.enigma-board-label {
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.enigma-board-row {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.enigma-lamp,
+.enigma-key {
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+}
+
+.enigma-lamp {
+    background: var(--bg-main);
+    border: 1px solid var(--border-default);
+    color: var(--text-muted);
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.enigma-lamp.lit {
+    background: #f2c86b;
+    border-color: #f2c86b;
+    color: #1b1610;
+    font-weight: 700;
+    box-shadow: 0 0 14px rgba(242, 200, 107, 0.7);
+}
+
+.enigma-key {
+    padding: 0;
+    background: var(--bg-card);
+    border: 2px solid var(--border-default);
+    color: var(--text-body);
+    cursor: pointer;
+}
+
+.enigma-key:hover {
+    border-color: var(--accent-primary);
+}
+
+.enigma-key.pressed {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+@media (max-width: 420px) {
+    .enigma-lamp,
+    .enigma-key {
+        width: 1.85rem;
+        height: 1.85rem;
+    }
+
+    .enigma-board-label {
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.enigma-board-row {
+        gap: 0.2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .enigma-drum.stepped .enigma-drum-strip {
+        animation: none;
+    }
+
+    .enigma-lamp {
+        transition: none;
+    }
+}
