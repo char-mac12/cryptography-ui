@@ -34,6 +34,9 @@ import Base32Tool from './Tools/EncodingTools/Base32Tool/Base32Tool';
 import UrlEncodingTool from './Tools/EncodingTools/UrlEncodingTool/UrlEncodingTool';
 import BaudotTool from './Tools/EncodingTools/BaudotTool/BaudotTool';
 import PhoneKeypadTool from './Tools/EncodingTools/PhoneKeypadTool/PhoneKeypadTool';
+import RunningKeyTool from './Tools/CipherTools/RunningKeyTool/RunningKeyTool';
+import DoubleTranspositionTool from './Tools/CipherTools/DoubleTranspositionTool/DoubleTranspositionTool';
+import StraddlingCheckerboardTool from './Tools/CipherTools/StraddlingCheckerboardTool/StraddlingCheckerboardTool';
 
 // The component for each tool in availableTools.ts. The Record type makes a
 // tool listed there without a component (or vice versa) a compile error.
@@ -72,4 +75,7 @@ export const toolComponents: Record<AvailableToolId, ComponentType> = {
     "url-encoding": UrlEncodingTool,
     "baudot": BaudotTool,
     "phone-keypad": PhoneKeypadTool,
+    "running-key": RunningKeyTool,
+    "double-transposition": DoubleTranspositionTool,
+    "straddling-checkerboard": StraddlingCheckerboardTool,
 };
