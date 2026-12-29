@@ -94,46 +94,6 @@
   --chart-expected: #3d44b0;
 }
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    color-scheme: light;
-
-    --bg-main: #f4ecd8;
-    --bg-header: #efe5cc;
-    --bg-card: #fbf6e9;
-    --bg-raised: #e9dcbd;
-    --bg-panel: #ece0c2;
-    --row-stripe: rgba(60, 40, 10, 0.04);
-
-    --text-heading: #2b2012;
-    --text-body: #3d3020;
-    --text-muted: #5f4f35;
-    --text-faint: #6a5739;
-
-    --accent-primary: #7a5a1e;
-    --accent-hover: #5c420f;
-    --accent-dim: #b8995c;
-    --accent-text-dim: #6f4f15;
-
-    --status-success: #256943;
-    --success-text: #1f6b43;
-    --status-error: #a32a2a;
-    --error-accent: #b0503a;
-    --error-text: #9c3f28;
-    --error-muted: #9c3f28;
-    --error-border: #d9b3a4;
-    --error-bg: #f6e3da;
-    --neutral-bg: #ebe4d2;
-    --neutral-border: #cfc3a6;
-
-    --border-default: rgba(110, 80, 30, 0.25);
-    --border-subtle: #ddd0b0;
-    --border-strong: #c9b68c;
-
-    --chart-observed: #a57a2a;
-    --chart-expected: #3d44b0;
-  }
-}
 
 
 * {

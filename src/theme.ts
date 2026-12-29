@@ -1,30 +1,27 @@
 /**
- * The colour theme. "system" follows the device's light/dark setting; the
- * stylesheet does that when <html> has no data-theme attribute.
+ * The colour theme. Dark unless the reader has switched to light; the
+ * stylesheet shows dark when <html> has no data-theme attribute.
  */
-export type ThemeChoice = 'light' | 'dark' | 'system'
+export type ThemeChoice = 'light' | 'dark'
 
 export const THEME_STORAGE_KEY = 'cryptography-guide:theme'
 
 export function readTheme(): ThemeChoice {
     try {
-        const saved = localStorage.getItem(THEME_STORAGE_KEY)
-        if (saved === 'light' || saved === 'dark') return saved
+        if (localStorage.getItem(THEME_STORAGE_KEY) === 'light') return 'light'
     } catch {
-        // Storage unavailable: follow the system.
+        // Storage unavailable: use the default.
     }
-    return 'system'
+    return 'dark'
 }
 
 export function applyTheme(choice: ThemeChoice) {
-    if (choice === 'system') document.documentElement.removeAttribute('data-theme')
-    else document.documentElement.setAttribute('data-theme', choice)
+    document.documentElement.setAttribute('data-theme', choice)
 }
 
 export function saveTheme(choice: ThemeChoice) {
     try {
-        if (choice === 'system') localStorage.removeItem(THEME_STORAGE_KEY)
-        else localStorage.setItem(THEME_STORAGE_KEY, choice)
+        localStorage.setItem(THEME_STORAGE_KEY, choice)
     } catch {
         // Not saved, but still applied for this visit.
     }
@@ -33,6 +30,5 @@ export function saveTheme(choice: ThemeChoice) {
 
 /** Whether the page is currently showing the light theme. */
 export function isLightNow(choice: ThemeChoice): boolean {
-    if (choice !== 'system') return choice === 'light'
-    return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: light)').matches
+    return choice === 'light'
 }
