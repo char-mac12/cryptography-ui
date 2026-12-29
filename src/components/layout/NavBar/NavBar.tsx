@@ -33,6 +33,13 @@ function NavBar() {
             />
 
             <NavItem
+                title="Puzzles"
+                description="Crack messages with hints"
+                path="/puzzles"
+                matchPath="/puzzles/*"
+            />
+
+            <NavItem
                 title="Reference"
                 description="Learn about cryptography"
                 path="/reference"
