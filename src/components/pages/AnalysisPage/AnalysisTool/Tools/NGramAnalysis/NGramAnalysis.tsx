@@ -9,6 +9,7 @@ import BarChart from '../Shared/BarChart/BarChart';
 import DataTable from '../Shared/DataTable/DataTable';
 import { nGramFrequencies } from '../../../../../../cryptography/analysis/nGrams';
 import { normaliseText } from '../../../../../../cryptography/utils/textNormaliser';
+import { COMMON_ENGLISH_NGRAMS } from '../../../../../../data/englishNgrams';
 import '../Shared/analysisLayout.css';
 
 const SIZE_LABELS: Record<string, string> = {
@@ -18,12 +19,7 @@ const SIZE_LABELS: Record<string, string> = {
     "4": "Quadgrams (4)",
 };
 
-const COMMON_ENGLISH: Record<string, string> = {
-    "1": "E T A O I N S H R D",
-    "2": "TH HE IN ER AN RE ND AT ON NT",
-    "3": "THE AND ING HER ERE ENT THA NTH WAS ETH",
-    "4": "TION NTHE THER THAT OFTH FTHE THES WITH INTH ATIO",
-};
+const COMMON_ENGLISH = COMMON_ENGLISH_NGRAMS;
 
 const CHART_LIMIT = 15;
 

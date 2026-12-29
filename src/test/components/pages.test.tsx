@@ -38,7 +38,7 @@ describe('every route renders without crashing', () => {
         await waitFor(() => expect(screen.queryByText('Loading…')).not.toBeInTheDocument(), { timeout: 5000 })
         expect(within(screen.getByRole('main')).getAllByRole('heading').length).toBeGreaterThan(0)
         expect(screen.queryByRole('alert')).not.toBeInTheDocument()
-        expect(screen.getByRole('navigation')).toBeInTheDocument()
+        expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
         expect(console.error).not.toHaveBeenCalled()
     })
 })
@@ -58,8 +58,17 @@ describe('navigation', () => {
     it('highlights the Analysis tab on every analysis page', () => {
         renderAt('/analysis/entropy')
 
-        const nav = within(screen.getByRole('navigation'))
+        const nav = within(screen.getByRole('navigation', { name: 'Main' }))
         expect(nav.getByRole('link', { name: /Analysis/ })).toHaveClass('selected')
         expect(nav.getByRole('link', { name: /Workshop/ })).not.toHaveClass('selected')
+    })
+})
+
+describe('reference navigation', () => {
+    it('highlights the Reference tab on reference subpages', async () => {
+        renderAt('/reference/timeline')
+
+        const nav = within(screen.getByRole('navigation', { name: 'Main' }))
+        expect(nav.getByRole('link', { name: /Reference/ })).toHaveClass('selected')
     })
 })

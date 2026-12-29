@@ -1,0 +1,50 @@
+export interface Definition {
+    term: string;
+    definition: string;
+    /** Related workshop tool or analysis page: "/workshop/caesar", "/analysis/entropy"... */
+    link?: { label: string; path: string };
+}
+
+export const DEFINITIONS: Definition[] = [
+    { term: "Plaintext", definition: "The original, readable message before it is encrypted." },
+    { term: "Ciphertext", definition: "The scrambled message produced by encryption. Without the key it should look meaningless." },
+    { term: "Cipher", definition: "A method that transforms individual letters or bits according to a key, such as shifting each letter three places. Compare with a code." },
+    { term: "Code", definition: "A system that replaces whole words or phrases with other words, numbers or symbols, usually listed in a codebook." },
+    { term: "Encoding", definition: "Turning information into another form for transmission or storage, such as Morse, ASCII or Base64. Encodings use no key, so they provide no secrecy.", link: { label: "Base64", path: "/workshop/base64" } },
+    { term: "Key", definition: "The secret setting that controls a cipher, such as a shift number, a keyword or a set of rotor positions." },
+    { term: "Keyspace", definition: "The number of possible keys. A Caesar cipher has 25; a simple substitution cipher has about 4 × 10²⁶." },
+    { term: "Encryption", definition: "Turning plaintext into ciphertext using a cipher and a key." },
+    { term: "Decryption", definition: "Turning ciphertext back into plaintext with the correct key." },
+    { term: "Cryptography", definition: "The practice of designing systems that keep information secret or authentic." },
+    { term: "Cryptanalysis", definition: "The study of breaking ciphers without being given the key." },
+    { term: "Cryptology", definition: "The field covering both cryptography and cryptanalysis." },
+    { term: "Substitution cipher", definition: "A cipher that replaces each letter with another letter or symbol while keeping the order of the message.", link: { label: "Atbash", path: "/workshop/atbash" } },
+    { term: "Monoalphabetic cipher", definition: "A substitution cipher that uses a single fixed replacement alphabet, so each plaintext letter always becomes the same ciphertext letter. Vulnerable to frequency analysis.", link: { label: "Caesar", path: "/workshop/caesar" } },
+    { term: "Polyalphabetic cipher", definition: "A substitution cipher that switches between several alphabets during the message, so the same letter can be encrypted differently each time.", link: { label: "Vigenère", path: "/workshop/vigenere" } },
+    { term: "Transposition cipher", definition: "A cipher that keeps the letters unchanged but rearranges their order.", link: { label: "Columnar transposition", path: "/workshop/columnar-transposition" } },
+    { term: "Homophonic cipher", definition: "A substitution cipher in which common letters have several possible replacements, flattening the letter frequencies.", link: { label: "Book cipher", path: "/workshop/book-cipher" } },
+    { term: "Digraph cipher", definition: "A cipher that encrypts letters in pairs rather than one at a time, which hides single-letter frequencies.", link: { label: "Playfair", path: "/workshop/playfair" } },
+    { term: "Nomenclator", definition: "A historical system mixing a cipher alphabet with code symbols for common names and words. Used across Europe from the Renaissance to the 1800s." },
+    { term: "N-gram", definition: "A sequence of n consecutive letters: a bigram (or digraph) is two letters, a trigram three and a quadgram four.", link: { label: "N-gram analysis", path: "/analysis/n-gram-analysis" } },
+    { term: "Quadgram score", definition: "A measure of how English a text looks, based on how often its four-letter sequences appear in English. Used to rank candidate decryptions automatically.", link: { label: "Quadgram score", path: "/analysis/quadgram-score" } },
+    { term: "Frequency analysis", definition: "Breaking a cipher by comparing how often each ciphertext letter appears with the known letter frequencies of the language.", link: { label: "Frequency analysis", path: "/analysis/frequency-analysis" } },
+    { term: "Index of coincidence", definition: "The probability that two randomly chosen letters of a text are the same. About 0.067 for English and 0.038 for random letters, so it reveals whether one alphabet or several were used.", link: { label: "Index of coincidence", path: "/analysis/index-of-coincidence" } },
+    { term: "Chi-squared statistic", definition: "A number measuring how far observed letter counts are from the expected English counts. Lower means more English-like.", link: { label: "Chi-squared", path: "/analysis/chi-squared" } },
+    { term: "Entropy", definition: "A measure of unpredictability, in bits per character. English text has lower entropy than random letters because some letters are far more common than others.", link: { label: "Entropy", path: "/analysis/entropy" } },
+    { term: "Kasiski examination", definition: "Finding the key length of a polyalphabetic cipher from the distances between repeated sequences in the ciphertext.", link: { label: "Kasiski examination", path: "/analysis/kasiski-examination" } },
+    { term: "Friedman test", definition: "Estimating the key length of a polyalphabetic cipher from its index of coincidence.", link: { label: "Friedman test", path: "/analysis/friedman-test" } },
+    { term: "Brute force", definition: "Trying every possible key until one gives readable plaintext. Only practical when the keyspace is small.", link: { label: "Caesar brute force", path: "/workshop/caesar" } },
+    { term: "Ciphertext-only attack", definition: "Breaking a cipher with nothing but the ciphertext, the hardest and most common situation for historical codebreakers." },
+    { term: "Known-plaintext attack", definition: "Breaking a cipher using some ciphertext together with the plaintext it is known to contain." },
+    { term: "Crib", definition: "A piece of plaintext the codebreaker guesses is in the message, such as a weather report or a standard greeting. Cribs were essential to breaking Enigma." },
+    { term: "Rotor", definition: "A wired wheel in a cipher machine such as Enigma that scrambles letters and turns as each key is pressed, changing the substitution every time.", link: { label: "Enigma", path: "/workshop/enigma" } },
+    { term: "Reflector", definition: "The part of an Enigma machine that sends the signal back through the rotors. It made Enigma its own inverse but meant no letter could encrypt to itself.", link: { label: "Enigma", path: "/workshop/enigma" } },
+    { term: "Plugboard", definition: "A panel on military Enigma machines that swapped pairs of letters before and after the rotors, hugely increasing the number of possible settings.", link: { label: "Enigma", path: "/workshop/enigma" } },
+    { term: "Symmetric-key cryptography", definition: "Encryption where the same key is used to encrypt and decrypt, so both parties must share it secretly. Every classical cipher is symmetric." },
+    { term: "Public-key cryptography", definition: "Encryption using a pair of keys: a public key anyone can use to encrypt, and a private key only the owner can use to decrypt. Also called asymmetric cryptography." },
+    { term: "One-time pad", definition: "A cipher using a truly random key as long as the message that is never reused. It is the only cipher proven to be unbreakable." },
+    { term: "Kerckhoffs's principle", definition: "A cipher system should remain secure even if everything about it except the key is public." },
+    { term: "Steganography", definition: "Hiding the existence of a message, for example in invisible ink or in the pixels of an image, rather than scrambling its content.", link: { label: "Bacon's cipher", path: "/workshop/bacon" } },
+    { term: "Modular arithmetic", definition: "Arithmetic that wraps around after reaching a number, like a clock. Shifting Z by one gives A because positions are taken modulo 26.", link: { label: "Affine", path: "/workshop/affine" } },
+    { term: "Hash function", definition: "A function that turns any input into a fixed-length fingerprint, so that changing the input even slightly changes the output completely. Used to check integrity and store passwords." },
+];

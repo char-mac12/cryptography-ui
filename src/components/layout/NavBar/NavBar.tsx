@@ -3,7 +3,7 @@ import NavItem from "./NavItem/NavItem";
 
 function NavBar() {
     return (
-        <nav className="navigation-bar">
+        <nav className="navigation-bar" aria-label="Main">
             <NavItem
                 title="Tool Catalog"
                 description="Browse ciphers and tools"
@@ -34,6 +34,7 @@ function NavBar() {
                 title="Reference"
                 description="Learn about cryptography"
                 path="/reference"
+                matchPath="/reference/*"
             />
         </nav>
     )
