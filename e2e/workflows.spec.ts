@@ -93,3 +93,22 @@ test('work is still there after refreshing the page', async ({ page }) => {
     await expect(visibleTextareas(page).first()).toHaveValue('attack at dawn')
     await expect(visibleTextareas(page).nth(1)).toHaveValue('LXFOPV EF RNHR')
 })
+
+test('a share link opens the tool with the same text and key in a fresh browser', async ({ page, context, browser }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await page.goto('#/workshop/vigenere')
+    await page.locator('input.keyword-input:visible').first().fill('LEMON')
+    await visibleTextareas(page).first().fill('attack at dawn')
+
+    await page.getByRole('button', { name: 'Share' }).click()
+    await expect(page.getByRole('button', { name: 'Link copied ✓' })).toBeVisible()
+    const link = await page.evaluate(() => navigator.clipboard.readText())
+
+    const fresh = await browser.newContext()
+    const other = await fresh.newPage()
+    await other.goto(link)
+    await expect(other).toHaveURL(/#\/workshop\/vigenere$/)
+    await expect(visibleTextareas(other).first()).toHaveValue('attack at dawn')
+    await expect(visibleTextareas(other).nth(1)).toHaveValue('LXFOPV EF RNHR')
+    await fresh.close()
+})
