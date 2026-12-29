@@ -44,7 +44,7 @@ export function profileLetters(text: string): LetterProfile {
 // Thresholds, tuned on English test passages.
 const MONO_IC = 0.055;          // at or above: one alphabet (mono or transposition)
 const ENGLISH_LETTERS_CHI = 0.6; // at or below: letter frequencies are English
-const READABLE_SCORE = 55;       // English score of a convincing decryption
+export const READABLE_SCORE = 55; // English score of a convincing decryption
 
 function confidenceFromScore(score: number): number {
     return Math.round(Math.max(0, Math.min(99, score)));
