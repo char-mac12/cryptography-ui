@@ -41,6 +41,10 @@ function Footer() {
                         Analysis
                     </Link>
                     <p></p>
+                    <Link to="/puzzles">
+                        Puzzles
+                    </Link>
+                    <p></p>
                     <Link to="/reference">
                         Reference
                     </Link>

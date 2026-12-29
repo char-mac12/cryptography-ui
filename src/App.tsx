@@ -21,6 +21,8 @@ const TimelinePage = lazyPage(() => import('./components/pages/ReferencePage/Tim
 const DefinitionsPage = lazyPage(() => import('./components/pages/ReferencePage/DefinitionsPage/DefinitionsPage'))
 const TablesPage = lazyPage(() => import('./components/pages/ReferencePage/TablesPage/TablesPage'))
 const ModernPage = lazyPage(() => import('./components/pages/ReferencePage/ModernPage/ModernPage'))
+const PuzzlesPage = lazyPage(() => import('./components/pages/PuzzlesPage/PuzzlesPage'))
+const PuzzlePage = lazyPage(() => import('./components/pages/PuzzlesPage/PuzzlePage'))
 
 const loading = <p className="page-loading" role="status">Loading…</p>
 
@@ -98,6 +100,8 @@ function App() {
                             {/* Rendered by KeptAlivePage above. */}
                             {KEPT_ALIVE.map(page => <Route key={page.path} path={page.path} element={null} />)}
 
+                            <Route path="/puzzles" element={<PuzzlesPage />} />
+                            <Route path="/puzzles/:puzzleId" element={<PuzzlePage />} />
                             <Route path="/reference" element={<ReferencePage />} />
                             <Route path="/reference/timeline" element={<TimelinePage />} />
                             <Route path="/reference/definitions" element={<DefinitionsPage />} />
