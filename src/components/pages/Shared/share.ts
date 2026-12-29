@@ -1,4 +1,5 @@
 import { STORAGE_PREFIX } from "./usePersistentState";
+import { ANALYSIS_TEXT_KEY, readAnalysisText } from "../AnalysisPage/analysisText";
 
 /**
  * Share links carry a tool's saved state (what usePersistentState stores
@@ -45,6 +46,11 @@ function savedState(storageKey: string): Record<string, unknown> {
     } catch {
         // Storage unavailable or corrupt: share what we have.
     }
+    // Every analysis shares one text (see analysisText.ts).
+    if (storageKey.startsWith("analysis.")) {
+        const text = readAnalysisText();
+        if (text) state.text = text;
+    }
     return state;
 }
 
@@ -83,7 +89,10 @@ export function applyShareLink(hash: string): string | null {
         // Replace this page's saved state with the shared one.
         Object.keys(localStorage).filter(key => key.startsWith(prefix)).forEach(key => localStorage.removeItem(key));
         for (const [name, value] of Object.entries(state)) {
-            if (/^[\w-]+$/.test(name)) localStorage.setItem(prefix + name, JSON.stringify(value));
+            if (!/^[\w-]+$/.test(name)) continue;
+            // The analysis text is shared by every analysis.
+            const key = storageKey.startsWith("analysis.") && name === "text" ? STORAGE_PREFIX + ANALYSIS_TEXT_KEY : prefix + name;
+            localStorage.setItem(key, JSON.stringify(value));
         }
     } catch {
         // Broken link: open the page without it.

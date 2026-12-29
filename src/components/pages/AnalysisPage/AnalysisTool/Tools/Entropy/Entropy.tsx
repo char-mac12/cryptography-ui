@@ -7,11 +7,11 @@ import { calculateEntropy } from '../../../../../../cryptography/analysis/entrop
 import FrequencyChart from '../../../../WorkshopPage/WorkshopTool/CipherShared/FrequencySection/FrequencyChart/FrequencyChart';
 import { removeNonLetters } from '../../../../../../cryptography/utils/alphabet';
 import { useHandoff } from '../../../../Shared/handoff';
-import { usePersistentState } from '../../../../Shared/usePersistentState';
+import { useAnalysisText } from '../../../analysisText';
 import AnalysisResult from '../Shared/AnalysisResult/AnalysisResult';
 
 function Entropy() {
-    const [text, setText] = usePersistentState("analysis.entropy.text", "");
+    const [text, setText] = useAnalysisText();
     useHandoff("entropy", handoff => setText(handoff.text));
 
     const hasText = text.trim().length > 0;

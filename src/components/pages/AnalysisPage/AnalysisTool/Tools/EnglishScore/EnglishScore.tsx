@@ -8,7 +8,7 @@ import ScoreGauge from '../Shared/ScoreGauge/ScoreGauge';
 import { analyseEnglishScore } from '../../../../../../cryptography/analysis/englishScore';
 import { normaliseText } from '../../../../../../cryptography/utils/textNormaliser';
 import { useHandoff } from '../../../../Shared/handoff';
-import { usePersistentState } from '../../../../Shared/usePersistentState';
+import { useAnalysisText } from '../../../analysisText';
 import '../Shared/analysisLayout.css';
 
 function describeScore(score: number) {
@@ -18,7 +18,7 @@ function describeScore(score: number) {
 }
 
 function EnglishScore() {
-    const [text, setText] = usePersistentState("analysis.english-score.text", "");
+    const [text, setText] = useAnalysisText();
     useHandoff("english-score", handoff => setText(handoff.text));
 
     const letterCount = normaliseText(text).length;
