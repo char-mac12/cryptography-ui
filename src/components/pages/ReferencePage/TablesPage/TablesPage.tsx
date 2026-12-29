@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./TablesPage.css";
+import TabulaRectaGrid from "../../Shared/TabulaRecta/TabulaRecta";
 import ReferenceSubpage from "../ReferenceSubpage";
 import { ENGLISH_ALPHABET, ENGLISH_LETTER_PROBABILITIES } from "../../../../cryptography/utils/alphabet";
 import { morseAlphabet } from "../../../../cryptography/encodings/morseCode";
@@ -73,39 +74,7 @@ function TabulaRecta() {
                     ? <>Key <strong>{LETTERS[cell.row]}</strong> + plaintext <strong>{LETTERS[cell.column]}</strong> = ciphertext <strong>{shifted(cell.row, cell.column)}</strong> (a shift of {cell.row})</>
                     : "Hover over a cell."}
             </p>
-            <div className="tabula-wrap">
-                <table className="tabula" onMouseLeave={() => setCell(null)}>
-                    <thead>
-                        <tr>
-                            <th aria-label="Key" />
-                            {LETTERS.map((letter, column) => (
-                                <th key={letter} className={cell?.column === column ? "active" : ""}>{letter}</th>
-                            ))}
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {LETTERS.map((rowLetter, row) => (
-                            <tr key={rowLetter}>
-                                <th className={cell?.row === row ? "active" : ""}>{rowLetter}</th>
-                                {LETTERS.map((_, column) => {
-                                    const inLine = cell && (cell.row === row && column <= cell.column || cell.column === column && row <= cell.row);
-                                    const isCell = cell?.row === row && cell.column === column;
-                                    return (
-                                        <td
-                                            key={column}
-                                            className={isCell ? "selected" : inLine ? "path" : ""}
-                                            onMouseEnter={() => setCell({ row, column })}
-                                            onClick={() => setCell({ row, column })}
-                                        >
-                                            {shifted(row, column)}
-                                        </td>
-                                    );
-                                })}
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
+            <TabulaRectaGrid cell={cell} onCellChange={setCell} onLeave={() => setCell(null)} />
         </section>
     );
 }
