@@ -1,5 +1,17 @@
 export const analyses = [
     {
+        id: "text-statistics",
+        title: "Text Statistics",
+        difficulty: "Beginner",
+        category: "Statistical Analysis",
+        origin: "Classical cryptanalysis",
+        description: "Counts characters, words, letters, digits, whitespace and punctuation. The character set alone often reveals which cipher or encoding was used.",
+        inputTypes: ["Text"],
+        hasVisualisation: true,
+        tags: ["Educational", "Cryptanalysis", "Statistical", "Beginner"],
+    },
+
+    {
         id: "frequency-analysis",
         title: "Frequency Analysis",
         difficulty: "Beginner",
@@ -9,6 +21,30 @@ export const analyses = [
         inputTypes: ["Text"],
         hasVisualisation: true,
         tags: ["Educational", "Cryptanalysis", "Statistical", "Beginner"],
+    },
+
+    {
+        id: "n-gram-analysis",
+        title: "N-gram Analysis",
+        difficulty: "Intermediate",
+        category: "Statistical Analysis",
+        origin: "Classical cryptanalysis",
+        description: "Counts runs of consecutive letters (bigrams, trigrams and longer) and compares them with the most common sequences in English.",
+        inputTypes: ["Text"],
+        hasVisualisation: true,
+        tags: ["Educational", "Cryptanalysis", "Statistical"],
+    },
+
+    {
+        id: "chi-squared",
+        title: "Chi-Squared Analysis",
+        difficulty: "Intermediate",
+        category: "Statistical Analysis",
+        origin: "Statistical analysis",
+        description: "Compares observed letter frequencies with expected language frequencies to measure how closely a ciphertext resembles a known language distribution.",
+        inputTypes: ["Text"],
+        hasVisualisation: true,
+        tags: ["Educational", "Cryptanalysis", "Statistical"],
     },
 
     {
@@ -24,29 +60,6 @@ export const analyses = [
     },
 
     {
-        id: "kasiski-examination",
-        title: "Kasiski Examination",
-        difficulty: "Advanced",
-        category: "Polyalphabetic Analysis",
-        origin: "1863 • Friedrich Kasiski",
-        description: "Finds repeated sequences in ciphertext and examines the distances between their occurrences to help estimate the key length of a polyalphabetic cipher.",
-        inputTypes: ["Text"],
-        hasVisualisation: true,
-        tags: ["Educational", "Cryptanalysis", "Polyalphabetic"],
-    },
-
-    {
-        id: "chi-squared",
-        title: "Chi-Squared Analysis",
-        difficulty: "Intermediate",
-        category: "Statistical Analysis",
-        origin: "Statistical analysis",
-        description: "Compares observed letter frequencies with expected language frequencies to measure how closely a ciphertext resembles a known language distribution.",
-        inputTypes: ["Text"],
-        hasVisualisation: true,
-        tags: ["Educational", "Cryptanalysis", "Statistical"],
-    },
-    {
         id: "entropy",
         title: "Entropy",
         difficulty: "Intermediate",
@@ -56,5 +69,53 @@ export const analyses = [
         inputTypes: ["Text"],
         hasVisualisation: true,
         tags: ["Educational", "Cryptanalysis", "Statistical"],
+    },
+
+    {
+        id: "english-score",
+        title: "English Score",
+        difficulty: "Intermediate",
+        category: "Language Scoring",
+        origin: "Modern cryptanalysis",
+        description: "Combines quadgram fitness, chi-squared and vowel ratio into a single 0–100 score for how much a text resembles English.",
+        inputTypes: ["Text"],
+        hasVisualisation: true,
+        tags: ["Educational", "Cryptanalysis", "Statistical"],
+    },
+
+    {
+        id: "quadgram-score",
+        title: "Quadgram Score",
+        difficulty: "Advanced",
+        category: "Language Scoring",
+        origin: "Modern cryptanalysis",
+        description: "Scores a text by the probability of each of its four-letter sequences in English. Used by automatic code breakers to recognise correct decryptions.",
+        inputTypes: ["Text"],
+        hasVisualisation: true,
+        tags: ["Educational", "Cryptanalysis", "Statistical"],
+    },
+
+    {
+        id: "friedman-test",
+        title: "Friedman Test",
+        difficulty: "Advanced",
+        category: "Polyalphabetic Analysis",
+        origin: "1920s • William F. Friedman",
+        description: "Uses the index of coincidence to estimate the key length of a polyalphabetic cipher such as Vigenère.",
+        inputTypes: ["Text"],
+        hasVisualisation: true,
+        tags: ["Educational", "Cryptanalysis", "Polyalphabetic"],
+    },
+
+    {
+        id: "kasiski-examination",
+        title: "Kasiski Examination",
+        difficulty: "Advanced",
+        category: "Polyalphabetic Analysis",
+        origin: "1863 • Friedrich Kasiski",
+        description: "Finds repeated sequences in ciphertext and examines the distances between their occurrences to help estimate the key length of a polyalphabetic cipher.",
+        inputTypes: ["Text"],
+        hasVisualisation: true,
+        tags: ["Educational", "Cryptanalysis", "Polyalphabetic"],
     },
 ];

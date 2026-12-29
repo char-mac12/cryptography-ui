@@ -22,7 +22,7 @@ function IndexOfCoincidence() {
             <InfoPanel text={infoPanelText} />
 
             <div className="chi-squared-equation">
-                <BlockMath math="IC = ∑_{i=1}^{n} f_i (f_i - 1) / N(N - 1)" />
+                <BlockMath math={String.raw`IC = \frac{\sum_{i=A}^{Z} f_i (f_i - 1)}{N (N - 1)}`} />
             </div>
 
             <TextBox

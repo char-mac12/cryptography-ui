@@ -116,3 +116,6 @@ export function countRepeatedLetters(text: string): Record<string, number> {
         Object.entries(counts).filter(([, count]) => count > 1)
     );
 }
+export function countWords(text: string): number {
+    return text.trim().split(/\s+/).filter(word => /[A-Za-z0-9]/.test(word)).length;
+}

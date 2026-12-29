@@ -22,7 +22,7 @@ function ChiSquaredAnalysis() {
             <InfoPanel text={infoPanelText} />
 
             <div className="chi-squared-equation">
-                <BlockMath math="Chi^2 = ∑_{i=1}^{n} ((O_i - E_i)^2  ) / (E_i)" />
+                <BlockMath math={String.raw`\chi^2 = \sum_{i=A}^{Z} \frac{(O_i - E_i)^2}{E_i}`} />
             </div>
 
             <TextBox

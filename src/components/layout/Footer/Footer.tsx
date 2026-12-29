@@ -29,7 +29,7 @@ function Footer() {
                         Workshop
                     </Link>
                     <p></p>
-                    <Link to="/analysis/chi-squared">
+                    <Link to="/analysis/frequency-analysis">
                         Analysis
                     </Link>
                     <p></p>

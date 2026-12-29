@@ -40,3 +40,47 @@ export function getLetterProbabilities(text: string): Record<string, number> {
 
     return probabilities;
 }
+export const ENGLISH_FREQUENCY_ORDER = "ETAOINSHRDLCUMWFGYPBVKJXQZ";
+
+export interface RankedLetter {
+    letter: string;
+    count: number;
+    percentage: number;
+    /** The English letter with the same frequency rank. */
+    englishLetter: string;
+}
+
+/**
+ * Letters of the text from most to least frequent, each paired with the
+ * English letter of the same rank: the first guess in a frequency attack.
+ * Ties are broken alphabetically so the result is stable.
+ */
+export function rankLettersByFrequency(text: string): RankedLetter[] {
+    const frequencies = getLetterFrequencies(text);
+    const total = Object.values(frequencies).reduce((sum, count) => sum + count, 0);
+
+    return Object.entries(frequencies)
+        .sort(([a, countA], [b, countB]) => countB - countA || a.localeCompare(b))
+        .map(([letter, count], index) => ({
+            letter,
+            count,
+            percentage: total === 0 ? 0 : (count / total) * 100,
+            englishLetter: ENGLISH_FREQUENCY_ORDER[index],
+        }));
+}
+
+/**
+ * Applies the rank-for-rank substitution from rankLettersByFrequency to the
+ * text. Letters are upper-cased and replaced; spaces and punctuation are kept.
+ */
+export function applyFrequencySubstitution(text: string): string {
+    const mapping = Object.fromEntries(
+        rankLettersByFrequency(text).map(({ letter, englishLetter }) => [letter, englishLetter])
+    );
+
+    return text
+        .toUpperCase()
+        .split("")
+        .map(char => mapping[char] ?? char)
+        .join("");
+}
