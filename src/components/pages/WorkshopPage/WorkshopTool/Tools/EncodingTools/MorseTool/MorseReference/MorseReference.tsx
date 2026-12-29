@@ -1,9 +1,15 @@
 import NoticeBox from '../../../../Shared/NoticeBox/NoticeBox';
 import ToolHeader from '../../../../../../Shared/ToolHeader/ToolHeader';
 import { morseAlphabet } from '../../../../../../../../cryptography/encodings/morseCode';
+import MorseTree from './MorseTree/MorseTree';
 import './MorseReference.css';
 
-function MorseReference() {
+type Props = {
+    /** Code of the letter to trace in the tree. */
+    treeCode?: string;
+};
+
+function MorseReference({ treeCode = '' }: Props) {
 
     const letters = Object.entries(morseAlphabet)
         .filter(([character]) => /[A-Z]/.test(character));
@@ -44,9 +50,9 @@ function MorseReference() {
             />
 
 
-            {/* <ToolHeader title="Morse Code Tree" />
+            <ToolHeader title="Morse Code Tree" />
 
-            <MorseTree /> */}
+            <MorseTree code={treeCode} />
 
         </div>
     );
