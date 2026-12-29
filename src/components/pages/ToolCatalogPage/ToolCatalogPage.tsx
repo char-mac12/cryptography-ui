@@ -1,30 +1,40 @@
-import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import ToolCatalogGrid from "./ToolCatalogGrid/ToolCatalogGrid"
 import ToolCatalogLegend from "./ToolCatalogLegend/ToolCatalogLegend"
 import "./ToolCatalogPage.css"
 import SearchPanel from "./SearchPanel/SearchPanel"
+import CatalogFilters from "./CatalogFilters/CatalogFilters";
 import { catalog } from "../../../data/catalog";
+import { filterCatalog, readFilters, writeFilters, type CatalogFilterState } from "./catalogFilters";
 
 function ToolCatalogPage() {
-    const [searchTerm, setSearchTerm] = useState("");
+    // Search and filters live in the address, so a filtered view can be shared.
+    const [params, setParams] = useSearchParams();
+    const filters = readFilters(params);
+    const setFilters = (next: CatalogFilterState) => setParams(writeFilters(next), { replace: true });
+    const clear = () => setParams(new URLSearchParams(), { replace: true });
 
-    const filteredTools = catalog.filter(catalogItem => 
-        catalogItem.title.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    const filteredTools = filterCatalog(catalog, filters);
 
     return (
         <section className="tool-catalog">
-            {/* <aside className="sidebar">
-                <ToolCatalogSidebar />
-            </aside> */}
             <div className="tool-catalog-main">
                 <SearchPanel 
-                    searchTerm={searchTerm}
-                    onSearchChange={setSearchTerm}
+                    searchTerm={filters.q}
+                    onSearchChange={q => setFilters({ ...filters, q })}
                     results={filteredTools.length}
                 />
+
+                <CatalogFilters filters={filters} onChange={setFilters} onClear={clear} />
                 
-                <ToolCatalogGrid tools={filteredTools}/>
+                {filteredTools.length > 0
+                    ? <ToolCatalogGrid tools={filteredTools}/>
+                    : (
+                        <div className="catalog-empty">
+                            <p>No tools match these filters.</p>
+                            <button type="button" className="catalog-clear" onClick={clear}>Clear filters</button>
+                        </div>
+                    )}
                 
                 <ToolCatalogLegend />
             </div>
