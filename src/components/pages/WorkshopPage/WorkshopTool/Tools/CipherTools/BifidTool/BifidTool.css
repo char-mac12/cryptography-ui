@@ -1,0 +1,41 @@
+.bifid-layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1.5rem;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.bifid-steps {
+    border-collapse: collapse;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+}
+
+.bifid-steps th {
+    padding-right: 0.6rem;
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-align: right;
+    text-transform: uppercase;
+}
+
+.bifid-steps td {
+    min-width: 1.7rem;
+    height: 1.6rem;
+    text-align: center;
+    border: 1px solid var(--border-default);
+    color: var(--text-body);
+}
+
+.bifid-steps .bifid-pairs td {
+    color: var(--accent-primary);
+}
+
+.bifid-steps tr:last-child td {
+    color: var(--text-heading);
+    font-weight: 600;
+}

@@ -171,12 +171,28 @@ export const TIMELINE: TimelineEvent[] = [
         toolId: "enigma",
     },
     {
+        date: "1918",
+        year: 1918.5,
+        title: "Painvin breaks ADFGVX",
+        category: "codebreaking",
+        description: "During the German spring offensive, French cryptanalyst Georges Painvin breaks the new ADFGVX field cipher, revealing where the next attack would fall.",
+        toolId: "adfgvx",
+    },
+    {
         date: "1920s",
         year: 1922,
         title: "Friedman's index of coincidence",
         category: "codebreaking",
         description: "William Friedman shows how the chance of two letters matching reveals whether a text uses one alphabet or several, and how many. It turned codebreaking into a statistical science.",
         analysisId: "index-of-coincidence",
+    },
+    {
+        date: "1929",
+        year: 1929,
+        title: "Hill's matrix cipher",
+        category: "cipher",
+        description: "Lester Hill publishes a cipher built on linear algebra: blocks of letters are multiplied by a key matrix. It brought mathematics into cipher design, and showed why linear ciphers are weak.",
+        toolId: "hill",
     },
     {
         date: "1932",

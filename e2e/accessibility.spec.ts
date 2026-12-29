@@ -4,7 +4,7 @@ import { test, expect, visibleTextareas } from './fixtures'
 // Every page, in both themes, checked against WCAG 2.1 A and AA with axe.
 const PAGES = [
     '/catalog', '/workshop/caesar', '/workshop/vigenere', '/workshop/playfair', '/workshop/enigma',
-    '/workshop/morse', '/workshop/autokey', '/workshop/beaufort', '/workshop/keyword-substitution', '/workshop/scytale', '/workshop/pigpen', '/workshop/semaphore', '/workshop/rail-fence',
+    '/workshop/morse', '/workshop/autokey', '/workshop/beaufort', '/workshop/keyword-substitution', '/workshop/scytale', '/workshop/hill', '/workshop/bifid', '/workshop/four-square', '/workshop/adfgvx', '/workshop/pigpen', '/workshop/semaphore', '/workshop/rail-fence',
     '/analysis/overview', '/analysis/frequency-analysis', '/analysis/index-of-coincidence',
     '/analysis/kasiski-examination', '/detector', '/reference', '/reference/timeline',
     '/reference/glossary', '/reference/tables',

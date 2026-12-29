@@ -29,6 +29,10 @@ export const AVAILABLE_TOOL_IDS = [
     "beaufort",
     "keyword-substitution",
     "scytale",
+    "hill",
+    "bifid",
+    "four-square",
+    "adfgvx",
 ] as const;
 
 export type AvailableToolId = (typeof AVAILABLE_TOOL_IDS)[number];

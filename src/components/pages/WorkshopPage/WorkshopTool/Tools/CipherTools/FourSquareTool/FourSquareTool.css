@@ -1,0 +1,7 @@
+.four-squares {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0.8rem;
+    max-width: 100%;
+    overflow-x: auto;
+}
