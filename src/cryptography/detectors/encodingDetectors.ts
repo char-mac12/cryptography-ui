@@ -3,6 +3,9 @@ import { NATO_PHONETIC, natoPhoneticToCharacter } from "../encodings/natoPhoneti
 import { TAP_CODE_TO_CHARACTER } from "../encodings/tapCode";
 import { polybiusSquare, polybiusToCharacter } from "../encodings/polybius";
 import { decryptBacon } from "../ciphers/bacon";
+import { asciiToText } from "../encodings/ascii";
+import { semaphoreToCharacter, DIRECTION_ARROWS } from "../encodings/semaphore";
+import { decryptBookCipher, DECLARATION_OF_INDEPENDENCE } from "../ciphers/bookCipher";
 import { calculateEnglishScore } from "../analysis/englishScore";
 import type { CipherPrediction } from "./types";
 
@@ -221,5 +224,134 @@ export function detectBase64(text: string): CipherPrediction | null {
         ],
         decryption: decoded,
         toolId: "base64",
+    };
+}
+
+/** Share of characters that are letters, digits, spaces or common punctuation. */
+function textLikeRatio(text: string): number {
+    if (text.length === 0) return 0;
+    return text.split("").filter(char => /[A-Za-z0-9 .,'!?;:\-\n]/.test(char)).length / text.length;
+}
+
+function asciiPrediction(format: "decimal" | "hex", codes: string[], decoded: string): CipherPrediction {
+    const readable = textLikeRatio(decoded);
+    const english = calculateEnglishScore(decoded);
+
+    return {
+        id: `ascii-${format}`,
+        cipher: format === "hex" ? "ASCII (hexadecimal)" : "ASCII Codes",
+        confidence: Math.round(Math.min(98, 50 + 30 * readable + english * 0.2)),
+        reasons: [
+            format === "hex"
+                ? "Pairs of hexadecimal digits (0–9, A–F)"
+                : "Numbers between 32 and 126, the range of printable ASCII characters",
+            `${codes.length} codes decode to ${Math.round(readable * 100)}% ordinary text`,
+        ],
+        decryption: decoded,
+        toolId: "ascii",
+        keyParams: { format },
+    };
+}
+
+/**
+ * Character codes as decimal (e.g. "72 105") or hexadecimal ("48 69" or
+ * "4869"). Digit-only hex such as "48 69" is also valid decimal, so both
+ * are tried and the more readable one ranks first.
+ */
+export function detectAscii(text: string): CipherPrediction[] {
+    const trimmed = text.trim();
+    const predictions: CipherPrediction[] = [];
+
+    const groups = trimmed.split(/[\s,]+/).filter(Boolean);
+
+    if (groups.length >= 3 && groups.every(group => /^\d{1,3}$/.test(group))) {
+        const values = groups.map(Number);
+        if (values.every(value => (value >= 32 && value <= 126) || value === 9 || value === 10 || value === 13)) {
+            predictions.push(asciiPrediction("decimal", groups, asciiToText(groups.join(" "), "decimal")));
+        }
+    }
+
+    const hexCodes = groups.length >= 3 && groups.every(group => /^[0-9a-f]{2}$/i.test(group))
+        ? groups
+        : groups.length === 1 && /^([0-9a-f]{2}){4,}$/i.test(trimmed) && /[0-9]/.test(trimmed)
+            ? chunk(trimmed, 2)
+            : null;
+
+    if (hexCodes) {
+        const values = hexCodes.map(code => parseInt(code, 16));
+        if (values.every(value => (value >= 32 && value <= 126) || value === 10 || value === 13)) {
+            predictions.push(asciiPrediction("hex", hexCodes, asciiToText(hexCodes.join(" "), "hex")));
+        }
+    }
+
+    return predictions;
+}
+
+const SEMAPHORE_ARROWS = new Set(Object.values(DIRECTION_ARROWS));
+
+export function detectSemaphore(text: string): CipherPrediction | null {
+    const trimmed = text.trim();
+    const symbols = Array.from(trimmed.replace(/[\s/]+/g, ""));
+
+    if (symbols.length < 2 || !symbols.every(symbol => SEMAPHORE_ARROWS.has(symbol))) {
+        return null;
+    }
+
+    const decoded = semaphoreToCharacter(trimmed);
+    const letters = decoded.replace(/\s/g, "");
+    const valid = letters.replace(/\?/g, "").length / Math.max(letters.length, 1);
+
+    return {
+        id: "semaphore",
+        cipher: "Flag Semaphore",
+        confidence: Math.round(60 + 38 * valid),
+        reasons: [
+            "Only arrows, in pairs: one for each flag's position",
+            `${Math.round(valid * 100)}% of the pairs are semaphore letters`,
+        ],
+        decryption: decoded,
+        toolId: "semaphore",
+    };
+}
+
+/**
+ * Lists of numbers that aren't character codes are usually a book cipher:
+ * each number is a word in a shared text. Without the text it can't be
+ * read, but if the numbers decode with the Declaration of Independence (the
+ * key for one of the Beale ciphers, and this guide's default), show that.
+ */
+export function detectBookCipher(text: string): CipherPrediction | null {
+    const groups = text.trim().split(/[\s,.;]+/).filter(Boolean);
+
+    if (groups.length < 5 || !groups.every(group => /^\d{1,5}$/.test(group))) {
+        return null;
+    }
+
+    const values = groups.map(Number);
+    // All in the printable range: those are ASCII codes, handled above.
+    if (values.some(value => value === 0) || values.every(value => value >= 32 && value <= 126)) {
+        return null;
+    }
+
+    const decoded = decryptBookCipher(groups.join(" "), DECLARATION_OF_INDEPENDENCE);
+    const readable = calculateEnglishScore(decoded) >= 55;
+    const largest = Math.max(...values);
+    const tooLarge = largest > 126;
+
+    return {
+        id: "book-cipher",
+        cipher: "Book Cipher",
+        confidence: readable ? 90 : 55,
+        reasons: [
+            tooLarge
+                ? `A list of ${groups.length} numbers up to ${largest}, too large to be character codes`
+                : `A list of ${groups.length} numbers that aren't all printable character codes`,
+            "Each number is probably the position of a word in a shared key text",
+            readable
+                ? "Decodes to English using the Declaration of Independence as the key text"
+                : "Needs the right key text to read; it didn't decode with the Declaration of Independence",
+        ],
+        decryption: readable ? decoded : undefined,
+        toolId: "book-cipher",
     };
 }
