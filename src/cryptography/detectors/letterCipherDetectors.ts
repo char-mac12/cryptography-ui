@@ -9,6 +9,7 @@ import { calculateIndexOfCoincidence } from "../analysis/indexOfCoincidence";
 import { friedmanTest, likelyKeyLengthFromColumns, splitIntoColumns } from "../analysis/friedman";
 import { kasiskiReport } from "../analysis/kasiski";
 import { solveSubstitution } from "../solvers/substitutionSolver";
+import { solveColumnar } from "../solvers/columnarSolver";
 import { normaliseText } from "../utils/textNormaliser";
 import { LETTERS } from "../utils/alphabet";
 import type { CipherPrediction } from "./types";
@@ -328,13 +329,35 @@ export function detectTransposition(profile: LetterProfile): CipherPrediction | 
         return null;
     }
 
+    const solution = solveColumnar(profile.letters);
+    const solvedScore = calculateEnglishScore(solution.plaintext);
+
+    if (solvedScore >= READABLE_SCORE) {
+        return {
+            id: "columnar-transposition",
+            cipher: "Columnar Transposition",
+            confidence: confidenceFromScore(solvedScore),
+            reasons: [
+                "Letter frequencies match English, but the letters are out of order",
+                `Rearranging into ${solution.columns} columns and reading them in the right order gives English`,
+                "Found by testing column orders and keeping the one that reads most like English",
+            ],
+            decryption: solution.plaintext,
+            key: `${solution.columns} columns, keyword ${solution.keyword}`,
+            keyParams: { keyword: solution.keyword },
+            toolId: "columnar-transposition",
+            analysisIds: ["frequency-analysis", "english-score"],
+        };
+    }
+
     return {
         id: "transposition",
-        cipher: "Transposition Cipher (e.g. Columnar)",
+        cipher: "Transposition Cipher",
         confidence: 45,
         reasons: [
             "Letter frequencies match English, but the text doesn't read as English",
             "The letters have been rearranged rather than replaced",
+            "No Rail Fence or columnar key (up to 12 columns) gives English, so it may be a different or double transposition",
         ],
         analysisIds: ["frequency-analysis", "english-score"],
     };
