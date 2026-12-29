@@ -1,0 +1,34 @@
+import { test, expect } from './fixtures'
+
+const ROUTES = [
+    '/', '/catalog', '/workshop/caesar', '/workshop/vigenere', '/workshop/playfair', '/workshop/enigma',
+    '/workshop/rail-fence', '/workshop/pigpen', '/workshop/semaphore', '/analysis/frequency-analysis',
+    '/analysis/index-of-coincidence', '/analysis/kasiski-examination', '/detector', '/reference',
+    '/reference/timeline', '/reference/glossary', '/reference/tables',
+]
+
+for (const route of ROUTES) {
+    test(`${route} loads without errors or sideways scrolling`, async ({ page }) => {
+        await page.goto(`#${route}`)
+        await expect(page.locator('main')).toBeVisible()
+        await expect(page.getByText('Loading…')).toHaveCount(0)
+        await expect(page.getByRole('alert')).toHaveCount(0)
+
+        // Compare with the device's screen: on phones the browser zooms out to
+        // fit wide content, which also widens window.innerWidth.
+        const screenWidth = page.viewportSize()!.width
+        const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth)
+        expect(pageWidth, 'page is wider than the screen').toBeLessThanOrEqual(screenWidth + 1)
+    })
+}
+
+test('formulas render with KaTeX', async ({ page }) => {
+    await page.goto('#/analysis/index-of-coincidence')
+    await expect(page.locator('.katex').first()).toBeVisible()
+    await expect(page.locator('.katex-error')).toHaveCount(0)
+})
+
+test('an unknown address falls back to the catalog', async ({ page }) => {
+    await page.goto('#/no-such-page')
+    await expect(page.locator('.tool-card').first()).toBeVisible()
+})

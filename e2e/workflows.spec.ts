@@ -1,0 +1,48 @@
+import { test, expect, visibleTextareas } from './fixtures'
+
+test('workshop text survives switching tabs', async ({ page }) => {
+    await page.goto('#/workshop/vigenere')
+    await visibleTextareas(page).first().fill('attack at dawn')
+
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: /Analysis/ }).click()
+    await expect(page).toHaveURL(/#\/analysis/)
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: /Workshop/ }).click()
+
+    await expect(page).toHaveURL(/#\/workshop\/vigenere$/)
+    await expect(visibleTextareas(page).first()).toHaveValue('attack at dawn')
+})
+
+test('detector decrypts the Caesar example and opens it in the workshop', async ({ page }) => {
+    await page.goto('#/detector')
+    await page.getByRole('button', { name: /Caesar/ }).first().click()
+
+    const top = page.getByRole('article').first()
+    await expect(top).toContainText('Caesar')
+    await top.getByRole('link', { name: /Open in Workshop/ }).click()
+
+    await expect(page).toHaveURL(/#\/workshop\/caesar$/)
+    await expect(visibleTextareas(page).nth(1)).toHaveValue(/IT WAS THE BEST OF TIMES/)
+})
+
+test('detector analysis links carry the text', async ({ page }) => {
+    await page.goto('#/detector')
+    await page.getByRole('button', { name: /Caesar/ }).first().click()
+    const ciphertext = await visibleTextareas(page).first().inputValue()
+
+    await page.getByRole('article').first().getByRole('link', { name: 'Frequency Analysis' }).click()
+
+    await expect(page).toHaveURL(/#\/analysis\/frequency-analysis$/)
+    await expect(visibleTextareas(page).first()).toHaveValue(ciphertext)
+})
+
+test('copy button copies the output', async ({ page, context, browserName }) => {
+    test.skip(browserName !== 'chromium', 'clipboard permissions are Chromium-only')
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await page.goto('#/workshop/caesar')
+    await visibleTextareas(page).first().fill('hello')
+
+    await page.getByRole('button', { name: 'Copy ciphertext' }).click()
+
+    await expect(page.getByRole('button', { name: 'Copy ciphertext' })).toHaveText(/Copied/)
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('KHOOR')
+})

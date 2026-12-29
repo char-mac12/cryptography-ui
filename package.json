@@ -13,7 +13,8 @@
     "preview": "vite preview",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
-    "build:quadgrams": "node scripts/buildQuadgramTable.mjs"
+    "build:quadgrams": "node scripts/buildQuadgramTable.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "katex": "^0.16.47",
@@ -24,6 +25,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^24.13.3",
