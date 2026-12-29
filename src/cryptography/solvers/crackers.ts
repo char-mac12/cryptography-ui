@@ -1,5 +1,9 @@
 import { decryptAffine } from "../ciphers/affine";
+import { decryptVigenere } from "../ciphers/vigenere";
+import { beaufort } from "../ciphers/beaufort";
 import { calculateEnglishScore } from "../analysis/englishScore";
+import { calculateChiSquared } from "../analysis/chiSquared";
+import { friedmanTest, likelyKeyLengthFromColumns, splitIntoColumns } from "../analysis/friedman";
 
 /** One possible key and what it decrypts to, scored for how English it looks (0–100). */
 export interface CrackCandidate<Key> {
@@ -28,4 +32,71 @@ export function crackAffine(ciphertext: string): CrackCandidate<{ a: number; b: 
         const text = decryptAffine(sample, a, b);
         return { key: { a, b }, text, score: calculateEnglishScore(text) };
     })).sort((x, y) => y.score - x.score);
+}
+
+// --- Vigenère and Beaufort ------------------------------------------------
+
+export type Polyalphabetic = "vigenere" | "beaufort";
+
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+function onlyLetters(text: string): string {
+    return text.toUpperCase().replace(/[^A-Z]/g, "");
+}
+
+/** Average index of coincidence of the columns, for each key length. */
+export function keyLengthScores(ciphertext: string, maxLength = 12): { length: number; ic: number }[] {
+    const letters = onlyLetters(ciphertext);
+    const max = Math.max(1, Math.min(maxLength, Math.floor(letters.length / 4)));
+    const ics = friedmanTest(letters, max);
+    return Object.entries(ics).map(([length, ic]) => ({ length: Number(length), ic }));
+}
+
+/** Decrypts one column with key letter k: Vigenère p = c − k, Beaufort p = k − c. */
+function decryptColumn(column: string, k: number, kind: Polyalphabetic): string {
+    return [...column].map(char => {
+        const c = char.charCodeAt(0) - 65;
+        const p = kind === "vigenere" ? c - k : k - c;
+        return LETTERS[((p % 26) + 26) % 26];
+    }).join("");
+}
+
+export interface ColumnSolution {
+    letter: string;
+    /** Chi-squared against English: lower is a better fit. */
+    chi: number;
+    /** How the column reads with that key letter (start only). */
+    preview: string;
+}
+
+export interface PolyalphabeticCrack {
+    keyLength: number;
+    key: string;
+    columns: ColumnSolution[];
+    decryption: string;
+    score: number;
+}
+
+/**
+ * The classic attack: pick the key length whose columns look most like
+ * English (or the one given), then solve each column as a Caesar shift by
+ * chi-squared. Each column's best shift is one letter of the key.
+ */
+export function crackPolyalphabetic(ciphertext: string, kind: Polyalphabetic, keyLength?: number): PolyalphabeticCrack {
+    const letters = onlyLetters(ciphertext);
+    const length = keyLength ?? likelyKeyLengthFromColumns(Object.fromEntries(keyLengthScores(ciphertext, 16).map(s => [s.length, s.ic]))) ?? 1;
+
+    const columns = splitIntoColumns(letters, length).map(column => {
+        let best: ColumnSolution = { letter: "A", chi: Infinity, preview: "" };
+        for (let k = 0; k < 26; k++) {
+            const plain = decryptColumn(column, k, kind);
+            const chi = calculateChiSquared(plain);
+            if (chi < best.chi) best = { letter: LETTERS[k], chi, preview: plain.slice(0, 12) };
+        }
+        return best;
+    });
+
+    const key = columns.map(column => column.letter).join("");
+    const decryption = kind === "vigenere" ? decryptVigenere(ciphertext, key) : beaufort(ciphertext, key);
+    return { keyLength: length, key, columns, decryption, score: calculateEnglishScore(decryption) };
 }
