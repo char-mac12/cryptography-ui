@@ -1,5 +1,5 @@
 import './App.css'
-import type { ReactNode } from 'react'
+import { lazy, Suspense, type ReactNode } from 'react'
 import { HashRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 
 import Footer from './components/layout/Footer/Footer'
@@ -7,14 +7,17 @@ import Header from './components/layout/Header/Header'
 import NavBar from './components/layout/NavBar/NavBar'
 
 import ToolCatalogPage from './components/pages/ToolCatalogPage/ToolCatalogPage'
-import WorkshopPage from './components/pages/WorkshopPage/WorkshopPage'
-import ReferencePage from './components/pages/ReferencePage/ReferencePage'
-import DetectorPage from './components/pages/DetectorPage/DetectorPage'
-import AnalysisPage from './components/pages/AnalysisPage/AnalysisPage'
-import TimelinePage from './components/pages/ReferencePage/TimelinePage/TimelinePage'
-import DefinitionsPage from './components/pages/ReferencePage/DefinitionsPage/DefinitionsPage'
-import TablesPage from './components/pages/ReferencePage/TablesPage/TablesPage'
 import ErrorBoundary from './components/pages/Shared/ErrorBoundary/ErrorBoundary'
+
+// The catalog is the landing page; every other page loads on first visit,
+// so the quadgram table, KaTeX and the cipher tools aren't in the first download.
+const WorkshopPage = lazy(() => import('./components/pages/WorkshopPage/WorkshopPage'))
+const AnalysisPage = lazy(() => import('./components/pages/AnalysisPage/AnalysisPage'))
+const DetectorPage = lazy(() => import('./components/pages/DetectorPage/DetectorPage'))
+const ReferencePage = lazy(() => import('./components/pages/ReferencePage/ReferencePage'))
+const TimelinePage = lazy(() => import('./components/pages/ReferencePage/TimelinePage/TimelinePage'))
+const DefinitionsPage = lazy(() => import('./components/pages/ReferencePage/DefinitionsPage/DefinitionsPage'))
+const TablesPage = lazy(() => import('./components/pages/ReferencePage/TablesPage/TablesPage'))
 
 // Page-level safety net: keeps the header and nav usable if a page crashes,
 // and resets when the user navigates elsewhere.
@@ -23,7 +26,9 @@ function PageErrorBoundary({ children }: { children: ReactNode }) {
 
     return (
         <ErrorBoundary key={location.pathname} label="this page">
-            {children}
+            <Suspense fallback={<p className="page-loading" role="status">Loading…</p>}>
+                {children}
+            </Suspense>
         </ErrorBoundary>
     )
 }

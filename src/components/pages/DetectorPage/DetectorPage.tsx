@@ -7,7 +7,7 @@ import TextBox from "../Shared/ToolTextArea/TextBox/TextBox";
 import NoticeBox from "../WorkshopPage/WorkshopTool/Shared/NoticeBox/NoticeBox";
 import { detectCipher } from "../../../cryptography/detectors/detector";
 import type { CipherPrediction } from "../../../cryptography/detectors/types";
-import { isToolAvailable } from "../WorkshopPage/WorkshopTool/toolRegistry";
+import { isToolAvailable } from "../WorkshopPage/WorkshopTool/availableTools";
 import { analyses } from "../../../data/analysis";
 import { encryptCaesar } from "../../../cryptography/ciphers/caesar";
 import { encryptVigenere } from "../../../cryptography/ciphers/vigenere";

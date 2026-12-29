@@ -3,3 +3,10 @@
   display: flex;
   flex-direction: column;
 }
+.page-loading {
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}

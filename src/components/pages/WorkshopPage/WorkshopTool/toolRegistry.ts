@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import type { AvailableToolId } from './availableTools';
 import CaesarTool from './Tools/CipherTools/CaesarTool/CaesarTool';
 import VigenereTool from './Tools/CipherTools/VigenereTool/VigenereTool';
 import AtbashTool from './Tools/CipherTools/AtbashTool/AtbashTool';
@@ -12,10 +13,9 @@ import PolybiusTool from './Tools/EncodingTools/PolybiusTool/PolybiusTool';
 import NatoPhoneticTool from './Tools/EncodingTools/NatoPhoneticTool/NatoPhoneticTool';
 import TapCodeTool from './Tools/EncodingTools/TapCodeTool/TapCodeTool';
 
-// Single source of truth for which catalog entries have a working tool.
-// Add a tool here once it is ready and the catalog, selector and header
-// counts pick it up automatically.
-export const toolComponents: Record<string, ComponentType> = {
+// The component for each tool in availableTools.ts. The Record type makes a
+// tool listed there without a component (or vice versa) a compile error.
+export const toolComponents: Record<AvailableToolId, ComponentType> = {
     "caesar": CaesarTool,
     "vigenere": VigenereTool,
     "atbash": AtbashTool,
@@ -28,10 +28,4 @@ export const toolComponents: Record<string, ComponentType> = {
     "polybius": PolybiusTool,
     "nato-phonetic": NatoPhoneticTool,
     "tap-code": TapCodeTool,
-    // "semaphore": SemaphoreTool,
-    // "enigma": EnigmaTool,
 };
-
-export function isToolAvailable(id: string): boolean {
-    return id in toolComponents;
-}
