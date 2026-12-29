@@ -7,10 +7,11 @@ type SearchBarProps = {
 
 function SearchBar({ value, onChange }: SearchBarProps) {
     return <div className="search-bar">
-        <span className="search-icon">⌕</span>
+        <span className="search-icon" aria-hidden="true">⌕</span>
 
         <input
-            type="text"
+            type="search"
+            aria-label="Search tools"
             placeholder="Search ciphers..."
             value={value}
             onChange={(e) => onChange(e.target.value)}
@@ -18,7 +19,9 @@ function SearchBar({ value, onChange }: SearchBarProps) {
 
         {value && (
             <button 
+                type="button"
                 className="cancel-search"
+                aria-label="Clear search"
                 onClick={() => onChange("")}
             >
                 X
