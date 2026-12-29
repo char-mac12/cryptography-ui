@@ -1,0 +1,85 @@
+.enigma-settings {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+@media (max-width: 700px) {
+    .enigma-settings {
+        grid-template-columns: 1fr;
+    }
+}
+
+.enigma-rotor {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.9rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-default);
+}
+
+.enigma-rotor .parameter-select select {
+    width: 100%;
+}
+
+.enigma-slot {
+    color: var(--accent-primary);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.enigma-windows {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.enigma-window-letters {
+    padding: 0.2rem 0.6rem;
+    background: var(--bg-card);
+    border: 1px solid #7d673b;
+    color: var(--text-heading);
+    font-size: 1.1rem;
+    letter-spacing: 0.4em;
+}
+
+.enigma-path {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.enigma-path li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    min-width: 4.6rem;
+    padding: 0.45rem 0.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-default);
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    text-align: center;
+}
+
+.enigma-path li strong {
+    color: var(--text-heading);
+    font-size: 1rem;
+}
+
+.enigma-path li:first-child,
+.enigma-path li:last-child,
+.enigma-path li.reflector {
+    border-color: #7d673b;
+}
+
+.enigma-path li:last-child strong {
+    color: var(--accent-primary);
+}

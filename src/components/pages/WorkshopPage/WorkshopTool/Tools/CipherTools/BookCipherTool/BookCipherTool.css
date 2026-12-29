@@ -1,0 +1,33 @@
+.book-reset {
+    align-self: flex-start;
+}
+
+.book-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.6rem;
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-default);
+    color: var(--text-body);
+    font-size: 0.8rem;
+    line-height: 1.8;
+}
+
+.book-word sup {
+    margin-right: 0.15rem;
+    color: var(--text-muted);
+    font-size: 0.6rem;
+}
+
+.book-word.used {
+    color: var(--bg-card);
+    background: var(--accent-primary);
+    padding: 0 0.25rem;
+}
+
+.book-word.used sup {
+    color: var(--bg-card);
+}

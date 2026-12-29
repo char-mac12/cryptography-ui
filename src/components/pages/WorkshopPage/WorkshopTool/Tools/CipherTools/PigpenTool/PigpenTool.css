@@ -1,0 +1,87 @@
+.pigpen-glyph line {
+    stroke: var(--text-heading);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+}
+
+.pigpen-glyph circle {
+    fill: var(--accent-primary);
+}
+
+.pigpen-message {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.6rem;
+    padding: 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-default);
+}
+
+.pigpen-word {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.pigpen-other {
+    color: var(--text-muted);
+    padding: 0 0.2rem;
+}
+
+.pigpen-keyboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+    gap: 0.4rem;
+}
+
+.pigpen-keyboard button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.3rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-default);
+    color: var(--accent-primary);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.pigpen-keyboard button:hover {
+    border-color: var(--accent-primary);
+}
+
+.pigpen-keyboard .pigpen-key-wide {
+    grid-column: span 2;
+}
+
+.pigpen-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.pigpen-key-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.pigpen-key-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 64px);
+    gap: 0.35rem;
+}
+
+.pigpen-key-x {
+    display: grid;
+    grid-template-columns: repeat(3, 64px);
+    grid-template-rows: repeat(3, auto);
+    gap: 0.35rem;
+}
+
+/* Arrange the four X letters as top, left, right, bottom. */
+.pigpen-key-x > :nth-child(1) { grid-column: 2; grid-row: 1; }
+.pigpen-key-x > :nth-child(2) { grid-column: 1; grid-row: 2; }
+.pigpen-key-x > :nth-child(3) { grid-column: 3; grid-row: 2; }
+.pigpen-key-x > :nth-child(4) { grid-column: 2; grid-row: 3; }

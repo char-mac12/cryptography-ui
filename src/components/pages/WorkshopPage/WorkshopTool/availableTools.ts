@@ -17,6 +17,14 @@ export const AVAILABLE_TOOL_IDS = [
     "polybius",
     "nato-phonetic",
     "tap-code",
+    "columnar-transposition",
+    "enigma",
+    "ascii",
+    "binary",
+    "base64",
+    "semaphore",
+    "pigpen",
+    "book-cipher",
 ] as const;
 
 export type AvailableToolId = (typeof AVAILABLE_TOOL_IDS)[number];
