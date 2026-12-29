@@ -1,0 +1,79 @@
+.crack-table .crack-key {
+    color: var(--text-heading);
+    white-space: nowrap;
+}
+
+.crack-table {
+    width: 100%;
+}
+
+/* The decryption takes the space left over and is cut off with "…", so the
+   key, score and Use button always fit. The full text loads with Use. */
+.crack-table .crack-text {
+    width: 100%;
+    max-width: 0;
+    overflow: hidden;
+    font-family: var(--font-body);
+    letter-spacing: 0.03em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.crack-table tr.best td {
+    background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+}
+
+.crack-table tr.best .crack-text {
+    color: var(--text-heading);
+}
+
+.crack-more {
+    align-self: flex-start;
+}
+
+/* Phones: each row becomes a small card, key and score on top, text below. */
+@media (max-width: 600px) {
+    .crack-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    .crack-table tr {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        column-gap: 0.8rem;
+    }
+
+    .crack-table td {
+        border: none;
+    }
+
+    .crack-table tbody tr {
+        border-bottom: 1px solid var(--border-default);
+    }
+
+    .crack-table tr.best {
+        background: color-mix(in srgb, var(--accent-primary) 10%, transparent);
+    }
+
+    .crack-table tr.best td {
+        background: none;
+    }
+
+    .crack-table .crack-text {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: -webkit-box;
+        width: auto;
+        max-width: none;
+        padding-top: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+}
