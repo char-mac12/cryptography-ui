@@ -38,3 +38,12 @@ describe('Playfair solver panel', () => {
         expect(Array.from(container.querySelectorAll('textarea')).map(box => box.value).join(' ')).toMatch(/HIDETHEGOLDINTHETREXESTUMP/)
     })
 })
+
+describe('Playfair odd-length ciphertext', () => {
+    it('decrypts with padding and a notice instead of crashing', () => {
+        localStorage.setItem('cryptography-guide:playfair.mode', JSON.stringify('decrypt'))
+        localStorage.setItem('cryptography-guide:playfair.input', JSON.stringify('BMODZ'))
+        render(<MemoryRouter><PlayfairTool /></MemoryRouter>)
+        expect(screen.getByText(/always has an even number of letters/)).toBeInTheDocument()
+    })
+})

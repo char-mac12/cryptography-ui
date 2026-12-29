@@ -1,3 +1,4 @@
+import { decryptPlayfair, prepareCiphertext } from '../../../cryptography/ciphers/playfair'
 import { crackHill, crackHillWithCrib } from '../../../cryptography/solvers/crackers'
 import { encryptHill } from '../../../cryptography/ciphers/hill'
 import { solveColumnar } from '../../../cryptography/solvers/columnarSolver'
@@ -157,5 +158,13 @@ describe('Hill attacks', () => {
 
     it('finds nothing for a word that is not there', () => {
         expect(crackHillWithCrib(encryptHill(LETTER, 'DDCF'), 'zebrazebra')).toEqual([])
+    })
+})
+
+describe('Playfair odd-length ciphertext', () => {
+    it('pads the lone last letter instead of throwing', () => {
+        expect(prepareCiphertext('ABC')).toEqual(['AB', 'CX'])
+        expect(prepareCiphertext('ABX')).toEqual(['AB', 'XZ'])
+        expect(() => decryptPlayfair('BMODZ', 'MONARCHY')).not.toThrow()
     })
 })
