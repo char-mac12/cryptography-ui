@@ -8,7 +8,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "engines": {
     "node": ">=20"
@@ -27,5 +28,6 @@
     "url": "git+https://github.com/char-mac12/cryptography-ui.git",
     "directory": "mcp"
   },
-  "homepage": "https://char-mac12.github.io/cryptography-ui/"
+  "homepage": "https://char-mac12.github.io/cryptography-ui/",
+  "license": "MIT"
 }
