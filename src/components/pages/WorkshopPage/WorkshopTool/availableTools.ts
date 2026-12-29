@@ -42,6 +42,8 @@ export const AVAILABLE_TOOL_IDS = [
     "running-key",
     "double-transposition",
     "straddling-checkerboard",
+    "turning-grille",
+    "jefferson-wheel",
 ] as const;
 
 export type AvailableToolId = (typeof AVAILABLE_TOOL_IDS)[number];

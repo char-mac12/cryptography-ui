@@ -37,6 +37,8 @@ import PhoneKeypadTool from './Tools/EncodingTools/PhoneKeypadTool/PhoneKeypadTo
 import RunningKeyTool from './Tools/CipherTools/RunningKeyTool/RunningKeyTool';
 import DoubleTranspositionTool from './Tools/CipherTools/DoubleTranspositionTool/DoubleTranspositionTool';
 import StraddlingCheckerboardTool from './Tools/CipherTools/StraddlingCheckerboardTool/StraddlingCheckerboardTool';
+import TurningGrilleTool from './Tools/CipherTools/TurningGrilleTool/TurningGrilleTool';
+import JeffersonWheelTool from './Tools/CipherTools/JeffersonWheelTool/JeffersonWheelTool';
 
 // The component for each tool in availableTools.ts. The Record type makes a
 // tool listed there without a component (or vice versa) a compile error.
@@ -78,4 +80,6 @@ export const toolComponents: Record<AvailableToolId, ComponentType> = {
     "running-key": RunningKeyTool,
     "double-transposition": DoubleTranspositionTool,
     "straddling-checkerboard": StraddlingCheckerboardTool,
+    "turning-grille": TurningGrilleTool,
+    "jefferson-wheel": JeffersonWheelTool,
 };
