@@ -13,9 +13,9 @@ const cipherList = Object.entries(CIPHERS).map(([id, spec]) => `- ${id}: ${spec.
 const encodingList = Object.entries(ENCODINGS).map(([id, spec]) => `- ${id}: ${spec.description}`).join("\n");
 
 const cipherParams = {
-    key: z.string().optional().describe("Keyword or key (Vigenère, Beaufort, Autokey, keyword-substitution, columnar, Playfair, Four-square first key, Bifid, Hill, ADFGVX transposition keyword)."),
+    key: z.string().optional().describe("Keyword or key (Vigenère, Beaufort, Autokey, keyword-substitution, columnar, Playfair, Four-square first key, Bifid, Hill, ADFGVX transposition keyword, turning grille), the running key passage, the straddling checkerboard top row, or the Jefferson wheel disc order."),
     key2: z.string().optional().describe("Second key: Four-square's or double transposition's second keyword, ADFGVX's 36-character square, or the straddling checkerboard's number to add."),
-    shift: z.number().int().min(0).max(25).optional().describe("Caesar shift."),
+    shift: z.number().int().min(0).max(25).optional().describe("Caesar shift, or the Jefferson wheel's rows down."),
     a: z.number().int().optional().describe("Affine multiplier (coprime with 26)."),
     b: z.number().int().min(0).max(25).optional().describe("Affine offset."),
     rails: z.number().int().min(2).optional().describe("Rail fence rails."),

@@ -34,7 +34,7 @@ const SETTINGS: Record<string, CipherParams> = {
     beaufort: { key: 'ORBIT' }, autokey: { key: 'QUEEN' }, 'keyword-substitution': { key: 'ZEBRAS' },
     'rail-fence': { rails: 3 }, scytale: { turns: 4 }, columnar: { key: 'TIGER' }, playfair: { key: 'MONARCHY' },
     'four-square': { key: 'EXAMPLE', key2: 'KEYWORD' }, bifid: { key: 'BGWKZ', period: 5 }, hill: { key: 'DDCF' },
-    adfgvx: { key: 'PRIVACY' }, 'running-key': { key: 'It was the best of times, it was the worst of times, it was the age of wisdom' }, 'double-transposition': { key: 'ZEBRAS', key2: 'STRIPE' }, 'straddling-checkerboard': { key: 'SPY', key2: '1945' }, bacon: {}, enigma: { enigma: { rotors: ['II', 'IV', 'V'], positions: 'BLA', rings: 'BUL', plugboard: 'AV BS CG' } },
+    adfgvx: { key: 'PRIVACY' }, 'running-key': { key: 'It was the best of times, it was the worst of times, it was the age of wisdom' }, 'double-transposition': { key: 'ZEBRAS', key2: 'STRIPE' }, 'straddling-checkerboard': { key: 'SPY', key2: '1945' }, 'turning-grille': { key: 'FLEISSNER' }, 'jefferson-wheel': { key: '7 3 12 1 25 9', shift: 6 }, bacon: {}, enigma: { enigma: { rotors: ['II', 'IV', 'V'], positions: 'BLA', rings: 'BUL', plugboard: 'AV BS CG' } },
 }
 
 describe('MCP server', () => {

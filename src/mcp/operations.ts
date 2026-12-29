@@ -37,6 +37,8 @@ import { multiTapToText, textToMultiTap } from "../cryptography/encodings/phoneK
 import { decryptRunningKey, encryptRunningKey } from "../cryptography/ciphers/runningKey";
 import { decryptDoubleTransposition, encryptDoubleTransposition } from "../cryptography/ciphers/doubleTransposition";
 import { buildCheckerboard, decryptCheckerboard, encryptCheckerboard } from "../cryptography/ciphers/straddlingCheckerboard";
+import { decryptTurningGrille, encryptTurningGrille } from "../cryptography/ciphers/turningGrille";
+import { DEFAULT_DISC_ORDER, decryptJefferson, encryptJefferson, parseDiscOrder } from "../cryptography/ciphers/jeffersonWheel";
 import { analyseText } from "../cryptography/analysis/analyser";
 import { quadgramScore } from "../cryptography/analysis/quadgramScore";
 import { kasiskiReport } from "../cryptography/analysis/kasiski";
@@ -107,6 +109,13 @@ interface CipherSpec {
     decrypt: (text: string, params: CipherParams) => string;
 }
 
+function discOrder(key: string | undefined): number[] {
+    if (!key) return DEFAULT_DISC_ORDER;
+    const order = parseDiscOrder(key);
+    if (!order) throw new InputError("The disc order must be distinct numbers from 1 to 25.");
+    return order;
+}
+
 const square = (params: CipherParams) => (params.key2 ?? ADFGVX_DEFAULT_SQUARE);
 
 export const CIPHERS = {
@@ -171,6 +180,16 @@ export const CIPHERS = {
         description: 'Letters to digits: top row from "key" (default ETAONRIS) with blanks at 2 and 6; optional "key2" is a number added digit by digit without carrying.',
         encrypt: (text, p) => encryptCheckerboard(text, buildCheckerboard(p.key || undefined), p.key2 ?? ""),
         decrypt: (text, p) => decryptCheckerboard(text, buildCheckerboard(p.key || undefined), p.key2 ?? ""),
+    },
+    "turning-grille": {
+        description: 'A 6×6 grille whose holes are picked by "key"; pads with X to whole grids. Removes non-letters.',
+        encrypt: (text, p) => encryptTurningGrille(text, need(p.key, "key", "Turning grille")),
+        decrypt: (text, p) => decryptTurningGrille(text, need(p.key, "key", "Turning grille")),
+    },
+    "jefferson-wheel": {
+        description: 'The site\'s 25-disc wheel: "key" is the disc order (e.g. "7 3 12 1", default 1–25) and "shift" the rows down to read (1–25).',
+        encrypt: (text, p) => encryptJefferson(text, discOrder(p.key), need(p.shift, "shift", "Jefferson wheel")),
+        decrypt: (text, p) => decryptJefferson(text, discOrder(p.key), need(p.shift, "shift", "Jefferson wheel")),
     },
     playfair: {
         description: 'Digraph cipher on a 5×5 square from "key" (J merged into I; doubled letters split with X).',

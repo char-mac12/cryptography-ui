@@ -1,0 +1,56 @@
+.jefferson-shuffle {
+    align-self: flex-end;
+}
+
+.jefferson-wheel {
+    display: flex;
+    gap: 3px;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 0.3rem;
+}
+
+.jefferson-disc {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    align-items: center;
+    width: 2rem;
+    padding: 0.25rem 0;
+    border: 1px solid var(--border-default);
+    border-radius: 0.5rem;
+    background: linear-gradient(90deg, var(--bg-panel), var(--bg-card) 45%, var(--bg-panel));
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--text-faint);
+}
+
+.jefferson-disc-number {
+    margin-bottom: 0.15rem;
+    color: var(--text-muted);
+    font-size: 0.65rem;
+}
+
+.jefferson-disc .plain,
+.jefferson-disc .cipher {
+    align-self: stretch;
+    text-align: center;
+    font-weight: 600;
+}
+
+.jefferson-disc .plain,
+.jefferson-key.plain {
+    background: color-mix(in srgb, var(--accent-primary) 22%, transparent);
+    color: var(--text-heading);
+}
+
+.jefferson-disc .cipher,
+.jefferson-key.cipher {
+    background: color-mix(in srgb, var(--status-success) 22%, transparent);
+    color: var(--success-text);
+}
+
+.jefferson-key {
+    padding: 0 0.25rem;
+}

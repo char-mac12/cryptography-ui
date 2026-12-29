@@ -1,0 +1,46 @@
+.grille-turns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.grille-turns .tool-button.selected {
+    border-color: var(--accent-primary);
+    background: color-mix(in srgb, var(--accent-primary) 14%, var(--bg-card));
+}
+
+.grille-board {
+    display: grid;
+    gap: 2px;
+    width: fit-content;
+    padding: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-panel);
+}
+
+.grille-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+}
+
+.grille-cell.covered {
+    background: color-mix(in srgb, var(--accent-primary) 22%, var(--bg-panel));
+}
+
+.grille-cell.written {
+    background: color-mix(in srgb, var(--accent-primary) 22%, var(--bg-panel));
+    color: var(--text-faint);
+}
+
+.grille-cell.hole {
+    border-radius: 3px;
+    background: var(--bg-main);
+    box-shadow: inset 0 0 0 1px var(--accent-primary);
+    color: var(--text-heading);
+    font-weight: 600;
+}
