@@ -12,6 +12,8 @@ export interface TimelineEvent {
     toolId?: string;
     /** Analysis page that demonstrates the technique, if any. */
     analysisId?: string;
+    /** Modern cryptography demo, if any (see modernDemos.ts). */
+    demoId?: string;
 }
 
 export const TIMELINE_CATEGORIES: Record<TimelineCategory, string> = {
@@ -231,6 +233,7 @@ export const TIMELINE: TimelineEvent[] = [
         category: "modern",
         description: "Claude Shannon's \"Communication Theory of Secrecy Systems\" puts cryptography on a mathematical footing, proving the one-time pad is perfectly secure and introducing confusion and diffusion.",
         analysisId: "entropy",
+        demoId: "one-time-pad",
     },
     {
         date: "1963",
@@ -246,6 +249,7 @@ export const TIMELINE: TimelineEvent[] = [
         title: "Diffie–Hellman key exchange",
         category: "modern",
         description: "Whitfield Diffie and Martin Hellman publish \"New Directions in Cryptography\", showing two people can agree a secret key over a public channel: the birth of public-key cryptography.",
+        demoId: "diffie-hellman",
     },
     {
         date: "1977",
@@ -253,6 +257,7 @@ export const TIMELINE: TimelineEvent[] = [
         title: "DES and RSA",
         category: "modern",
         description: "The Data Encryption Standard becomes the US federal block cipher, and Rivest, Shamir and Adleman publish RSA, a public-key system based on the difficulty of factoring large numbers.",
+        demoId: "rsa",
     },
     {
         date: "1987",

@@ -1,0 +1,29 @@
+/* Paint-mixing analogy for Diffie–Hellman. */
+.paint {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.paint > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    width: 6.5rem;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    text-align: center;
+}
+
+.swatch {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+}
+
+.swatch.common { background: #e8c547; }
+.swatch.alice { background: #c0392b; }
+.swatch.bob { background: #2e6fb5; }
+.swatch.shared { background: color-mix(in srgb, color-mix(in srgb, #e8c547 34%, #c0392b) 50%, #2e6fb5); }

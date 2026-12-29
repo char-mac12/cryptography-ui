@@ -7,7 +7,7 @@ const PAGES = [
     '/workshop/morse', '/workshop/autokey', '/workshop/beaufort', '/workshop/keyword-substitution', '/workshop/scytale', '/workshop/hill', '/workshop/bifid', '/workshop/four-square', '/workshop/adfgvx', '/workshop/pigpen', '/workshop/semaphore', '/workshop/rail-fence',
     '/analysis/overview', '/analysis/frequency-analysis', '/analysis/index-of-coincidence',
     '/analysis/kasiski-examination', '/detector', '/reference', '/reference/timeline',
-    '/reference/glossary', '/reference/tables',
+    '/reference/glossary', '/reference/tables', '/reference/modern/one-time-pad', '/reference/modern/diffie-hellman', '/reference/modern/rsa', '/reference/modern/hashing',
 ]
 
 for (const theme of ['dark', 'light'] as const) {

@@ -20,6 +20,7 @@ const ReferencePage = lazyPage(() => import('./components/pages/ReferencePage/Re
 const TimelinePage = lazyPage(() => import('./components/pages/ReferencePage/TimelinePage/TimelinePage'))
 const DefinitionsPage = lazyPage(() => import('./components/pages/ReferencePage/DefinitionsPage/DefinitionsPage'))
 const TablesPage = lazyPage(() => import('./components/pages/ReferencePage/TablesPage/TablesPage'))
+const ModernPage = lazyPage(() => import('./components/pages/ReferencePage/ModernPage/ModernPage'))
 
 const loading = <p className="page-loading" role="status">Loading…</p>
 
@@ -101,6 +102,8 @@ function App() {
                             <Route path="/reference/timeline" element={<TimelinePage />} />
                             <Route path="/reference/definitions" element={<DefinitionsPage />} />
                             <Route path="/reference/tables" element={<TablesPage />} />
+                            <Route path="/reference/modern" element={<ModernPage />} />
+                            <Route path="/reference/modern/:demoId" element={<ModernPage />} />
 
                             <Route path="*" element={<ToolCatalogPage />} />
                         </Routes>

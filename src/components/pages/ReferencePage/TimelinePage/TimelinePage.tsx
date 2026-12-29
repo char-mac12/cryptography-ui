@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./TimelinePage.css";
 import ReferenceSubpage from "../ReferenceSubpage";
+import { MODERN_DEMOS } from "../../../../data/modernDemos";
 import { TIMELINE, TIMELINE_CATEGORIES, type TimelineCategory } from "../../../../data/timeline";
 import { catalog } from "../../../../data/catalog";
 import { analyses } from "../../../../data/analysis";
@@ -17,6 +18,7 @@ const ERAS = [
 const CATEGORY_IDS = Object.keys(TIMELINE_CATEGORIES) as TimelineCategory[];
 const TOOL_TITLES = Object.fromEntries(catalog.map(tool => [tool.id, tool.title]));
 const ANALYSIS_TITLES = Object.fromEntries(analyses.map(analysis => [analysis.id, analysis.title]));
+const DEMO_TITLES: Record<string, string> = Object.fromEntries(MODERN_DEMOS.map(demo => [demo.id, demo.title]));
 
 function eraOf(year: number) {
     return ERAS.find(era => year < era.until)!.name;
@@ -71,13 +73,16 @@ function TimelinePage() {
                                     <span className="timeline-tag">{TIMELINE_CATEGORIES[event.category]}</span>
                                     <h3>{event.title}</h3>
                                     <p>{event.description}</p>
-                                    {(event.toolId || event.analysisId) && (
+                                    {(event.toolId || event.analysisId || event.demoId) && (
                                         <div className="timeline-links">
                                             {event.toolId && (
                                                 <Link to={`/workshop/${event.toolId}`}>Try {TOOL_TITLES[event.toolId]} →</Link>
                                             )}
                                             {event.analysisId && (
                                                 <Link to={`/analysis/${event.analysisId}`}>{ANALYSIS_TITLES[event.analysisId]} →</Link>
+                                            )}
+                                            {event.demoId && (
+                                                <Link to={`/reference/modern/${event.demoId}`}>Try the {DEMO_TITLES[event.demoId]} demo →</Link>
                                             )}
                                         </div>
                                     )}
