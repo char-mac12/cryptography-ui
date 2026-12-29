@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import './VigenereTool.css'
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel';
 import CipherTextArea from '../../../CipherShared/CipherTextArea/CipherTextArea';
@@ -8,10 +7,11 @@ import VigenereConversionSection from './VigenereConversionSection/VigenereConve
 import ModeSelector from '../../../Shared/ModeSelector/ModeSelector';
 import { useHandoff } from '../../../../../Shared/handoff';
 import { useCipherText } from '../../../CipherShared/useCipherText';
+import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import { decryptVigenere, encryptVigenere } from '../../../../../../../cryptography/ciphers/vigenere';
 
 function VigenereTool() {
-    const [keyword, setKeyword] = useState("");
+    const [keyword, setKeyword] = usePersistentState("vigenere.keyword", "");
 
     // The cipher functions throw on an empty keyword, so pass text through
     // unchanged until the user has entered one.
@@ -20,6 +20,7 @@ function VigenereTool() {
     const { mode, setMode, swap, load, input, setInput, plaintext, ciphertext } = useCipherText(
         text => hasKeyword ? encryptVigenere(text, keyword) : text,
         text => hasKeyword ? decryptVigenere(text, keyword) : text,
+        "vigenere",
     );
     useHandoff("vigenere", handoff => {
         load(handoff.text, "decrypt");

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import '../../Shared/toolLayout.css';
 import './BinaryTool.css';
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel';
@@ -7,13 +6,14 @@ import EncodingModeSelector from '../../../EncodingShared/EncodingModeSelector/E
 import EncodingTextArea from '../../../EncodingShared/EncodingTextArea/EncodingTextArea';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
 import { useHandoff } from '../../../../../Shared/handoff';
+import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import { binaryToText, textToBinary } from '../../../../../../../cryptography/encodings/binary';
 
 const PLACE_VALUES = [128, 64, 32, 16, 8, 4, 2, 1];
 
 function BinaryTool() {
-    const [mode, setMode] = useState<'encode' | 'decode'>('encode');
-    const [input, setInput] = useState("");
+    const [mode, setMode] = usePersistentState<'encode' | 'decode'>("binary.mode", 'encode');
+    const [input, setInput] = usePersistentState("binary.input", "");
     useHandoff("binary", handoff => {
         setMode("decode");
         setInput(handoff.text);

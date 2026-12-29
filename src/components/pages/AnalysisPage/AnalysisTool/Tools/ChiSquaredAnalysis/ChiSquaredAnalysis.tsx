@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import TextBox from '../../../../Shared/ToolTextArea/TextBox/TextBox';
 import './ChiSquaredAnalysis.css';
 import { analyseChiSquared } from '../../../../../../cryptography/analysis/chiSquared';
@@ -8,10 +7,11 @@ import InfoPanel from '../../../../Shared/InfoPanel/InfoPanel';
 import { BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { useHandoff } from '../../../../Shared/handoff';
+import { usePersistentState } from '../../../../Shared/usePersistentState';
 import AnalysisResult from '../Shared/AnalysisResult/AnalysisResult';
 
 function ChiSquaredAnalysis() {
-    const [text, setText] = useState("");
+    const [text, setText] = usePersistentState("analysis.chi-squared.text", "");
     useHandoff("chi-squared", handoff => setText(handoff.text));
 
     const hasText = text.trim().length > 0;

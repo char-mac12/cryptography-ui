@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import TextBox from '../../../../Shared/ToolTextArea/TextBox/TextBox';
 import './IndexOfCoincidence.css';
 import ToolHeader from '../../../../Shared/ToolHeader/ToolHeader';
@@ -8,10 +7,11 @@ import 'katex/dist/katex.min.css';
 import { calculateIndexOfCoincidence } from '../../../../../../cryptography/analysis/indexOfCoincidence';
 import FrequencyChart from '../../../../WorkshopPage/WorkshopTool/CipherShared/FrequencySection/FrequencyChart/FrequencyChart';
 import { useHandoff } from '../../../../Shared/handoff';
+import { usePersistentState } from '../../../../Shared/usePersistentState';
 import AnalysisResult from '../Shared/AnalysisResult/AnalysisResult';
 
 function IndexOfCoincidence() {
-    const [text, setText] = useState("");
+    const [text, setText] = usePersistentState("analysis.index-of-coincidence.text", "");
     useHandoff("index-of-coincidence", handoff => setText(handoff.text));
 
     const hasText = text.trim().length > 0;

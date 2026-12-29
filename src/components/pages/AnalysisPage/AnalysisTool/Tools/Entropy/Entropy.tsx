@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import TextBox from '../../../../Shared/ToolTextArea/TextBox/TextBox';
 import './Entropy.css';
 import ToolHeader from '../../../../Shared/ToolHeader/ToolHeader';
@@ -9,10 +8,11 @@ import { calculateEntropy } from '../../../../../../cryptography/analysis/entrop
 import FrequencyChart from '../../../../WorkshopPage/WorkshopTool/CipherShared/FrequencySection/FrequencyChart/FrequencyChart';
 import { removeNonLetters } from '../../../../../../cryptography/utils/alphabet';
 import { useHandoff } from '../../../../Shared/handoff';
+import { usePersistentState } from '../../../../Shared/usePersistentState';
 import AnalysisResult from '../Shared/AnalysisResult/AnalysisResult';
 
 function Entropy() {
-    const [text, setText] = useState("");
+    const [text, setText] = usePersistentState("analysis.entropy.text", "");
     useHandoff("entropy", handoff => setText(handoff.text));
 
     const hasText = text.trim().length > 0;

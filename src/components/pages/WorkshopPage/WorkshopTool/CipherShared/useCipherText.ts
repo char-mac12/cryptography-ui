@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { usePersistentState } from "../../../Shared/usePersistentState";
 
 export type CipherMode = "encrypt" | "decrypt";
 
@@ -7,15 +7,17 @@ export type CipherMode = "encrypt" | "decrypt";
  * stored; the other box is always computed from it with the current key,
  * so the two can never get out of step.
  *
- * Pass encrypt/decrypt functions that close over the current key.
+ * Pass encrypt/decrypt functions that close over the current key. The text
+ * and mode are saved in the browser, so they survive a refresh.
  */
 export function useCipherText(
     encrypt: (text: string) => string,
     decrypt: (text: string) => string,
-    initialMode: CipherMode = "encrypt",
+    /** Saves the text and mode under this key (e.g. the tool id) across refreshes. */
+    storageKey: string,
 ) {
-    const [mode, setModeState] = useState<CipherMode>(initialMode);
-    const [input, setInput] = useState("");
+    const [mode, setModeState] = usePersistentState<CipherMode>(`${storageKey}.mode`, "encrypt");
+    const [input, setInput] = usePersistentState(`${storageKey}.input`, "");
 
     const output = mode === "encrypt" ? encrypt(input) : decrypt(input);
     const plaintext = mode === "encrypt" ? input : output;

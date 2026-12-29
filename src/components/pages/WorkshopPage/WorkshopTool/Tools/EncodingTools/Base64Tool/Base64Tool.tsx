@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import '../../Shared/toolLayout.css';
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel';
 import ToolHeader from '../../../../../Shared/ToolHeader/ToolHeader';
@@ -6,11 +5,12 @@ import EncodingModeSelector from '../../../EncodingShared/EncodingModeSelector/E
 import EncodingTextArea from '../../../EncodingShared/EncodingTextArea/EncodingTextArea';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
 import { useHandoff } from '../../../../../Shared/handoff';
+import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import { BASE64_ALPHABET, base64Groups, base64ToText, textToBase64 } from '../../../../../../../cryptography/encodings/base64';
 
 function Base64Tool() {
-    const [mode, setMode] = useState<'encode' | 'decode'>('encode');
-    const [input, setInput] = useState("");
+    const [mode, setMode] = usePersistentState<'encode' | 'decode'>("base64.mode", 'encode');
+    const [input, setInput] = usePersistentState("base64.input", "");
     useHandoff("base64", handoff => {
         setMode("decode");
         setInput(handoff.text);

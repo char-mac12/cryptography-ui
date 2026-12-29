@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import EncodingModeSelector from '../../../EncodingShared/EncodingModeSelector/EncodingModeSelector';
 import EncodingTextArea from '../../../EncodingShared/EncodingTextArea/EncodingTextArea';
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel'
@@ -7,12 +6,13 @@ import './MorseTool.css'
 import MorseConversionSection from './MorseConversionSection/MorseConversionSection';
 import MorseReference from './MorseReference/MorseReference';
 import { useHandoff } from '../../../../../Shared/handoff';
+import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import { characterToMorse, morseToCharacter } from '../../../../../../../cryptography/encodings/morseCode';
 
 function MorseTool() {
-    const [mode, setMode] = useState<'encode' | 'decode'>('encode');
+    const [mode, setMode] = usePersistentState<'encode' | 'decode'>("morse.mode", 'encode');
 
-    const [input, setInput] = useState("");
+    const [input, setInput] = usePersistentState("morse.input", "");
     useHandoff("morse", handoff => {
         setMode("decode");
         setInput(handoff.text);

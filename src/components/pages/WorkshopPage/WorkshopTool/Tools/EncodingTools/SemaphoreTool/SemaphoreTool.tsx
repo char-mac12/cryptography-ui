@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import '../../Shared/toolLayout.css';
 import './SemaphoreTool.css';
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel';
@@ -8,6 +7,7 @@ import EncodingTextArea from '../../../EncodingShared/EncodingTextArea/EncodingT
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
 import SemaphoreFigure from './SemaphoreFigure';
 import { useHandoff } from '../../../../../Shared/handoff';
+import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import {
     DIRECTION_ARROWS,
     SEMAPHORE,
@@ -19,8 +19,8 @@ import {
 const LETTERS = Object.keys(SEMAPHORE).sort();
 
 function SemaphoreTool() {
-    const [mode, setMode] = useState<'encode' | 'decode'>('encode');
-    const [input, setInput] = useState("");
+    const [mode, setMode] = usePersistentState<'encode' | 'decode'>("semaphore.mode", 'encode');
+    const [input, setInput] = usePersistentState("semaphore.input", "");
     useHandoff("semaphore", handoff => {
         setMode("decode");
         setInput(handoff.text);

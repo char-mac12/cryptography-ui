@@ -1,4 +1,3 @@
-import { useState } from "react";
 import InfoPanel from "../../../../../Shared/InfoPanel/InfoPanel";
 import CipherModeSelector from "../../../CipherShared/CipherModeSelector/CipherModeSelector";
 import CipherParameter from "../../../CipherShared/CipherParameter/CipherParameter";
@@ -9,14 +8,16 @@ import RailFenceVisualisation from "./RailFenceVisualisation/RailFenceVisualisat
 import { removeNonLetters } from "../../../../../../../cryptography/utils/alphabet";
 import { useHandoff } from '../../../../../Shared/handoff';
 import { useCipherText } from '../../../CipherShared/useCipherText';
+import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import RailFenceBruteForceDecrypter from "./RailFenceBruteForceDecrypter/RailFenceBruteForceDecrypter";
 
 function RailFenceTool() {
-    const [rails, setRails] = useState(3);
+    const [rails, setRails] = usePersistentState("rail-fence.rails", 3);
 
     const { mode, setMode, swap, load, setInput, plaintext, ciphertext } = useCipherText(
         text => encryptRailFence(text, rails),
         text => decryptRailFence(text, rails),
+        "rail-fence",
     );
     useHandoff("rail-fence", handoff => {
         if (typeof handoff.params?.rails === "number") setRails(handoff.params.rails);

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import '../../Shared/toolLayout.css';
 import './EnigmaTool.css';
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel';
@@ -8,6 +7,7 @@ import ParameterSelect from '../../../Shared/ParameterSelect/ParameterSelect';
 import KeywordInput from '../../../Shared/KeywordInput/KeywordInput';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
 import { useHandoff } from '../../../../../Shared/handoff';
+import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import {
     DEFAULT_ENIGMA_SETTINGS,
     REFLECTORS,
@@ -32,8 +32,8 @@ function replaceAt<T>(values: Triple<T>, index: number, value: T): Triple<T> {
 }
 
 function EnigmaTool() {
-    const [settings, setSettings] = useState<EnigmaSettings>(DEFAULT_ENIGMA_SETTINGS);
-    const [input, setInput] = useState("");
+    const [settings, setSettings] = usePersistentState<EnigmaSettings>("enigma.settings", DEFAULT_ENIGMA_SETTINGS);
+    const [input, setInput] = usePersistentState("enigma.input", "");
     useHandoff("enigma", handoff => setInput(handoff.text));
 
     const run = runEnigma(input, settings, 200);

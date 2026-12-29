@@ -74,3 +74,8 @@
     opacity: 0.35;
     cursor: default;
 }
+
+.text-box-actions {
+    display: flex;
+    gap: 0.35rem;
+}

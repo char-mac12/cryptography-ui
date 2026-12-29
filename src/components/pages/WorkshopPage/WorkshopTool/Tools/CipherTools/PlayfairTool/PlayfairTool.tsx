@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import './PlayfairTool.css'
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel';
 import CipherTextArea from '../../../CipherShared/CipherTextArea/CipherTextArea';
@@ -14,14 +13,16 @@ import PlayfairWalkthrough from './PlayfairWalkthrough/PlayfairWalkthrough';
 import CiphertextPreparation from './CiphertextPreparation/CiphertextPreparation';
 import { useHandoff } from '../../../../../Shared/handoff';
 import { useCipherText } from '../../../CipherShared/useCipherText';
+import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector';
 
 function PlayfairTool() {
-    const [keyword, setKeyword] = useState("");
+    const [keyword, setKeyword] = usePersistentState("playfair.keyword", "");
 
     const { mode, setMode, swap, load, setInput, plaintext, ciphertext } = useCipherText(
         text => encryptPlayfair(text, keyword),
         text => decryptPlayfair(text, keyword),
+        "playfair",
     );
     useHandoff("playfair", handoff => {
         if (typeof handoff.params?.keyword === "string") setKeyword(handoff.params.keyword);

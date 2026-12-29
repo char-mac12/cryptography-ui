@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import '../../Shared/toolLayout.css';
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel';
 import ToolHeader from '../../../../../Shared/ToolHeader/ToolHeader';
@@ -7,14 +6,15 @@ import EncodingTextArea from '../../../EncodingShared/EncodingTextArea/EncodingT
 import ParameterSelect from '../../../Shared/ParameterSelect/ParameterSelect';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
 import { useHandoff } from '../../../../../Shared/handoff';
+import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import { asciiToText, textToAscii, type AsciiFormat } from '../../../../../../../cryptography/encodings/ascii';
 
 const PRINTABLE = Array.from({ length: 95 }, (_, i) => i + 32);
 
 function AsciiTool() {
-    const [mode, setMode] = useState<'encode' | 'decode'>('encode');
-    const [format, setFormat] = useState<AsciiFormat>('decimal');
-    const [input, setInput] = useState("");
+    const [mode, setMode] = usePersistentState<'encode' | 'decode'>("ascii.mode", 'encode');
+    const [format, setFormat] = usePersistentState<AsciiFormat>("ascii.format", 'decimal');
+    const [input, setInput] = usePersistentState("ascii.input", "");
     useHandoff("ascii", handoff => {
         setMode("decode");
         setInput(handoff.text);

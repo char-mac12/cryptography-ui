@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import '../../Shared/toolLayout.css';
 import './PigpenTool.css';
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel';
@@ -7,6 +6,7 @@ import TextBox from '../../../../../Shared/ToolTextArea/TextBox/TextBox';
 import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
 import PigpenGlyph from './PigpenGlyph';
+import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import { PIGPEN_LETTERS, pigpenSymbol } from '../../../../../../../cryptography/ciphers/pigpen';
 
 const KEY_GROUPS = [
@@ -17,8 +17,8 @@ const KEY_GROUPS = [
 ];
 
 function PigpenTool() {
-    const [mode, setMode] = useState<'encrypt' | 'decrypt'>('encrypt');
-    const [text, setText] = useState("");
+    const [mode, setMode] = usePersistentState<'encrypt' | 'decrypt'>("pigpen.mode", 'encrypt');
+    const [text, setText] = usePersistentState("pigpen.text", "");
 
     const words = text.toUpperCase().split(/\s+/).filter(Boolean).slice(0, 40);
 

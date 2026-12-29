@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import TextBox from '../../../../Shared/ToolTextArea/TextBox/TextBox';
@@ -17,12 +16,13 @@ import {
 } from '../../../../../../cryptography/analysis/friedman';
 import { calculateIndexOfCoincidence } from '../../../../../../cryptography/analysis/indexOfCoincidence';
 import { useHandoff } from '../../../../Shared/handoff';
+import { usePersistentState } from '../../../../Shared/usePersistentState';
 import '../Shared/analysisLayout.css';
 
 function FriedmanTest() {
-    const [text, setText] = useState("");
+    const [text, setText] = usePersistentState("analysis.friedman-test.text", "");
     useHandoff("friedman-test", handoff => setText(handoff.text));
-    const [maxKeyLength, setMaxKeyLength] = useState("12");
+    const [maxKeyLength, setMaxKeyLength] = usePersistentState("analysis.friedman-test.maxKeyLength", "12");
 
     const ic = calculateIndexOfCoincidence(text);
     const hasText = ic.letterCount >= 2;

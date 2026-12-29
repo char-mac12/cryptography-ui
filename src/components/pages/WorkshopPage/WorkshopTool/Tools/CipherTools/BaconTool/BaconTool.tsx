@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import CipherTextArea from '../../../CipherShared/CipherTextArea/CipherTextArea'
 import FrequencySection from '../../../CipherShared/FrequencySection/FrequencySection'
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel'
@@ -7,12 +6,13 @@ import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherM
 import { decryptBacon, encryptBacon } from '../../../../../../../cryptography/ciphers/bacon'
 import { useHandoff } from '../../../../../Shared/handoff';
 import { useCipherText } from '../../../CipherShared/useCipherText';
+import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import ParameterSelect from '../../../Shared/ParameterSelect/ParameterSelect'
 
 function BaconTool() {
-    const [format, setFormat] = useState('AB');
+    const [format, setFormat] = usePersistentState("bacon.format", 'AB');
 
-    const { mode, setMode, swap, load, setInput, plaintext, ciphertext } = useCipherText(encryptBacon, decryptBacon);
+    const { mode, setMode, swap, load, setInput, plaintext, ciphertext } = useCipherText(encryptBacon, decryptBacon, "bacon");
     useHandoff("bacon", handoff => load(handoff.text, "decrypt"));
 
     const infoPanelText =
