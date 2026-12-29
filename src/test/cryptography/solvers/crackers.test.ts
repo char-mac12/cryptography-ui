@@ -1,3 +1,5 @@
+import { crackHill, crackHillWithCrib } from '../../../cryptography/solvers/crackers'
+import { encryptHill } from '../../../cryptography/ciphers/hill'
 import { solveColumnar } from '../../../cryptography/solvers/columnarSolver'
 import { encryptColumnar } from '../../../cryptography/ciphers/columnarTransposition'
 import { cipherAlphabetFromSolution, keywordForAlphabet } from '../../../cryptography/solvers/crackers'
@@ -123,5 +125,37 @@ describe('solveColumnar by key length', () => {
         // decryption, under a different keyword), so check the body and the round trip.
         expect(six.plaintext).toContain('GARDENGATEWILLBELEFTOPEN')
         expect(encryptColumnar(six.plaintext, six.keyword)).toBe(ciphertext)
+    })
+})
+
+describe('Hill attacks', () => {
+    const LETTER = 'The cargo will come ashore at the northern cove on the first dark night after the full moon. Keep the lanterns covered until you hear three short whistles, then signal twice from the cliff path. Trust nobody from the village, and burn this letter as soon as you have read it.'
+    const plain = LETTER.toUpperCase().replace(/[^A-Z]/g, '')
+
+    it('cracks a 2x2 key from ciphertext alone', () => {
+        const [best] = crackHill(encryptHill(LETTER, 'HILL'), 2)
+        expect(best.key).toBe('HILL')
+        expect(best.plaintext.startsWith(plain.slice(0, 40))).toBe(true)
+    })
+
+    it('cracks a 3x3 key from ciphertext alone', () => {
+        const start = performance.now()
+        const [best] = crackHill(encryptHill(LETTER, 'GYBNQKURP'), 3)
+        expect(best.key).toBe('GYBNQKURP')
+        expect(performance.now() - start).toBeLessThan(3000)
+    })
+
+    it('needs a few blocks of text', () => {
+        expect(crackHill('ABCDEF', 2)).toEqual([])
+    })
+
+    it('recovers a 2x2 key from a known word', () => {
+        const results = crackHillWithCrib(encryptHill(LETTER, 'DDCF'), 'lanterns')
+        expect(results[0].key).toBe('DDCF')
+        expect(results[0].plaintext.startsWith(plain.slice(0, 40))).toBe(true)
+    })
+
+    it('finds nothing for a word that is not there', () => {
+        expect(crackHillWithCrib(encryptHill(LETTER, 'DDCF'), 'zebrazebra')).toEqual([])
     })
 })
