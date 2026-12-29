@@ -6,6 +6,7 @@ import ToolTextArea from '../../../../../Shared/ToolTextArea/ToolTextArea';
 import ParameterSelect from '../../../Shared/ParameterSelect/ParameterSelect';
 import KeywordInput from '../../../Shared/KeywordInput/KeywordInput';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
+import EnigmaMachine from './EnigmaMachine/EnigmaMachine';
 import { useHandoff } from '../../../../../Shared/handoff';
 import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import {
@@ -38,6 +39,7 @@ function EnigmaTool() {
 
     const run = runEnigma(input, settings, 200);
     const lastPath = run.paths[run.paths.length - 1];
+    const windowsBefore = run.paths[run.paths.length - 2]?.windows ?? settings.positions.map(index => LETTERS[index]).join('');
     const startWindows = settings.positions.map(index => LETTERS[index]).join('');
     const duplicateRotors = new Set(settings.rotors).size < 3;
 
@@ -117,6 +119,11 @@ function EnigmaTool() {
                 <span className="enigma-window-letters">{run.finalPositions}</span>
                 <span className="tool-muted">after {run.paths.length === 200 ? '200+' : run.paths.length} key presses</span>
             </div>
+
+            <section className="tool-section">
+                <ToolHeader title="The Machine" />
+                <EnigmaMachine path={lastPath} windowsBefore={windowsBefore} onKey={letter => setInput(current => current + letter)} />
+            </section>
 
             <section className="tool-section">
                 <ToolHeader title="Signal Path" />
