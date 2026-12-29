@@ -20,6 +20,7 @@ import {
     detectTransposition,
     detectVigenere,
     profileLetters,
+    READABLE_SCORE,
 } from "./letterCipherDetectors";
 import type { CipherPrediction, DetectionResult } from "./types";
 
@@ -28,6 +29,10 @@ const MIN_CONFIDENCE = 20;
 const SHORT_TEXT = 40;
 // Results this far below the best one are noise next to a clear answer.
 const MAX_GAP_FROM_BEST = 50;
+// Single-alphabet ciphers with a tiny key. Each is a special case of simple
+// substitution, so when one already reads, a general substitution result
+// adds nothing (and its hill climbing can over-fit to a shade higher score).
+const SIMPLE_KEYED = new Set(["caesar", "rot13", "atbash", "affine"]);
 
 function isPrediction(value: CipherPrediction | null): value is CipherPrediction {
     return value !== null;
@@ -88,6 +93,14 @@ export function detectCipher(text: string): DetectionResult {
         detectSubstitution(profile),
         detectTransposition(profile),
     ].filter(isPrediction);
+
+    // Prefer the simplest explanation: drop the general substitution result
+    // when a cipher with a tiny key already decrypts the text.
+    const simpleKeyReads = candidates.some(prediction => SIMPLE_KEYED.has(prediction.id) && prediction.confidence >= READABLE_SCORE);
+    if (simpleKeyReads) {
+        const index = candidates.findIndex(prediction => prediction.id === "substitution");
+        if (index !== -1) candidates.splice(index, 1);
+    }
 
     // If the text already reads as English, decryptions that score lower are noise.
     const sorted = candidates

@@ -181,3 +181,14 @@ describe('solveVigenereKey', () => {
         expect(solveVigenereKey(letters, 6)).toBe('CRYPTO')
     })
 })
+
+describe('preferring the simplest key that reads', () => {
+    it('ranks Caesar first when the substitution solver over-fits the same text', () => {
+        // Caesar shift 3. The substitution solver can swap a couple of rare
+        // letters (DARK → PARK) and score a shade higher; Caesar must still win.
+        const result = detectCipher('WKH FDUJR ZLOO FRPH DVKRUH DW WKH QRUWKHUQ FRYH RQ WKH ILUVW GDUN QLJKW DIWHU WKH IXOO PRRQ')
+        expect(result.predictions[0].id).toBe('caesar')
+        expect(result.predictions[0].decryption).toMatch(/FIRST DARK NIGHT/)
+        expect(result.predictions.map(prediction => prediction.id)).not.toContain('substitution')
+    })
+})
