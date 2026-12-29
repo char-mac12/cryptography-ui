@@ -32,7 +32,7 @@ function BinaryTool() {
         <div className="tool-layout">
             <InfoPanel text="Computers store everything as bits, 0 or 1. Eight bits make a byte, which can hold a number from 0 to 255. Each character's code (its ASCII or UTF-8 value) is written in base 2: every position is worth double the one to its right, so 01000001 is 64 + 1 = 65, the letter A." />
 
-            <EncodingModeSelector mode={mode} setMode={setMode} />
+            <EncodingModeSelector mode={mode} setMode={newMode => { if (newMode !== mode) handleSwap(); }} />
 
             <EncodingTextArea mode={mode} input={input} output={output} setInput={setInput} onSwap={handleSwap} />
 

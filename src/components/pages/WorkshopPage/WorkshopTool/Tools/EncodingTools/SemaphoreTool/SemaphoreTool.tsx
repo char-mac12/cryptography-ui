@@ -41,7 +41,7 @@ function SemaphoreTool() {
         <div className="tool-layout">
             <InfoPanel text="Flag semaphore spells out letters with the positions of two hand-held flags, each held in one of eight directions. It was used between ships within sight of each other, and the letters fall into 'circles': A to G keep one flag down while the other moves around. Here each position is written as an arrow, as the observer sees the signaller." />
 
-            <EncodingModeSelector mode={mode} setMode={setMode} />
+            <EncodingModeSelector mode={mode} setMode={newMode => { if (newMode !== mode) handleSwap(); }} />
 
             <EncodingTextArea mode={mode} input={input} output={output} setInput={setInput} onSwap={handleSwap} />
 

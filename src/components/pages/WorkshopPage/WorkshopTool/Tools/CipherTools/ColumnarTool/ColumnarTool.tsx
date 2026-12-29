@@ -43,7 +43,7 @@ function ColumnarTool() {
             <InfoPanel text="A columnar transposition keeps every letter but scrambles their order. The message is written in rows under a keyword, then each column is read top to bottom, taking the columns in the alphabetical order of the keyword's letters. Because the letters themselves don't change, the ciphertext has exactly the letter frequencies of English." />
 
             <div className="tool-settings">
-                <CipherModeSelector mode={mode} setMode={setMode} />
+                <CipherModeSelector mode={mode} setMode={newMode => { if (newMode !== mode) handleSwap(); }} />
                 <KeywordInput label="Keyword" placeholder="e.g. ZEBRAS" value={keyword} onChange={setKeyword} />
             </div>
 

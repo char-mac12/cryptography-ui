@@ -36,7 +36,7 @@ function NatoPhoneticTool() {
         <div className="nato-phonetic-tool">
             <InfoPanel text={infoPanelText} />
 
-            <EncodingModeSelector mode={mode} setMode={setMode} />            
+            <EncodingModeSelector mode={mode} setMode={newMode => { if (newMode !== mode) handleSwap(); }} />            
             
             <EncodingTextArea
                 mode={mode}
