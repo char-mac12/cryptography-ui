@@ -1,0 +1,28 @@
+.share-button {
+    padding: 0.35rem 0.9rem;
+    background: transparent;
+    border: 1px solid var(--border-default);
+    color: var(--accent-primary);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.share-button:hover {
+    border-color: var(--accent-primary);
+}
+
+/* The tool selector with the Share button beside it. */
+.tool-picker-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+}
+
+.tool-picker-row > :first-child {
+    flex: 1;
+    min-width: 0;
+}

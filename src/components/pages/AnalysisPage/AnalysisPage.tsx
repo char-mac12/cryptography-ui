@@ -4,6 +4,7 @@ import { analyses } from "../../../data/analysis";
 import './AnalysisPage.css'
 import ReferencePanel from "../Shared/ReferencePanel/ReferencePanel";
 import AnalysisSelector from "./AnalysisSelector/AnalysisSelector";
+import ShareButton from "../Shared/ShareButton/ShareButton";
 import AnalysisTool from "./AnalysisTool/AnalysisTool";
 import ErrorBoundary from "../Shared/ErrorBoundary/ErrorBoundary";
 import { useVisited } from "../Shared/useVisited";
@@ -28,12 +29,15 @@ function AnalysisPage() {
                 <div className="analysis-main">
                     <h1>Analysis</h1>
 
-                    <AnalysisSelector
-                        selectedAnalysisId={analysisId ?? ""}
-                        setSelectedAnalysisId={(id) =>
-                            navigate(`/analysis/${id}`)
-                        }
-                    />
+                    <div className="tool-picker-row">
+                        <AnalysisSelector
+                            selectedAnalysisId={analysisId ?? ""}
+                            setSelectedAnalysisId={(id) =>
+                                navigate(`/analysis/${id}`)
+                            }
+                        />
+                        <ShareButton />
+                    </div>
 
                     {visited.map(id => {
                         const analysis = analyses.find(item => item.id === id);
