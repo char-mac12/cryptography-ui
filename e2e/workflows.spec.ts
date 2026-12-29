@@ -62,3 +62,19 @@ test('detector solves the substitution example in a worker without freezing typi
     for (let i = 0; i < 10; i++) await box.press('KeyQ')
     expect(Date.now() - start).toBeLessThan(1000)
 })
+
+test('detector solves a Playfair cipher on request and opens it in the workshop', async ({ page }) => {
+    // Opening of Pride and Prejudice, Playfair with keyword MONARCHY.
+    const ciphertext = 'KSSXRSMZPDWMFXKMXBSUQCMBGRNVULYKKCPDRSBXGAEQLCRAGAVHXALIXAXSNAHPNIAVRHPHDZWMLCXLSDFKYNRAPRIOXGGFFHUGUFMTKSLPFEANNYPDFGIULUGAIQNMXFGUPAIPMEBOORAONBCINABFPIKATLGMLKAKYQRAFKFYHAZMFHRHPDSXZDZLBFXAPAUGSUPESAKCGAPDLCGABTHPPDILZMMNWMBKYQIOAESEILPDRSCFSXHMAQKBKMKCPDKMKIDPEVPQMNLFDZHNIPNOFMMGNMRPCFMNKPCFKABRWEDPKMLABCIMMOSXLKADGMMGLTBSCYSXSMCB'
+    await page.goto('#/detector')
+    await visibleTextareas(page).first().fill(ciphertext)
+
+    const card = page.getByRole('article').filter({ hasText: 'Playfair' })
+    await card.getByRole('button', { name: 'Try to solve' }).click()
+    await expect(card.getByText('Solved', { exact: true })).toBeVisible({ timeout: 30_000 })
+    await expect(card).toContainText('ITISATRUTHUNIVERSAL')
+
+    await card.getByRole('link', { name: /Open in Workshop with this key/ }).click()
+    await expect(page).toHaveURL(/#\/workshop\/playfair$/)
+    await expect(visibleTextareas(page).nth(1)).toHaveValue(/^ITISATRUTHUNIVERSAL/)
+})
