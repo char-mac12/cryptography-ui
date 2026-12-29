@@ -94,9 +94,11 @@ describe('Tables page', () => {
     it('shows every encoding of the alphabet', () => {
         renderPage(<TablesPage />)
 
-        const rowA = screen.getByRole('cell', { name: 'Alfa' }).closest('tr')!
-        expect(within(rowA).getByText('.-')).toBeInTheDocument()
-        expect(within(rowA).getByText('01000001')).toBeInTheDocument()
-        expect(within(rowA).getByText('Z')).toBeInTheDocument() // Atbash
+        // Role queries are slow on a table this size, so read the cells directly.
+        const rows = Array.from(document.querySelectorAll('.reference-table tbody tr'))
+        const rowA = rows.find(row => row.textContent?.includes('Alfa'))!
+        const cells = Array.from(rowA.querySelectorAll('td')).map(cell => cell.textContent)
+
+        expect(cells).toEqual(['A', '1', 'Z', 'N', '65', '01000001', '.-', 'AAAAA', '11', '11', 'Alfa'])
     })
 })
