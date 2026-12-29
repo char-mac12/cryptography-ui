@@ -15,7 +15,7 @@
     font-family: var(--font-body);
     font-size: 1rem;
 
-    background-color: #161310;
+    background-color: var(--bg-card);
 
     transition:
         background-color 0.2s ease,
@@ -24,12 +24,12 @@
 
 .tap-code-grid td:hover {
     background-color: var(--accent-hover);
-    color: #161310;
+    color: var(--bg-card);
 }
 
 .tap-code-grid td.coordinate-cell {
     background-color: var(--accent-primary);
-    color: #161310;
+    color: var(--bg-card);
 }
 
 .tap-code-grid th {

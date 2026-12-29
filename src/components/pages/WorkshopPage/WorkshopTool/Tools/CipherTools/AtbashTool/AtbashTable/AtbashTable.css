@@ -23,7 +23,7 @@
 }
 
 .atbash-table th {
-    background-color: #161310;
+    background-color: var(--bg-card);
     color: var(--accent-primary);
 
     font-weight: 600;

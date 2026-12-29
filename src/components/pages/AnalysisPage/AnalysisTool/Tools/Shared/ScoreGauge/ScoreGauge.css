@@ -8,13 +8,13 @@
 .score-gauge-track {
     position: relative;
     height: 0.8rem;
-    background-color: rgba(201, 165, 90, 0.08);
+    background-color: color-mix(in srgb, var(--accent-primary) 8%, transparent);
     border: 1px solid var(--border-default);
 }
 
 .score-gauge-fill {
     height: 100%;
-    background: linear-gradient(90deg, #6B3A2A, #7D673B 50%, var(--accent-primary));
+    background: linear-gradient(90deg, var(--error-accent), var(--accent-dim) 50%, var(--accent-primary));
     transition: width 0.2s ease;
 }
 

@@ -3,12 +3,12 @@
     align-items: center;
     white-space: nowrap;
 
-    background-color: #161310;
-    border: 1px solid #7D673B;
+    background-color: var(--bg-card);
+    border: 1px solid var(--accent-dim);
 
     padding: 0.5rem 0.7rem;
 
-    color: #9A7E3F;
+    color: var(--accent-text-dim);
     font-size: 0.8rem;
     font-weight: 600;
     font-family: var(--font-body);

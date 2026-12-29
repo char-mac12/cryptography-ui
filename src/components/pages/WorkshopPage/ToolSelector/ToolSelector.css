@@ -7,7 +7,7 @@
 .tool-selector {
     width: 100%;
 
-    background-color: #161310;
+    background-color: var(--bg-card);
     color: var(--accent-primary);
 
     border: 1px solid var(--border-default);

@@ -77,7 +77,7 @@
 }
 
 .prediction.top {
-    border-color: #7D673B;
+    border-color: var(--accent-dim);
     border-left: 3px solid var(--accent-primary);
 }
 
@@ -100,8 +100,8 @@
 }
 
 .prediction-key {
-    background: #2A2218;
-    border: 1px solid #433823;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-strong);
     padding: 0.15rem 0.5rem;
 
     color: var(--accent-primary);
@@ -123,7 +123,7 @@
     flex: 1;
     max-width: 320px;
     height: 0.5rem;
-    background: rgba(201, 165, 90, 0.08);
+    background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
 }
 
 .prediction-confidence-track div {
@@ -183,7 +183,7 @@
 }
 
 .prediction-link.primary {
-    border-color: #7D673B;
+    border-color: var(--accent-dim);
     color: var(--accent-primary);
     font-weight: 600;
 }
@@ -252,7 +252,7 @@
 }
 
 .playfair-solver button:hover {
-    background: rgba(201, 165, 90, 0.12);
+    background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
 }
 
 .playfair-solver-progress {

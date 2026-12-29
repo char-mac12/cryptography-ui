@@ -1,5 +1,6 @@
 import logo from '../../../assets/crypto.png'
 import './Header.css'
+import ThemeToggle from '../ThemeToggle/ThemeToggle'
 import { catalog } from '../../../data/catalog'
 import { isToolAvailable } from '../../pages/WorkshopPage/WorkshopTool/availableTools'
 
@@ -24,6 +25,8 @@ function Header() {
             <div className="status-info">
                 <span>{availableTools.length} tools · {categoryCount} categories</span>
             </div>
+
+            <ThemeToggle />
         </header>
     )
 }

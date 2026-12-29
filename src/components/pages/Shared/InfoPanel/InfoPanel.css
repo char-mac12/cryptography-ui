@@ -1,5 +1,5 @@
 .info-panel {
-    background-color: #2A2218;
+    background-color: var(--bg-panel);
     padding: 1rem;
     margin: 0.5rem 0;
 
