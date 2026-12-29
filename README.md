@@ -32,6 +32,10 @@ npm run dev          # http://localhost:5173/cryptography-ui/
 
 CI runs lint, unit tests, build and browser tests on every pull request. Merging to `main` deploys to GitHub Pages.
 
+## MCP server for AI assistants
+
+The same cipher, analysis and cracking code is available to AI assistants such as Claude through an [MCP](https://modelcontextprotocol.io) server. The assistant does the reasoning while the server does the exact letter-level work. See [mcp/README.md](mcp/README.md) to build it and add it to Claude Code or Claude Desktop.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how the code is organised and step-by-step checklists for adding a tool or an analysis. Changes are listed in [CHANGELOG.md](CHANGELOG.md).

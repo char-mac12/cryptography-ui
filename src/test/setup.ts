@@ -16,6 +16,7 @@ if (jsdomStorage && typeof globalThis.localStorage === 'undefined') {
 // automatic cleanup: unmount rendered components between tests here.
 afterEach(() => {
     cleanup()
-    // Tools save their state in localStorage; start each test fresh.
-    localStorage.clear()
+    // Tools save their state in localStorage; start each test fresh. (Tests
+    // in the node environment, such as the MCP server's, have no storage.)
+    if (typeof localStorage !== 'undefined' && localStorage) localStorage.clear()
 })
