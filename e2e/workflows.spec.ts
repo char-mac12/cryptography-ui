@@ -46,3 +46,19 @@ test('copy button copies the output', async ({ page, context, browserName }) => 
     await expect(page.getByRole('button', { name: 'Copy ciphertext' })).toHaveText(/Copied/)
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('KHOOR')
 })
+
+test('detector solves the substitution example in a worker without freezing typing', async ({ page }) => {
+    await page.goto('#/detector')
+    await page.getByRole('button', { name: 'Substitution' }).click()
+
+    const top = page.getByRole('article').first()
+    await expect(top.getByRole('heading')).toHaveText('Simple Substitution Cipher')
+    await expect(top).toContainText('It was the best of times it was the worst of times')
+
+    // Typing stays responsive while the detector works.
+    const box = visibleTextareas(page).first()
+    await box.press('End')
+    const start = Date.now()
+    for (let i = 0; i < 10; i++) await box.press('KeyQ')
+    expect(Date.now() - start).toBeLessThan(1000)
+})
