@@ -1,8 +1,17 @@
-# Cryptography Guide
+<h1 align="center">Cryptography Guide</h1>
 
-**A hands-on way to learn how secret codes work, and how they're broken.**
+<p align="center"><strong>A hands-on way to learn how secret codes work, and how they're broken.</strong></p>
 
-**Live site:** https://char-mac12.github.io/cryptography-ui/
+<p align="center">
+  <a href="https://char-mac12.github.io/cryptography-ui/"><img alt="Live site" src="https://img.shields.io/badge/live%20site-open-c9a55a"></a>
+  <a href="https://github.com/char-mac12/cryptography-ui/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/char-mac12/cryptography-ui/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-blue"></a>
+  <a href="mcp/README.md"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-8a6dd8"></a>
+</p>
+
+<p align="center"><a href="https://char-mac12.github.io/cryptography-ui/"><strong>Open the live site →</strong></a></p>
+
+![The Tool Catalog: 28 ciphers and encodings, each with its era, origin and difficulty](docs/images/catalog.png)
 
 ## What is this?
 
@@ -16,12 +25,42 @@ Everything runs in your browser. Nothing you type is sent anywhere, and once loa
 
 ## What you can do
 
-- **Tool Catalog:** browse all 28 ciphers and encodings, filtered by difficulty and type, each with a short description.
-- **Workshop:** encrypt and decrypt with any of them: Caesar, Vigenère, Playfair, Enigma, Hill, ADFGVX, Morse, semaphore, Pigpen and more. Most tools walk through every step visually, and many have a **Crack It** panel that recovers the key from the ciphertext alone.
-- **Analysis:** 11 codebreaking techniques (frequency analysis, index of coincidence, Kasiski examination, the Friedman test, n-grams, entropy and more), each explained with the maths behind it, ready to run on your own text.
-- **Detector:** paste a mystery message and it guesses which cipher was used, explains why, and often decrypts it outright, with one click to open the right tool with the key filled in.
-- **Puzzles:** coded messages to crack, from beginner to advanced, with hints that teach a technique at each step, plus a new daily puzzle.
-- **Reference:** a timeline of cryptography through history, a glossary, and English letter-frequency tables.
+### 🔧 Workshop: encrypt, decrypt, and crack
+
+All 28 ciphers and encodings, including Caesar, Vigenère, Playfair, Enigma, Hill, ADFGVX, Morse, semaphore and Pigpen. Most tools walk through every step visually. Many have a **Crack It** panel that recovers the key from the ciphertext alone and shows how, like finding a Vigenère key length from the index of coincidence and then solving each column.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/vigenere-crack.png" alt="Cracking a Vigenère cipher: key-length bars, the recovered key LANTERN, and the decrypted message"></td>
+    <td width="50%"><img src="docs/images/enigma.png" alt="The Enigma machine: rotor windows and the path of one key press through the plugboard, rotors and reflector to the lampboard"></td>
+  </tr>
+  <tr>
+    <td align="center"><em>Crack a Vigenère cipher in three steps</em></td>
+    <td align="center"><em>Follow a key press through the Enigma machine</em></td>
+  </tr>
+</table>
+
+### 🔍 Detector: what cipher is this?
+
+Paste a mystery message and the Detector tests it against every cipher in the guide. It ranks the likely ones, explains its evidence, and often decrypts the message outright, with one click to open the right tool with the key filled in.
+
+![The Detector identifying a Vigenère cipher with key LANTERN at 90% confidence, with its reasons and the decrypted text](docs/images/detector.png)
+
+### 📊 Analysis: the codebreaker's toolkit
+
+11 techniques, including frequency analysis, chi-squared, index of coincidence, Kasiski examination, the Friedman test, n-grams, entropy and English scoring. Each is explained with the maths behind it, ready to run on your own text.
+
+![Observed letter frequencies of a ciphertext against expected English: the shifted pattern gives away a Caesar cipher](docs/images/frequency-chart.png)
+
+### 🧩 Puzzles: put it into practice
+
+Coded messages to crack, from beginner to advanced, plus a new daily puzzle. The hints teach a technique at each step, rather than just giving the answer away.
+
+<p align="center"><img src="docs/images/puzzles.png" alt="The Puzzles page: today's puzzle and the beginner puzzles" width="80%"></p>
+
+### 📚 Reference
+
+A timeline of cryptography through history, a glossary, and English letter-frequency tables.
 
 ## A quick taste
 
