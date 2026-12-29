@@ -1,5 +1,5 @@
 .tool-catalog-legend {
-    background-color: #161310;
+    background-color: var(--bg-card);
     border-top: 1px solid var(--border-default);
 
     padding: 0.2rem 1rem;

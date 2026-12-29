@@ -2,9 +2,9 @@
     display: inline-flex;
     align-items: center;
 
-    background-color: #2A2218;
+    background-color: var(--bg-panel);
     border-radius: 0.15rem;
-    color: #6D5C41;
+    color: var(--text-faint);
 
     padding: 0.2rem 0.5rem;
 

@@ -1,15 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@300;400;500;600&family=IM+Fell+English:ital@0;1&display=swap');
 
 :root {
+  color-scheme: dark;
+
   /* Backgrounds */
   --bg-main: #0d0b08;
   --bg-header: #100e0b;
   --bg-card: #161310;
+  --bg-raised: #231e16;
+  --bg-panel: #2a2218;
+  --row-stripe: rgba(255, 255, 255, 0.02);
 
   /* Text */
   --text-heading: #e8dfc8;
   --text-body: #c8bea5;
   --text-muted: #7a6e57;
+  --text-faint: #6d5c41;
 
   /* Fonts */
   --font-title: "Playfair Display", serif;
@@ -20,17 +26,113 @@
   /* Accents */
   --accent-primary: #c9a55a;
   --accent-hover: #e0b96b;
+  --accent-dim: #7d673b;
+  --accent-text-dim: #9a7e3f;
 
   /* Status */
   --status-success: #5a9a7a;
+  --success-text: #8fd1ae;
   --status-error: #a83232;
+  --error-accent: #a8503a;
+  --error-text: #c26a50;
+  --error-muted: #94482f;
+  --error-border: #43261c;
+  --error-bg: #2a1c15;
+  --neutral-bg: #1e1d18;
+  --neutral-border: #3a372c;
 
   /* Borders */
   --border-default: rgba(201, 165, 90, 0.18);
+  --border-subtle: #2e281a;
+  --border-strong: #433823;
 
   /* Charts */
   --chart-observed: #c9a55a;
   --chart-expected: #484ec0;
+}
+
+/*
+ * Light theme: parchment and ink. Used when chosen with the theme button,
+ * or when the system prefers light and nothing has been chosen.
+ */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-main: #f4ecd8;
+  --bg-header: #efe5cc;
+  --bg-card: #fbf6e9;
+  --bg-raised: #e9dcbd;
+  --bg-panel: #ece0c2;
+  --row-stripe: rgba(60, 40, 10, 0.04);
+
+  --text-heading: #2b2012;
+  --text-body: #3d3020;
+  --text-muted: #6b5a3e;
+  --text-faint: #7a6544;
+
+  --accent-primary: #8a6420;
+  --accent-hover: #6f4f15;
+  --accent-dim: #b8995c;
+  --accent-text-dim: #7a5a1e;
+
+  --status-success: #2f7a52;
+  --success-text: #1f6b43;
+  --status-error: #a32a2a;
+  --error-accent: #b0503a;
+  --error-text: #9c3f28;
+  --error-muted: #9c3f28;
+  --error-border: #d9b3a4;
+  --error-bg: #f6e3da;
+  --neutral-bg: #ebe4d2;
+  --neutral-border: #cfc3a6;
+
+  --border-default: rgba(110, 80, 30, 0.25);
+  --border-subtle: #ddd0b0;
+  --border-strong: #c9b68c;
+
+  --chart-observed: #a57a2a;
+  --chart-expected: #3d44b0;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+
+    --bg-main: #f4ecd8;
+    --bg-header: #efe5cc;
+    --bg-card: #fbf6e9;
+    --bg-raised: #e9dcbd;
+    --bg-panel: #ece0c2;
+    --row-stripe: rgba(60, 40, 10, 0.04);
+
+    --text-heading: #2b2012;
+    --text-body: #3d3020;
+    --text-muted: #6b5a3e;
+    --text-faint: #7a6544;
+
+    --accent-primary: #8a6420;
+    --accent-hover: #6f4f15;
+    --accent-dim: #b8995c;
+    --accent-text-dim: #7a5a1e;
+
+    --status-success: #2f7a52;
+    --success-text: #1f6b43;
+    --status-error: #a32a2a;
+    --error-accent: #b0503a;
+    --error-text: #9c3f28;
+    --error-muted: #9c3f28;
+    --error-border: #d9b3a4;
+    --error-bg: #f6e3da;
+    --neutral-bg: #ebe4d2;
+    --neutral-border: #cfc3a6;
+
+    --border-default: rgba(110, 80, 30, 0.25);
+    --border-subtle: #ddd0b0;
+    --border-strong: #c9b68c;
+
+    --chart-observed: #a57a2a;
+    --chart-expected: #3d44b0;
+  }
 }
 
 

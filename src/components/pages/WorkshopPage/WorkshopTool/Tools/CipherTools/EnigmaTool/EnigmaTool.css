@@ -40,7 +40,7 @@
 .enigma-window-letters {
     padding: 0.2rem 0.6rem;
     background: var(--bg-card);
-    border: 1px solid #7d673b;
+    border: 1px solid var(--accent-dim);
     color: var(--text-heading);
     font-size: 1.1rem;
     letter-spacing: 0.4em;
@@ -77,7 +77,7 @@
 .enigma-path li:first-child,
 .enigma-path li:last-child,
 .enigma-path li.reflector {
-    border-color: #7d673b;
+    border-color: var(--accent-dim);
 }
 
 .enigma-path li:last-child strong {

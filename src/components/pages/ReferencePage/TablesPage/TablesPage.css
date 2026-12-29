@@ -75,7 +75,7 @@
 
 .frequency-track {
     height: 0.55rem;
-    background: rgba(201, 165, 90, 0.08);
+    background: color-mix(in srgb, var(--accent-primary) 8%, transparent);
 }
 
 .frequency-track div {

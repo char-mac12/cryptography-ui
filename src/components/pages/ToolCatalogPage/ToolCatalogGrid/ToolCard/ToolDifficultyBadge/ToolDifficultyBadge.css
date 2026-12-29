@@ -1,5 +1,5 @@
 .tool-difficulty-badge {
-    color: #549667;
+    color: var(--status-success);
     font-size: 0.75rem;
     font-weight: 600;
     font-family: var(--font-body);

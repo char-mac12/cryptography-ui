@@ -2,7 +2,7 @@
     border: 1px solid var(--border-default);
     border-radius: 0.25rem;
 
-    background-color: #161310;
+    background-color: var(--bg-card);
 
     margin: 2rem 0;
 }

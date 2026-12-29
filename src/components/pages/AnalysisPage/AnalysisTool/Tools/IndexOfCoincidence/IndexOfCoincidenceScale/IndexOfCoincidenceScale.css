@@ -8,7 +8,7 @@
     position: relative;
     height: 10px;
     border-radius: 5px;
-    background: #e5e5e5;
+    background: var(--border-strong);
 }
 
 /* Reference points */
@@ -20,7 +20,7 @@
     height: 22px;
     transform: translate(-50%, -50%);
     border-radius: 2px;
-    background: #888;
+    background: var(--text-muted);
 }
 
 /* User marker */
@@ -37,7 +37,7 @@
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: #333;
+    background: var(--accent-primary);
 }
 
 .ic-scale-user-label {

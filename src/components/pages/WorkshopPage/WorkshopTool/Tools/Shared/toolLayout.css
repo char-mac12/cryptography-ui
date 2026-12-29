@@ -91,8 +91,8 @@
 .tool-chip {
     display: inline-block;
     padding: 0.15rem 0.45rem;
-    background: #2a2218;
-    border: 1px solid #433823;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-strong);
     color: var(--accent-primary);
     font-size: 0.75rem;
 }

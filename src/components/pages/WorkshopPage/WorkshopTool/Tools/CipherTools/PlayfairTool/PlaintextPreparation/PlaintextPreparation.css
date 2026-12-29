@@ -38,7 +38,7 @@
 
     padding: 0.5rem 0.75rem;
 
-    background-color: #161310;
+    background-color: var(--bg-card);
 
     border: 1px solid var(--border-default);
     border-radius: 0.15rem;
@@ -66,7 +66,7 @@
 
 .plaintext-pair {
     padding: 0.25rem 0.45rem;
-    background-color: #161310;
+    background-color: var(--bg-card);
     border: 1px solid var(--border-default);
     color: var(--accent-primary);
     font-family: var(--font-body);
@@ -75,22 +75,22 @@
 }
 
 .plaintext-pair.problem {
-    border-color: #a8503a;
-    background-color: rgba(168, 80, 58, 0.15);
+    border-color: var(--error-accent);
+    background-color: color-mix(in srgb, var(--error-accent) 15%, transparent);
 }
 
 .plaintext-pair.problem .mark {
-    color: #e0806a;
+    color: var(--error-text);
     font-weight: 700;
 }
 
 .plaintext-pair.added {
-    border-color: #5a9a7a;
-    background-color: rgba(90, 154, 122, 0.12);
+    border-color: var(--status-success);
+    background-color: color-mix(in srgb, var(--status-success) 12%, transparent);
 }
 
 .plaintext-pair.added .mark {
-    color: #8fd1ae;
+    color: var(--success-text);
     font-weight: 700;
 }
 
@@ -110,11 +110,11 @@
 }
 
 .plaintext-key.problem {
-    border-color: #a8503a;
-    background-color: rgba(168, 80, 58, 0.3);
+    border-color: var(--error-accent);
+    background-color: color-mix(in srgb, var(--error-accent) 30%, transparent);
 }
 
 .plaintext-key.added {
-    border-color: #5a9a7a;
-    background-color: rgba(90, 154, 122, 0.3);
+    border-color: var(--status-success);
+    background-color: color-mix(in srgb, var(--status-success) 30%, transparent);
 }

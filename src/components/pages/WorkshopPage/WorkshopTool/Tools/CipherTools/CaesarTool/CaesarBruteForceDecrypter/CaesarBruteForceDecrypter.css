@@ -46,7 +46,7 @@
 
 /* Hover effect */
 .caesar-brute-force tr:hover td {
-    background: rgba(201, 165, 90, 0.05);
+    background: color-mix(in srgb, var(--accent-primary) 5%, transparent);
 }
 
 
@@ -92,7 +92,7 @@
 }
 
 .caesar-brute-force .sort-controls select option {
-    background-color: var(--bg-surface, #1a1a1a);
-    color: var(--text-heading, #ffffff);
+    background-color: var(--bg-card);
+    color: var(--text-heading);
     padding: 0.4rem;
 }

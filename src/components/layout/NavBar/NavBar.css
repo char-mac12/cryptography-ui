@@ -2,7 +2,7 @@
     display: flex;
     overflow-x: auto;
 
-    background-color: #231E16;
+    background-color: var(--bg-raised);
     padding: 0 16px;
 
     border-bottom: 1px solid var(--border-default);

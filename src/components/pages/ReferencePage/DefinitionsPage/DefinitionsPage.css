@@ -78,7 +78,7 @@
     grid-template-columns: minmax(160px, 14rem) 1fr;
     gap: 1rem;
     padding: 0.7rem 0;
-    border-bottom: 1px solid rgba(201, 165, 90, 0.08);
+    border-bottom: 1px solid color-mix(in srgb, var(--accent-primary) 8%, transparent);
 }
 
 .definition dt {

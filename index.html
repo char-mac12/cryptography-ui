@@ -6,6 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cryptography Guide</title>
     <meta name="description" content="An interactive toolkit for learning classical ciphers, encodings and cryptanalysis." />
+      <script>
+      // Apply a saved theme before the page draws (see src/theme.ts).
+      try {
+        var theme = localStorage.getItem('cryptography-guide:theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

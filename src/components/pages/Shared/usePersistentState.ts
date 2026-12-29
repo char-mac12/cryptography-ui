@@ -42,11 +42,14 @@ export function usePersistentState<T>(key: string, initial: T) {
     return [value, setValue] as const;
 }
 
-/** Removes everything this site has saved. */
+/** Saved text and settings: everything under the prefix except preferences such as the theme. */
+const isSavedWork = (key: string) => key.startsWith(STORAGE_PREFIX) && key !== `${STORAGE_PREFIX}theme`;
+
+/** Removes all saved work (the theme choice stays). */
 export function clearSavedWork() {
     try {
         Object.keys(localStorage)
-            .filter(key => key.startsWith(STORAGE_PREFIX))
+            .filter(isSavedWork)
             .forEach(key => localStorage.removeItem(key));
     } catch {
         // Storage unavailable: nothing saved.
@@ -56,7 +59,7 @@ export function clearSavedWork() {
 /** Whether anything is saved. */
 export function hasSavedWork() {
     try {
-        return Object.keys(localStorage).some(key => key.startsWith(STORAGE_PREFIX));
+        return Object.keys(localStorage).some(isSavedWork);
     } catch {
         return false;
     }

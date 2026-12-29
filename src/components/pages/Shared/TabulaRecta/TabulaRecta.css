@@ -41,7 +41,7 @@
 }
 
 .tabula td.path {
-    background: rgba(201, 165, 90, 0.14);
+    background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
     color: var(--text-heading);
 }
 

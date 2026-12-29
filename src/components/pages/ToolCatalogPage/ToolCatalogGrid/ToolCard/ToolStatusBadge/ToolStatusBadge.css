@@ -2,10 +2,10 @@
     display: inline-flex;
     align-items: center;
 
-    background-color: #2A1C15;
-    border: 1px solid #43261C;
+    background-color: var(--error-bg);
+    border: 1px solid var(--error-border);
     border-radius: 0.15rem;
-    color: #94482F;
+    color: var(--error-muted);
 
     padding: 0.2rem 0.5rem;
 
@@ -17,7 +17,7 @@
 
 /* Encodings aren't "broken" ciphers, they were never secret: use a neutral tone */
 .tool-status-badge[data-status="not-encryption"] {
-    background-color: #1E1D18;
-    border-color: #3A372C;
+    background-color: var(--neutral-bg);
+    border-color: var(--neutral-border);
     color: var(--text-muted);
 }

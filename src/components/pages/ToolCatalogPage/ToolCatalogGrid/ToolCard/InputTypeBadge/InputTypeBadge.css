@@ -2,10 +2,10 @@
     display: inline-flex;
     align-items: center;
 
-    background-color: #231E16;
-    border: 1px solid #352D1D;
+    background-color: var(--bg-raised);
+    border: 1px solid var(--border-subtle);
     border-radius: 0.15rem;
-    color: #6D5C41;
+    color: var(--text-faint);
 
     padding: 0.2rem 0.5rem;
     margin: 1rem 0rem;

@@ -5,8 +5,8 @@
 
     padding: 16px;
 
-    background: #231E16;
-    border: 1px solid #231E16;
+    background: var(--bg-raised);
+    border: 1px solid var(--bg-raised);
 
     cursor: pointer;
 

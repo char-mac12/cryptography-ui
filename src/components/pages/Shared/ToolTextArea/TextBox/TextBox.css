@@ -44,7 +44,7 @@
 .text-box textarea:focus,
 .text-box input:focus {
     border-color: var(--accent-primary);
-    box-shadow: 0 0 0 2px rgba(201, 165, 90, 0.12);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-primary) 12%, transparent);
 }
 .text-box-header {
     display: flex;
