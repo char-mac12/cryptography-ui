@@ -1,11 +1,11 @@
-import { useDeferredValue, useMemo, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./DetectorPage.css";
 
 import InfoPanel from "../Shared/InfoPanel/InfoPanel";
 import TextBox from "../Shared/ToolTextArea/TextBox/TextBox";
 import NoticeBox from "../WorkshopPage/WorkshopTool/Shared/NoticeBox/NoticeBox";
-import { detectCipher } from "../../../cryptography/detectors/detector";
+import { useDetection } from "./useDetection";
 import type { CipherPrediction } from "../../../cryptography/detectors/types";
 import { isToolAvailable } from "../WorkshopPage/WorkshopTool/availableTools";
 import { analyses } from "../../../data/analysis";
@@ -16,6 +16,7 @@ import { encryptRailFence } from "../../../cryptography/ciphers/railFence";
 import { atbash } from "../../../cryptography/ciphers/atbash";
 import { characterToMorse } from "../../../cryptography/encodings/morseCode";
 import { encryptBacon } from "../../../cryptography/ciphers/bacon";
+import { encryptSubstitution, keywordAlphabet } from "../../../cryptography/ciphers/substitution";
 
 const SAMPLE =
     "It was the best of times it was the worst of times it was the age of wisdom " +
@@ -27,11 +28,28 @@ const EXAMPLES: { label: string; text: string }[] = [
     { label: "Vigenère", text: encryptVigenere(SAMPLE, "DICKENS") },
     { label: "Rail Fence", text: encryptRailFence(SAMPLE, 4) },
     { label: "Atbash", text: atbash(SAMPLE) },
+    { label: "Substitution", text: encryptSubstitution(SAMPLE, keywordAlphabet("TWOCITIES")) },
     { label: "Morse", text: characterToMorse("Meet at the old mill at noon") },
     { label: "Bacon", text: encryptBacon("Hidden in plain sight") },
 ];
 
 const ANALYSIS_TITLES = Object.fromEntries(analyses.map(a => [a.id, a.title]));
+
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+/** Two rows: each ciphertext letter above the plaintext letter it stands for. */
+function KeyMapping({ mapping }: { mapping: string }) {
+    const used = [...ALPHABET].map((letter, i) => [letter, mapping[i]]).filter(([, plain]) => plain !== "?");
+
+    return (
+        <table className="prediction-mapping" aria-label="Key: ciphertext letter to plaintext letter">
+            <tbody>
+                <tr><th scope="row">Cipher</th>{used.map(([cipher]) => <td key={cipher}>{cipher}</td>)}</tr>
+                <tr><th scope="row">Plain</th>{used.map(([cipher, plain]) => <td key={cipher}>{plain}</td>)}</tr>
+            </tbody>
+        </table>
+    );
+}
 
 function PredictionCard({ prediction, rank, text }: { prediction: CipherPrediction; rank: number; text: string }) {
     const workshopAvailable = prediction.toolId !== undefined && isToolAvailable(prediction.toolId);
@@ -62,9 +80,11 @@ function PredictionCard({ prediction, rank, text }: { prediction: CipherPredicti
                 {prediction.reasons.map(reason => <li key={reason}>{reason}</li>)}
             </ul>
 
+            {prediction.keyMapping && <KeyMapping mapping={prediction.keyMapping} />}
+
             {prediction.decryption && (
                 <div className="prediction-decryption">
-                    <span>{prediction.id === "substitution" ? "First guess" : "Decrypted"}</span>
+                    <span>{prediction.solved === false ? "Best attempt" : "Decrypted"}</span>
                     <p>{prediction.decryption}</p>
                 </div>
             )}
@@ -93,12 +113,12 @@ function PredictionCard({ prediction, rank, text }: { prediction: CipherPredicti
 
 function DetectorPage() {
     const [text, setText] = useState("");
-    // Detection brute-forces hundreds of keys; defer it so typing stays smooth.
-    const deferredText = useDeferredValue(text);
-    const result = useMemo(() => detectCipher(deferredText), [deferredText]);
-    const hasText = deferredText.trim().length > 0;
+    // Detection brute-forces hundreds of keys and can solve substitution
+    // ciphers, so it runs in a worker and the results follow a moment behind.
+    const { text: detectedText, result, pending } = useDetection(text);
+    const hasText = detectedText.trim().length > 0;
 
-    const infoPanelText = "Paste a ciphertext and the detector tests it against every cipher and encoding in this guide. Encodings like Morse and Bacon are recognised by their symbols. For letter ciphers it brute-forces Caesar, Atbash, Affine and Rail Fence keys, solves Vigenère keys from the index of coincidence, and checks structural clues for Playfair and substitution ciphers. Each attempt is ranked by how English the result reads.";
+    const infoPanelText = "Paste a ciphertext and the detector tests it against every cipher and encoding in this guide. Encodings like Morse and Bacon are recognised by their symbols. For letter ciphers it brute-forces Caesar, Atbash, Affine and Rail Fence keys, solves Vigenère keys from the index of coincidence, breaks simple substitution ciphers by hill climbing, and checks structural clues for Playfair. Each attempt is ranked by how English the result reads.";
 
     return (
         <section className="detector-page">
@@ -122,13 +142,15 @@ function DetectorPage() {
                 onChange={setText}
             />
 
+            {pending && text.trim() && <p className="detector-pending" role="status">Analysing…</p>}
+
             {result.notes.map(note => <NoticeBox key={note} text={note} />)}
 
             {hasText && result.predictions.length > 0 && (
                 <section className="results" aria-live="polite">
                     <h2>Most likely ciphers</h2>
                     {result.predictions.map((prediction, index) => (
-                        <PredictionCard key={prediction.id} prediction={prediction} rank={index + 1} text={deferredText} />
+                        <PredictionCard key={prediction.id} prediction={prediction} rank={index + 1} text={detectedText} />
                     ))}
                 </section>
             )}
