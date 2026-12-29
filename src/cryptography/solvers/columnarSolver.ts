@@ -13,6 +13,11 @@ export interface ColumnarSolution {
     score: number;
 }
 
+export interface ColumnarSolveResult extends ColumnarSolution {
+    /** The best order found for each keyword length tried, shortest first. */
+    byLength: ColumnarSolution[];
+}
+
 export interface ColumnarSolveOptions {
     /** Longest keyword to try. */
     maxColumns?: number;
@@ -49,7 +54,7 @@ export function keywordForOrder(order: number[]): string {
  * for short keywords, and by hill climbing (swapping and moving columns)
  * for longer ones.
  */
-export function solveColumnar(ciphertext: string, options: ColumnarSolveOptions = {}): ColumnarSolution {
+export function solveColumnar(ciphertext: string, options: ColumnarSolveOptions = {}): ColumnarSolveResult {
     const { seed = 1 } = options;
     const table = quadgramScoreTable();
     const text = normaliseText(ciphertext);
@@ -88,10 +93,13 @@ export function solveColumnar(ciphertext: string, options: ColumnarSolveOptions 
     };
 
     let best: { order: number[]; score: number } = { order: [0, 1], score: -Infinity };
+    const bestByLength = new Map<number, { order: number[]; score: number }>();
 
     const consider = (order: number[], value: number) => {
         // Normalise so different key lengths compare fairly (same text length, so total is fine).
         if (value > best.score) best = { order: [...order], score: value };
+        const current = bestByLength.get(order.length);
+        if (!current || value > current.score) bestByLength.set(order.length, { order: [...order], score: value });
     };
 
     const permute = (order: number[], k: number) => {
@@ -170,14 +178,17 @@ export function solveColumnar(ciphertext: string, options: ColumnarSolveOptions 
         consider(bestHere, bestHereScore);
     }
 
-    mapOrder(best.order);
-    const plaintext = Array.from({ length }, (_, i) => text[plainIndex[i]]).join("");
-
-    return {
-        columns: best.order.length,
-        order: best.order,
-        keyword: keywordForOrder(best.order),
-        plaintext,
-        score: length > 3 ? best.score / (length - 3) : -Infinity,
+    const describe = (found: { order: number[]; score: number }): ColumnarSolution => {
+        mapOrder(found.order);
+        return {
+            columns: found.order.length,
+            order: found.order,
+            keyword: keywordForOrder(found.order),
+            plaintext: Array.from({ length }, (_, i) => text[plainIndex[i]]).join(""),
+            score: length > 3 ? found.score / (length - 3) : -Infinity,
+        };
     };
+
+    const byLength = [...bestByLength.keys()].sort((a, b) => a - b).map(columns => describe(bestByLength.get(columns)!));
+    return { ...describe(best), byLength };
 }
