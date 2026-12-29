@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import './AffineTool.css'
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel';
 import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector';
@@ -10,6 +11,8 @@ import { useHandoff } from '../../../../../Shared/handoff';
 import { useCipherText } from '../../../CipherShared/useCipherText';
 import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import AffineConversionSection from './AffineConversionSection/AffineConversionSection';
+import CrackPanel from '../../Shared/CrackPanel/CrackPanel';
+import { crackAffine } from '../../../../../../../cryptography/solvers/crackers';
 
 function AffineTool() {
     const [a, setA] = usePersistentState("affine.a", 1);
@@ -25,6 +28,13 @@ function AffineTool() {
         if (typeof handoff.params?.b === "number") setB(handoff.params.b);
         load(handoff.text, "decrypt");
     });
+
+    const crackRows = useMemo(
+        () => mode === 'decrypt'
+            ? crackAffine(ciphertext).map(({ key, text, score }) => ({ id: `${key.a},${key.b}`, label: `a = ${key.a}, b = ${key.b}`, text, score }))
+            : [],
+        [mode, ciphertext],
+    );
 
     const handleAChange = (value: string) => setA(Number(value));
     const handleBChange = (value: string) => setB(Number(value));
@@ -70,6 +80,18 @@ function AffineTool() {
             />
 
             <AffineConversionSection text={input} a={a} b={b} mode={mode} />
+
+            {mode === 'decrypt' && (
+                <CrackPanel
+                    explanation="Only 12 values of a work (those sharing no factor with 26), and b can be 0–25, so there are just 312 keys. Try them all and rank each decryption by how much it looks like English."
+                    rows={crackRows}
+                    onUse={id => {
+                        const [newA, newB] = id.split(',').map(Number);
+                        setA(newA);
+                        setB(newB);
+                    }}
+                />
+            )}
 
             <FrequencySection 
                 mode={mode}
