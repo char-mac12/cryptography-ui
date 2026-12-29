@@ -7,6 +7,7 @@ import CipherTextArea from '../../../CipherShared/CipherTextArea/CipherTextArea'
 import KeywordInput from '../../../Shared/KeywordInput/KeywordInput';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
 import { useCipherText } from '../../../CipherShared/useCipherText';
+import HillCrackPanel from './HillCrackPanel';
 import { useHandoff } from '../../../../../Shared/handoff';
 import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import { decryptHill, encryptHill, hillKeyMatrix, hillKeyProblem, inverseMatrix } from '../../../../../../../cryptography/ciphers/hill';
@@ -56,6 +57,8 @@ function HillTool() {
             {problem && <NoticeBox text={problem} />}
 
             <CipherTextArea mode={mode} plaintext={plaintext} setPlaintext={setInput} ciphertext={ciphertext} setCiphertext={setInput} onSwap={swap} />
+
+            {mode === 'decrypt' && <HillCrackPanel ciphertext={ciphertext} onUse={setKey} />}
 
             {used && matrix && (
                 <section className="tool-section">
