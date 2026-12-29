@@ -24,6 +24,10 @@ import AutokeyTool from './Tools/CipherTools/AutokeyTool/AutokeyTool';
 import BeaufortTool from './Tools/CipherTools/BeaufortTool/BeaufortTool';
 import KeywordSubstitutionTool from './Tools/CipherTools/KeywordSubstitutionTool/KeywordSubstitutionTool';
 import ScytaleTool from './Tools/CipherTools/ScytaleTool/ScytaleTool';
+import HillTool from './Tools/CipherTools/HillTool/HillTool';
+import BifidTool from './Tools/CipherTools/BifidTool/BifidTool';
+import FourSquareTool from './Tools/CipherTools/FourSquareTool/FourSquareTool';
+import AdfgvxTool from './Tools/CipherTools/AdfgvxTool/AdfgvxTool';
 
 // The component for each tool in availableTools.ts. The Record type makes a
 // tool listed there without a component (or vice versa) a compile error.
@@ -52,4 +56,8 @@ export const toolComponents: Record<AvailableToolId, ComponentType> = {
     "beaufort": BeaufortTool,
     "keyword-substitution": KeywordSubstitutionTool,
     "scytale": ScytaleTool,
+    "hill": HillTool,
+    "bifid": BifidTool,
+    "four-square": FourSquareTool,
+    "adfgvx": AdfgvxTool,
 };

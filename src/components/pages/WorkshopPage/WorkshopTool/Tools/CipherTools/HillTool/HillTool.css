@@ -1,0 +1,40 @@
+.hill-matrices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.hill-matrices > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.hill-matrix {
+    border-collapse: collapse;
+    border-left: 2px solid var(--accent-primary);
+    border-right: 2px solid var(--accent-primary);
+    font-family: var(--font-body);
+}
+
+.hill-matrix td {
+    min-width: 2.2rem;
+    padding: 0.3rem 0.5rem;
+    color: var(--text-heading);
+    text-align: center;
+}
+
+.hill-blocks {
+    margin: 0;
+    padding-left: 0;
+    list-style-position: inside;
+    color: var(--text-body);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.hill-blocks strong {
+    color: var(--accent-primary);
+}
