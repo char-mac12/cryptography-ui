@@ -31,7 +31,7 @@ export const TAP_CODE: Record<string, string> = {
     Z: "55",
 };
 
-const TAP_CODE_TO_CHARACTER: Record<string, string> =
+export const TAP_CODE_TO_CHARACTER: Record<string, string> =
     Object.fromEntries(
         Object.entries(TAP_CODE)
             .filter(([character]) => character !== "K")
