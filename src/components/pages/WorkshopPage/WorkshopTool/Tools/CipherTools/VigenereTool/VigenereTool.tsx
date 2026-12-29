@@ -9,6 +9,7 @@ import CollapsiblePanel from '../../../Shared/CollapsiblePanel/CollapsiblePanel'
 import ModeSelector from '../../../Shared/ModeSelector/ModeSelector';
 import { useHandoff } from '../../../../../Shared/handoff';
 import { useCipherText } from '../../../CipherShared/useCipherText';
+import PolyalphabeticCrack from '../../Shared/PolyalphabeticCrack/PolyalphabeticCrack';
 import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import { decryptVigenere, encryptVigenere } from '../../../../../../../cryptography/ciphers/vigenere';
 
@@ -60,6 +61,8 @@ function VigenereTool() {
                 setCiphertext={setInput}
                 onSwap={swap}
             />
+
+            {mode === 'decrypt' && <PolyalphabeticCrack ciphertext={ciphertext} kind="vigenere" onUse={setKeyword} />}
 
             <CollapsiblePanel title="Keyword and Vigenère Square" defaultOpen>
                 <VigenereVisualisation text={input} keyword={keyword} mode={mode} />
