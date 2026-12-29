@@ -1,0 +1,268 @@
+/* Learn hub */
+
+.learn-page h2 {
+    margin-top: 1rem;
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--text-heading);
+}
+
+.learn-paths {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.learn-path-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 1.2rem;
+    border: 1px solid var(--border-default);
+    background: var(--bg-card);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+}
+
+.learn-path-card:hover {
+    border-color: var(--accent-primary);
+}
+
+.learn-path-card.complete {
+    border-color: var(--status-success);
+}
+
+.learn-path-level {
+    color: var(--accent-primary);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.learn-path-title {
+    color: var(--text-heading);
+    font-family: var(--font-title);
+    font-size: 1.15rem;
+}
+
+.learn-path-summary {
+    flex: 1;
+    color: var(--text-body);
+    font-size: 0.8rem;
+    line-height: 1.55;
+}
+
+.learn-path-status {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.learn-path-card.complete .learn-path-status {
+    color: var(--success-text);
+}
+
+.learn-path-bar {
+    display: block;
+    height: 3px;
+    background: var(--border-default);
+}
+
+.learn-path-bar > span {
+    display: block;
+    height: 100%;
+    background: var(--accent-primary);
+}
+
+.learn-path-card.complete .learn-path-bar > span {
+    background: var(--status-success);
+}
+
+/* A path's steps */
+
+.lesson-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lesson-step {
+    border: 1px solid var(--border-default);
+    background: var(--bg-card);
+}
+
+.lesson-step.open {
+    border-color: var(--accent-primary);
+}
+
+.lesson-steps h2 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.lesson-step-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    width: 100%;
+    padding: 0.85rem 1.1rem;
+    border: none;
+    background: none;
+    color: var(--text-heading);
+    font-family: var(--font-title);
+    font-size: 1.05rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.lesson-step-header:disabled {
+    color: var(--text-faint);
+    cursor: default;
+}
+
+.lesson-step-number {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 50%;
+    color: var(--accent-primary);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+}
+
+.lesson-step.done .lesson-step-number {
+    border-color: var(--status-success);
+    color: var(--success-text);
+}
+
+.lesson-step-header:disabled .lesson-step-number {
+    color: var(--text-faint);
+}
+
+.lesson-step-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 0 1.1rem 1.2rem 3.7rem;
+}
+
+.lesson-step-body > p {
+    max-width: 44rem;
+    margin: 0;
+    color: var(--text-body);
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+.lesson-step-body .puzzle-ciphertext {
+    align-self: stretch;
+    font-size: 0.9rem;
+}
+
+.lesson-question {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    align-self: stretch;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.lesson-question label,
+.lesson-question legend {
+    padding: 0;
+    margin-bottom: 0.6rem;
+    color: var(--text-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.lesson-answer-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.lesson-answer-row input {
+    flex: 1 1 12rem;
+    min-width: 0;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--border-default);
+    background: var(--bg-main);
+    color: var(--text-heading);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+}
+
+.lesson-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.lesson-choice {
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-main);
+    color: var(--text-body);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.lesson-choice:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-heading);
+}
+
+.lesson-choice.wrong {
+    border-color: var(--status-error);
+    color: var(--error-text);
+}
+
+.lesson-correct {
+    align-self: stretch;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--status-success);
+    background: color-mix(in srgb, var(--status-success) 8%, transparent);
+}
+
+.lesson-correct p {
+    margin: 0;
+    color: var(--text-body);
+    font-size: 0.85rem;
+    line-height: 1.65;
+}
+
+.lesson-correct p + p {
+    margin-top: 0.4rem;
+}
+
+.lesson-correct strong {
+    color: var(--success-text);
+    font-family: var(--font-body);
+    letter-spacing: 0.04em;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+    .lesson-step-body {
+        padding-left: 1.1rem;
+    }
+}

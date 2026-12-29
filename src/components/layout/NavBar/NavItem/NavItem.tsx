@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NavLink, useLocation, useMatch } from "react-router-dom";
+import { NavLink, matchPath, useLocation } from "react-router-dom";
 import "./NavItem.css"
 
 interface NavItemProps {
@@ -7,15 +7,16 @@ interface NavItemProps {
     description: string
     /** Where the tab goes before the section has been visited. */
     path: string
-    /** Pattern for when the tab counts as selected, e.g. "/workshop/:toolId". */
-    matchPath?: string;
+    /** Pattern(s) for when the tab counts as selected, e.g. "/workshop/:toolId". */
+    matchPath?: string | string[];
     /** Return to the last page visited in this section instead of `path`. */
     rememberLast?: boolean;
 }
 
 function NavItem(props: NavItemProps) {
     const location = useLocation();
-    const isExtraMatch = useMatch(props.matchPath ?? props.path);
+    const patterns = [props.matchPath ?? props.path].flat();
+    const isExtraMatch = patterns.some(pattern => matchPath(pattern, location.pathname) !== null);
     const [lastPath, setLastPath] = useState(props.path);
 
     if (props.rememberLast && isExtraMatch && location.pathname !== lastPath) {
