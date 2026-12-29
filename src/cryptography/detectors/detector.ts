@@ -15,6 +15,7 @@ import {
     detectBaudot,
     detectMultiTap,
 } from "./encodingDetectors";
+import { detectAdfgvx, detectAutokey, detectBeaufort, detectHill, detectScytale, detectSquareCipher, detectStraddlingCheckerboard } from "./moreCipherDetectors";
 import {
     detectAffine,
     detectAtbash,
@@ -39,6 +40,10 @@ const MAX_GAP_FROM_BEST = 50;
 // substitution, so when one already reads, a general substitution result
 // adds nothing (and its hill climbing can over-fit to a shade higher score).
 const SIMPLE_KEYED = new Set(["caesar", "rot13", "atbash", "affine"]);
+// Transpositions with a small key: if one reads, the letters were only
+// moved, and a substitution "solve" of the same text is over-fitting (it
+// happens on short texts, where hill climbing can bend anything into English).
+const SMALL_TRANSPOSITIONS = new Set(["rail-fence", "scytale", "columnar-transposition"]);
 
 function isPrediction(value: CipherPrediction | null): value is CipherPrediction {
     return value !== null;
@@ -70,6 +75,8 @@ export function detectCipher(text: string): DetectionResult {
         detectUrlEncoding(trimmed),
         detectBaudot(trimmed),
         detectMultiTap(trimmed),
+        detectAdfgvx(trimmed),
+        detectStraddlingCheckerboard(trimmed),
     ].filter(isPrediction);
 
     const profile = profileLetters(trimmed);
@@ -104,11 +111,17 @@ export function detectCipher(text: string): DetectionResult {
         detectPlayfair(profile),
         detectSubstitution(profile),
         detectTransposition(profile),
+        detectBeaufort(profile),
+        detectAutokey(profile),
+        detectHill(profile),
+        detectScytale(profile),
+        detectSquareCipher(profile),
     ].filter(isPrediction);
 
     // Prefer the simplest explanation: drop the general substitution result
     // when a cipher with a tiny key already decrypts the text.
-    const simpleKeyReads = candidates.some(prediction => SIMPLE_KEYED.has(prediction.id) && prediction.confidence >= READABLE_SCORE);
+    const simpleKeyReads = candidates.some(prediction =>
+        (SIMPLE_KEYED.has(prediction.id) || SMALL_TRANSPOSITIONS.has(prediction.id)) && prediction.confidence >= READABLE_SCORE);
     if (simpleKeyReads) {
         const index = candidates.findIndex(prediction => prediction.id === "substitution");
         if (index !== -1) candidates.splice(index, 1);

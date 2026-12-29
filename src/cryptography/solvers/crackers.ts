@@ -304,3 +304,56 @@ export function crackHillWithCrib(ciphertext: string, crib: string): HillCrack[]
     }
     return results.sort((a, b) => b.score - a.score);
 }
+
+export interface AutokeyCrack {
+    primer: string;
+    plaintext: string;
+    /** English score 0–100 of the start of the decryption. */
+    score: number;
+}
+
+/**
+ * Breaks an autokey cipher without its primer. With a primer of length L,
+ * plaintext letter i is ciphertext i minus plaintext i − L, so the letters
+ * at positions j, j + L, j + 2L… depend only on primer letter j. Each such
+ * chain is solved on its own, like a Vigenère column: try all 26 primer
+ * letters and keep the one whose chain has the most English letter counts.
+ */
+export function crackAutokey(ciphertext: string, maxPrimer = 12): AutokeyCrack[] {
+    const codes = [...onlyLetters(ciphertext)].map(char => char.charCodeAt(0) - 65);
+    if (codes.length < 20) return [];
+    const results: AutokeyCrack[] = [];
+    for (let length = 1; length <= Math.min(maxPrimer, Math.floor(codes.length / 4)); length++) {
+        const plain = new Array<number>(codes.length);
+        let primer = "";
+        for (let start = 0; start < length; start++) {
+            let best = 0;
+            let bestChi = Infinity;
+            for (let k = 0; k < 26; k++) {
+                const counts = new Array<number>(26).fill(0);
+                let previous = k;
+                let n = 0;
+                for (let i = start; i < codes.length; i += length) {
+                    previous = (codes[i] - previous + 26) % 26;
+                    counts[previous]++;
+                    n++;
+                }
+                let chi = 0;
+                for (let letter = 0; letter < 26; letter++) {
+                    const expected = ENGLISH_PROPORTIONS[letter] * n;
+                    if (expected > 0) chi += (counts[letter] - expected) ** 2 / expected;
+                }
+                if (chi < bestChi) { bestChi = chi; best = k; }
+            }
+            primer += String.fromCharCode(65 + best);
+            let previous = best;
+            for (let i = start; i < codes.length; i += length) {
+                previous = (codes[i] - previous + 26) % 26;
+                plain[i] = previous;
+            }
+        }
+        const plaintext = plain.map(code => String.fromCharCode(65 + code)).join("");
+        results.push({ primer, plaintext, score: calculateEnglishScore(plaintext.slice(0, CRACK_SAMPLE_LENGTH)) });
+    }
+    return results.sort((a, b) => b.score - a.score);
+}

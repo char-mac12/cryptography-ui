@@ -10,6 +10,7 @@ import { friedmanTest, likelyKeyLengthFromColumns, splitIntoColumns } from "../a
 import { kasiskiReport } from "../analysis/kasiski";
 import { solveSubstitution } from "../solvers/substitutionSolver";
 import { solveColumnar } from "../solvers/columnarSolver";
+import { cipherAlphabetFromSolution, keywordForAlphabet } from "../solvers/crackers";
 import { normaliseText } from "../utils/textNormaliser";
 import { LETTERS } from "../utils/alphabet";
 import type { CipherPrediction } from "./types";
@@ -45,6 +46,7 @@ export function profileLetters(text: string): LetterProfile {
 const MONO_IC = 0.055;          // at or above: one alphabet (mono or transposition)
 const ENGLISH_LETTERS_CHI = 0.6; // at or below: letter frequencies are English
 export const READABLE_SCORE = 55; // English score of a convincing decryption
+const COLUMNAR_SOLVED_SCORE = 70;
 
 function confidenceFromScore(score: number): number {
     return Math.round(Math.max(0, Math.min(99, score)));
@@ -178,7 +180,8 @@ export function detectRailFence(profile: LetterProfile): CipherPrediction | null
     return {
         id: "rail-fence",
         cipher: "Rail Fence Cipher",
-        confidence: confidenceFromScore(score),
+        // Unreadable, it's only "less bad than as written": don't outrank the general transposition hint.
+        confidence: score >= READABLE_SCORE ? confidenceFromScore(score) : Math.min(40, confidenceFromScore(score)),
         reasons: [
             "Letter frequencies match English, but the order doesn't: the hallmark of a transposition cipher",
             `Tried 2–${maxRails} rails: ${railCount} rails gives the most English-like result (${score.toFixed(0)}/100)`,
@@ -252,7 +255,7 @@ export function detectVigenere(profile: LetterProfile): CipherPrediction | null 
             `Likely key length ${best.length} (column IC${kasiskiLengths.includes(best.length) ? " and Kasiski agree" : ""})`,
             readable
                 ? `Solving each column with frequency analysis gives the key "${best.key}"`
-                : `Best key found, "${best.key}", doesn't give readable text: the key may be longer, the cipher different, or the text random`,
+                : `Best key found, "${best.key}", doesn't give readable text. With no repeating key, it may be a running key (a book passage), a machine like Enigma, or a cipher that mixes letters in pairs`,
         ],
         decryption: best.decryption,
         key: best.key,
@@ -315,6 +318,7 @@ export function detectSubstitution(profile: LetterProfile): CipherPrediction | n
         solved,
         decryption: solution.plaintext,
         keyMapping: solution.key,
+        ...(solved ? { keyParams: { keyword: keywordForAlphabet(cipherAlphabetFromSolution(solution.key)) }, toolId: "keyword-substitution" } : {}),
         analysisIds: ["frequency-analysis", "n-gram-analysis"],
     };
 }
@@ -332,7 +336,9 @@ export function detectTransposition(profile: LetterProfile): CipherPrediction | 
     const solution = solveColumnar(profile.letters);
     const solvedScore = calculateEnglishScore(solution.plaintext);
 
-    if (solvedScore >= READABLE_SCORE) {
+    // A true columnar solve reads clearly (85+ on test passages); double
+    // transpositions and grilles can reach the high 50s by chance.
+    if (solvedScore >= COLUMNAR_SOLVED_SCORE) {
         return {
             id: "columnar-transposition",
             cipher: "Columnar Transposition",
@@ -357,7 +363,7 @@ export function detectTransposition(profile: LetterProfile): CipherPrediction | 
         reasons: [
             "Letter frequencies match English, but the text doesn't read as English",
             "The letters have been rearranged rather than replaced",
-            "No Rail Fence or columnar key (up to 12 columns) gives English, so it may be a different or double transposition",
+            "No rail fence, scytale or columnar key (up to 12 columns) gives English, so it may be a double transposition, a turning grille or another rearrangement",
         ],
         analysisIds: ["frequency-analysis", "english-score"],
     };

@@ -42,7 +42,7 @@ All 39 ciphers and encodings, including Caesar, Vigenère, Playfair, Enigma, Hil
 
 ### 🔍 Detector: what cipher is this?
 
-Paste a mystery message and the Detector tests it against every cipher in the guide. It ranks the likely ones, explains its evidence, and often decrypts the message outright, with one click to open the right tool with the key filled in.
+Paste a mystery message and the Detector tests it against most of the ciphers and encodings in the guide (machine ciphers like Enigma and book-based ones like the running key leave no statistical fingerprint). It ranks the likely ones, explains its evidence, and often decrypts the message outright, with one click to open the right tool with the key filled in.
 
 ![The Detector identifying a Vigenère cipher with key LANTERN at 90% confidence, with its reasons and the decrypted text](docs/images/detector.png)
 
