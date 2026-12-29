@@ -1,60 +1,147 @@
 import { useState } from 'react';
-import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel'
-import './EnigmaTool.css'
-import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector';
-import CipherTextArea from '../../../CipherShared/CipherTextArea/CipherTextArea';
-import { enigma } from './enigma';
-import { createDefaultMachine } from './enigmaData';
+import '../../Shared/toolLayout.css';
+import './EnigmaTool.css';
+import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel';
+import ToolHeader from '../../../../../Shared/ToolHeader/ToolHeader';
+import ToolTextArea from '../../../../../Shared/ToolTextArea/ToolTextArea';
+import ParameterSelect from '../../../Shared/ParameterSelect/ParameterSelect';
+import KeywordInput from '../../../Shared/KeywordInput/KeywordInput';
+import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
+import {
+    DEFAULT_ENIGMA_SETTINGS,
+    REFLECTORS,
+    ROTORS,
+    runEnigma,
+    type EnigmaSettings,
+} from '../../../../../../../cryptography/ciphers/enigma';
 
+const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const LETTER_OPTIONS = LETTERS.map((letter, index) => ({ value: String(index), label: letter }));
+const RING_OPTIONS = LETTERS.map((letter, index) => ({ value: String(index), label: `${letter} (${String(index + 1).padStart(2, '0')})` }));
+const ROTOR_OPTIONS = Object.keys(ROTORS).map(name => ({ value: name, label: `Rotor ${name}` }));
+const REFLECTOR_OPTIONS = Object.keys(REFLECTORS).map(name => ({ value: name, label: `Reflector ${name}` }));
+const SLOTS = ['Left', 'Middle', 'Right'] as const;
 
-function EnigmaTool() {
-    const [mode, setMode] = useState<'encrypt' | 'decrypt'>('encrypt');
-    
-    const [plaintext, setPlaintext] = useState("");
-    const [ciphertext, setCiphertext] = useState("");
+type Triple<T> = [T, T, T];
 
-    const handlePlaintextChange = (text: string) => {
-        setPlaintext(text);
-
-        if (mode === 'encrypt') {
-            setCiphertext(
-                enigma(text, createDefaultMachine())
-            );
-        }
-    };
-
-    const handleCiphertextChange = (text: string) => {
-        setCiphertext(text);
-
-        if (mode === 'decrypt') {
-            setPlaintext(
-                enigma(text, createDefaultMachine())
-            );
-        }
-    };
-
-    const handleSwap = () => {
-        setMode((currentMode) =>
-            currentMode === 'encrypt' ? 'decrypt' : 'encrypt'
-        );
-    };
-
-    return (
-        <div className="enigma-tool">
-            <InfoPanel text="What is Enigma?" />
-
-            <CipherModeSelector mode={mode} setMode={setMode} />
-
-            <CipherTextArea
-                mode={mode}
-                plaintext={plaintext}
-                setPlaintext={handlePlaintextChange}
-                ciphertext={ciphertext}
-                setCiphertext={handleCiphertextChange}
-                onSwap={handleSwap}
-            />
-        </div>
-    )
+function replaceAt<T>(values: Triple<T>, index: number, value: T): Triple<T> {
+    const next = [...values] as Triple<T>;
+    next[index] = value;
+    return next;
 }
 
-export default EnigmaTool
+function EnigmaTool() {
+    const [settings, setSettings] = useState<EnigmaSettings>(DEFAULT_ENIGMA_SETTINGS);
+    const [input, setInput] = useState("");
+
+    const run = runEnigma(input, settings, 200);
+    const lastPath = run.paths[run.paths.length - 1];
+    const startWindows = settings.positions.map(index => LETTERS[index]).join('');
+    const duplicateRotors = new Set(settings.rotors).size < 3;
+
+    const update = (changes: Partial<EnigmaSettings>) => setSettings(current => ({ ...current, ...changes }));
+
+    // Enigma is symmetric: with the same start settings, the output decrypts
+    // back to the input, so swapping just moves the text across.
+    const handleSwap = () => setInput(run.output);
+
+    return (
+        <div className="tool-layout">
+            <InfoPanel text="The Enigma machine scrambled each key press through a plugboard, three rotating wired rotors and a reflector, then back again. The right rotor turns with every key press and pushes the next rotor on at its notch, so the same letter is encrypted differently each time. Because the signal is reflected, Enigma is its own inverse: set the machine to the same start position and typing the ciphertext gives back the message. The reflector also means a letter is never encrypted as itself, a flaw the codebreakers at Bletchley Park exploited." />
+
+            <section className="tool-section">
+                <ToolHeader title="Machine Settings" />
+                <div className="enigma-settings">
+                    {SLOTS.map((slot, index) => (
+                        <div className="enigma-rotor" key={slot}>
+                            <span className="enigma-slot">{slot}</span>
+                            <ParameterSelect
+                                name={`${slot} rotor`}
+                                value={settings.rotors[index]}
+                                options={ROTOR_OPTIONS}
+                                onChange={value => update({ rotors: replaceAt(settings.rotors, index, value) })}
+                            />
+                            <ParameterSelect
+                                name={`${slot} ring`}
+                                value={String(settings.rings[index])}
+                                options={RING_OPTIONS}
+                                onChange={value => update({ rings: replaceAt(settings.rings, index, Number(value)) })}
+                            />
+                            <ParameterSelect
+                                name={`${slot} start`}
+                                value={String(settings.positions[index])}
+                                options={LETTER_OPTIONS}
+                                onChange={value => update({ positions: replaceAt(settings.positions, index, Number(value)) })}
+                            />
+                        </div>
+                    ))}
+                </div>
+                <div className="tool-settings">
+                    <ParameterSelect
+                        name="Reflector"
+                        value={settings.reflector}
+                        options={REFLECTOR_OPTIONS}
+                        onChange={value => update({ reflector: value })}
+                    />
+                    <KeywordInput
+                        label="Plugboard pairs"
+                        placeholder="e.g. AB CD EF"
+                        value={settings.plugboard}
+                        onChange={value => update({ plugboard: value })}
+                    />
+                    <button type="button" className="tool-button" onClick={() => setSettings(DEFAULT_ENIGMA_SETTINGS)}>
+                        Reset machine
+                    </button>
+                </div>
+            </section>
+
+            {duplicateRotors && <NoticeBox text="A real Enigma had only one of each rotor, so the same rotor can't be in two slots at once." />}
+            {run.plugboardErrors.length > 0 && <NoticeBox text={`Plugboard: ${run.plugboardErrors.join('; ')}. Those pairs are ignored.`} />}
+
+            <ToolTextArea
+                inputTitle="Input"
+                outputTitle="Output"
+                inputText={input}
+                outputText={run.output}
+                inputPlaceholder="Type a message or ciphertext..."
+                onInputChange={setInput}
+                onSwap={handleSwap}
+            />
+
+            <div className="enigma-windows" aria-label="Rotor windows">
+                <span className="tool-muted">Rotor windows</span>
+                <span className="enigma-window-letters">{startWindows}</span>
+                <span className="tool-muted">→</span>
+                <span className="enigma-window-letters">{run.finalPositions}</span>
+                <span className="tool-muted">after {run.paths.length === 200 ? '200+' : run.paths.length} key presses</span>
+            </div>
+
+            <section className="tool-section">
+                <ToolHeader title="Signal Path" />
+                {!lastPath ? (
+                    <p className="tool-muted">Type a letter to follow its path through the machine.</p>
+                ) : (
+                    <>
+                        <p className="tool-muted">
+                            Last key pressed: <span className="tool-chip">{lastPath.input}</span> with the rotors at{' '}
+                            <span className="tool-chip">{lastPath.windows}</span>, lighting the lamp{' '}
+                            <span className="tool-chip">{lastPath.output}</span>.
+                        </p>
+                        <ol className="enigma-path">
+                            <li><span>Key</span><strong>{lastPath.input}</strong></li>
+                            {lastPath.steps.map((step, index) => (
+                                <li key={index} className={step.stage.startsWith('Reflector') ? 'reflector' : ''}>
+                                    <span>{step.stage}</span>
+                                    <strong>{step.letter}</strong>
+                                </li>
+                            ))}
+                            <li><span>Lamp</span><strong>{lastPath.output}</strong></li>
+                        </ol>
+                    </>
+                )}
+            </section>
+        </div>
+    );
+}
+
+export default EnigmaTool;

@@ -12,6 +12,14 @@ import MorseTool from './Tools/EncodingTools/MorseTool/MorseTool';
 import PolybiusTool from './Tools/EncodingTools/PolybiusTool/PolybiusTool';
 import NatoPhoneticTool from './Tools/EncodingTools/NatoPhoneticTool/NatoPhoneticTool';
 import TapCodeTool from './Tools/EncodingTools/TapCodeTool/TapCodeTool';
+import ColumnarTool from './Tools/CipherTools/ColumnarTool/ColumnarTool';
+import EnigmaTool from './Tools/CipherTools/EnigmaTool/EnigmaTool';
+import PigpenTool from './Tools/CipherTools/PigpenTool/PigpenTool';
+import BookCipherTool from './Tools/CipherTools/BookCipherTool/BookCipherTool';
+import AsciiTool from './Tools/EncodingTools/AsciiTool/AsciiTool';
+import BinaryTool from './Tools/EncodingTools/BinaryTool/BinaryTool';
+import Base64Tool from './Tools/EncodingTools/Base64Tool/Base64Tool';
+import SemaphoreTool from './Tools/EncodingTools/SemaphoreTool/SemaphoreTool';
 
 // The component for each tool in availableTools.ts. The Record type makes a
 // tool listed there without a component (or vice versa) a compile error.
@@ -28,4 +36,12 @@ export const toolComponents: Record<AvailableToolId, ComponentType> = {
     "polybius": PolybiusTool,
     "nato-phonetic": NatoPhoneticTool,
     "tap-code": TapCodeTool,
+    "columnar-transposition": ColumnarTool,
+    "enigma": EnigmaTool,
+    "ascii": AsciiTool,
+    "binary": BinaryTool,
+    "base64": Base64Tool,
+    "semaphore": SemaphoreTool,
+    "pigpen": PigpenTool,
+    "book-cipher": BookCipherTool,
 };

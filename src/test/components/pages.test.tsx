@@ -49,7 +49,7 @@ describe('catalog', () => {
 
         const unavailable = catalog.filter(tool => !isToolAvailable(tool.id))
 
-        expect(screen.getAllByRole('button', { name: 'Coming Soon' })).toHaveLength(unavailable.length)
+        expect(screen.queryAllByRole('button', { name: 'Coming Soon' })).toHaveLength(unavailable.length)
         expect(screen.getAllByRole('button', { name: 'Open Tool →' })).toHaveLength(catalog.length - unavailable.length)
     })
 })

@@ -1,0 +1,31 @@
+.columnar-grid-wrap {
+    width: fit-content;
+    max-width: 100%;
+}
+
+.columnar-grid {
+    width: auto;
+}
+
+.columnar-grid th,
+.columnar-grid td {
+    min-width: 2.2rem;
+    text-align: center;
+}
+
+.columnar-grid thead tr:first-child th {
+    color: var(--accent-primary);
+    font-size: 0.85rem;
+}
+
+.columnar-grid .columnar-order th {
+    top: 1.9rem;
+}
+
+.columnar-grid td:first-child {
+    color: var(--text-heading);
+}
+
+.columnar-grid td {
+    color: var(--text-heading);
+}

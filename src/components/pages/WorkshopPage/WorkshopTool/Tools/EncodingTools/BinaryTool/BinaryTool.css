@@ -1,0 +1,13 @@
+.binary-table td.bit-on {
+    color: var(--text-heading);
+    font-weight: 600;
+}
+
+.binary-table td.bit-off {
+    color: var(--text-muted);
+}
+
+.binary-table th,
+.binary-table td {
+    text-align: center;
+}

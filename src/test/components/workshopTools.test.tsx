@@ -28,6 +28,9 @@ function fillKeywordInputs(container: HTMLElement) {
 
 const toolIds = [...AVAILABLE_TOOL_IDS]
 
+// Pigpen draws symbols instead of producing text, so it has its own tests.
+const textTools = toolIds.filter(id => id !== 'pigpen')
+
 describe('workshop tool registry', () => {
     it('only registers tools that exist in the catalog', () => {
         const catalogIds = new Set(catalog.map(tool => tool.id))
@@ -38,7 +41,7 @@ describe('workshop tool registry', () => {
     })
 })
 
-describe.each(toolIds)('workshop tool: %s', (id) => {
+describe.each(textTools)('workshop tool: %s', (id) => {
     let consoleError: ReturnType<typeof vi.spyOn>
 
     beforeEach(() => {

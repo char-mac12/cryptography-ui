@@ -24,10 +24,11 @@ describe('quadgram table', () => {
     })
 
     it('matches the raw counts to within the rounding step', () => {
-        for (const [gram, count] of counts) {
-            const expected = Math.log10(count / total)
-            expect(Math.abs(quadgramLogProbability(gram)! - expected)).toBeLessThanOrEqual(0.04 + 1e-9)
-        }
+        const outOfRange = [...counts].filter(([gram, count]) =>
+            !(Math.abs(quadgramLogProbability(gram)! - Math.log10(count / total)) <= 0.04 + 1e-9)
+        )
+
+        expect(outOfRange).toEqual([])
     })
 
     it('knows exactly which quadgrams appear in English', () => {

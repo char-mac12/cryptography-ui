@@ -1,0 +1,112 @@
+/* Shared layout for workshop tools. */
+
+.tool-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+}
+
+.tool-settings {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem 1.5rem;
+}
+
+.tool-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.tool-muted {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* A scrollable table of conversions. */
+.tool-table-wrap {
+    max-height: 420px;
+    overflow: auto;
+    border: 1px solid var(--border-default);
+}
+
+.tool-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+}
+
+.tool-table th {
+    position: sticky;
+    top: 0;
+    background: var(--bg-card);
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.tool-table th,
+.tool-table td {
+    padding: 0.45rem 0.75rem;
+    border-bottom: 1px solid var(--border-default);
+    white-space: nowrap;
+}
+
+.tool-table td:first-child {
+    color: var(--accent-primary);
+}
+
+/* A grid of small cards, e.g. an alphabet reference. */
+.tool-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+    gap: 0.5rem;
+}
+
+.tool-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+
+    padding: 0.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-default);
+
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.tool-card strong {
+    color: var(--text-heading);
+    font-size: 0.95rem;
+}
+
+.tool-chip {
+    display: inline-block;
+    padding: 0.15rem 0.45rem;
+    background: #2a2218;
+    border: 1px solid #433823;
+    color: var(--accent-primary);
+    font-size: 0.75rem;
+}
+
+.tool-button {
+    background: var(--bg-card);
+    color: var(--accent-primary);
+    border: 1px solid var(--border-default);
+    padding: 0.4rem 0.8rem;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.tool-button:hover {
+    border-color: var(--accent-primary);
+}
