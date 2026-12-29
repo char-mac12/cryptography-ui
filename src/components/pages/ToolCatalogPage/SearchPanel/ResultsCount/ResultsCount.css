@@ -4,5 +4,6 @@
     font-weight: 50;
     font-family: var(--font-body);
 
-    margin-right: 1rem;
+    flex-shrink: 0;
+    white-space: nowrap;
 }
