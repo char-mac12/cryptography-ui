@@ -1,0 +1,45 @@
+/* Shared layout for analysis pages */
+.analysis-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+}
+
+.analysis-layout section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.analysis-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.analysis-highlight {
+    color: var(--accent-primary);
+    font-weight: 600;
+}
+
+.analysis-mono {
+    font-family: var(--font-body);
+    letter-spacing: 0.1em;
+    overflow-wrap: anywhere;
+}
+
+.analysis-output {
+    background: var(--bg-card);
+    border: 1px solid var(--border-default);
+    padding: 0.8rem;
+
+    color: var(--text-heading);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

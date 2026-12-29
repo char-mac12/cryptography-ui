@@ -20,7 +20,7 @@ function NavBar() {
             <NavItem 
                 title="Analysis"
                 description="Find patterns in ciphertext"
-                path="/analysis/chi-squared"
+                path="/analysis/frequency-analysis"
                 matchPath="/analysis/:analysisId"
             />
 

@@ -4,8 +4,15 @@ import { MemoryRouter } from 'react-router-dom'
 import { createElement } from 'react'
 import { analysisComponents } from '../../components/pages/AnalysisPage/AnalysisTool/analysisRegistry'
 import { analyses } from '../../data/analysis'
+import { encryptVigenere } from '../../cryptography/ciphers/vigenere'
 
-const CIPHERTEXT = 'WKLV LV D VHFUHW PHVVDJH DERXW FUBSWRJUDSKB'
+const PLAINTEXT =
+    'It was the best of times it was the worst of times it was the age of wisdom ' +
+    'it was the age of foolishness it was the epoch of belief it was the epoch of ' +
+    'incredulity it was the season of light it was the season of darkness'
+
+// Long enough to contain repeats, so every analysis has something to show.
+const CIPHERTEXT = encryptVigenere(PLAINTEXT, 'LEMON')
 
 const analysisIds = Object.keys(analysisComponents)
 
@@ -45,7 +52,7 @@ describe.each(analysisIds)('analysis tool: %s', (id) => {
         expect(container.querySelector('textarea')).not.toBeNull()
     })
 
-    it('shows a numeric result when ciphertext is entered', () => {
+    it('shows results when ciphertext is entered', () => {
         const { container } = renderAnalysis(id)
         const before = container.textContent
 

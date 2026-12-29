@@ -24,7 +24,7 @@ function Entropy() {
             <InfoPanel text={infoPanelText} />
 
             <div className="entropy-equation">
-                <BlockMath math="H = -∑_{i=1}^{n} p_i log_2(p_i)" />
+                <BlockMath math={String.raw`H = -\sum_{i=A}^{Z} p_i \log_2 p_i`} />
             </div>
 
             <TextBox

@@ -65,3 +65,11 @@ a {
   color: var(--accent-primary);
   text-decoration: none;
 }
+
+/* Long formulas scroll inside their box instead of widening the page */
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
