@@ -1,3 +1,10 @@
+/* Wide tables scroll inside their own box instead of widening the page on phones. */
+.letter-conversion-table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
 .letter-conversion-table td:first-child {
     color: var(--text-heading);
 } 

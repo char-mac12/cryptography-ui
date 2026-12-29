@@ -10,7 +10,8 @@ import { useHandoff } from '../../../../../Shared/handoff';
 import { useCipherText } from '../../../CipherShared/useCipherText';
 import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import { decryptCaesar, encryptCaesar } from '../../../../../../../cryptography/ciphers/caesar'
-// import CaesarWheelPanel from './CaesarWheelPanel/CaesarWheelPanel'
+import CaesarWheelPanel from './CaesarWheelPanel/CaesarWheelPanel'
+import CollapsiblePanel from '../../../Shared/CollapsiblePanel/CollapsiblePanel'
 
 function CaesarTool() {
     const [shift, setShift] = usePersistentState("caesar.shift", 3);
@@ -43,12 +44,9 @@ function CaesarTool() {
                 onSwap={swap}
             />
 
-            {/* <CaesarWheelPanel 
-                mode={mode}
-                plaintext={plaintext}
-                ciphertext={ciphertext}
-                shift={shift}
-            /> */}
+            <CollapsiblePanel title="Cipher Wheel" defaultOpen>
+                <CaesarWheelPanel shift={shift} setShift={setShift} mode={mode} text={input} />
+            </CollapsiblePanel>
 
             <CaesarConversionSection 
                 text={input}
