@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { LEARNING_PATHS, checkTextAnswer, findLearningPath, mostCommonLetter, type LessonStep } from '../../data/lessons'
+import { LEARNING_PATHS, checkTextAnswer, cribFits, findLearningPath, mostCommonLetter, mostCommonNGram, type LessonStep } from '../../data/lessons'
+import { decryptSubstitution, encryptSubstitution, keywordAlphabet } from '../../cryptography/ciphers/substitution'
+import { solveSubstitution } from '../../cryptography/solvers/substitutionSolver'
+import { cipherAlphabetFromSolution } from '../../cryptography/solvers/crackers'
+import { enigma } from '../../cryptography/ciphers/enigma'
+import { normaliseText } from '../../cryptography/utils/textNormaliser'
 import { AVAILABLE_TOOL_IDS } from '../../components/pages/WorkshopPage/WorkshopTool/availableTools'
 import { analyses } from '../../data/analysis'
 import { decryptCaesar } from '../../cryptography/ciphers/caesar'
@@ -39,7 +44,7 @@ describe('learning paths', () => {
             expect(new Set(stepIds).size, path.id).toBe(stepIds.length)
             for (const s of path.steps) {
                 if (s.link) expect(linkExists(s.link.to), `${path.id}/${s.id} → ${s.link.to}`).toBe(true)
-                if (s.text) expect(s.link, `${path.id}/${s.id} has text but nowhere to open it`).toBeDefined()
+                if (s.text && !s.crib) expect(s.link, `${path.id}/${s.id} has text but nowhere to open it`).toBeDefined()
                 if (s.question.kind === 'choice') {
                     expect(s.question.answer).toBeGreaterThanOrEqual(0)
                     expect(s.question.answer).toBeLessThan(s.question.choices.length)
@@ -104,5 +109,34 @@ describe('the answers are what the tools show', () => {
 
     it('shuffled letters: the zigzag answer is the start of the ciphertext', () => {
         expect(answer(step('shuffled-letters', 'zigzag'))).toBe('WECRE')
+    })
+})
+
+describe('the later paths', () => {
+    it('letters in disguise: E and THE stand out, and the solver reads it', () => {
+        const top = step('letters-in-disguise', 'frequency')
+        const trigram = step('letters-in-disguise', 'the')
+        const key = keywordAlphabet('NIGHTFALL')
+        expect(answer(top)).toBe(key[4])
+        expect(answer(trigram)).toBe(encryptSubstitution('THE', key))
+        expect(answer(trigram)).toBe(mostCommonNGram(trigram.text!, 3))
+        const solution = solveSubstitution(step('letters-in-disguise', 'solve').text!)
+        expect(decryptSubstitution(step('letters-in-disguise', 'solve').text!, cipherAlphabetFromSolution(solution.key))).toContain('THURSDAY')
+    })
+
+    it('how Enigma fell: answers match the machine at its standard settings', () => {
+        expect(enigma(answer(step('how-enigma-fell', 'stepping')))).toBe('AAAAA')
+        expect(enigma(step('how-enigma-fell', 'inverse').text!)).toBe('HELLO')
+    })
+
+    it('how Enigma fell: exactly one crib position fits, and it is the real one', () => {
+        const crib = step('how-enigma-fell', 'crib')
+        const question = crib.question
+        if (question.kind !== 'choice') throw new Error('expected a choice')
+        expect(question.choices).toHaveLength(4)
+        const fits = question.choices.map(choice => cribFits(crib.text!, 'WEATHER', Number(choice) - 1))
+        expect(fits.filter(Boolean)).toHaveLength(1)
+        expect(fits[question.answer]).toBe(true)
+        expect(normaliseText(enigma(crib.text!)).slice(Number(question.choices[question.answer]) - 1)).toMatch(/^WEATHER/)
     })
 })

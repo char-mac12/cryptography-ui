@@ -3,6 +3,10 @@ import { encryptVigenere } from "../cryptography/ciphers/vigenere";
 import { encryptRailFence } from "../cryptography/ciphers/railFence";
 import { getLetterFrequencies } from "../cryptography/analysis/characterFrequency";
 import { kasiskiReport } from "../cryptography/analysis/kasiski";
+import { nGramFrequencies } from "../cryptography/analysis/nGrams";
+import { encryptSubstitution, keywordAlphabet } from "../cryptography/ciphers/substitution";
+import { enigma } from "../cryptography/ciphers/enigma";
+import { normaliseText } from "../cryptography/utils/textNormaliser";
 
 /**
  * Learning paths: short guided lessons that walk through breaking a cipher
@@ -46,6 +50,8 @@ export interface LessonStep {
     /** A message to work on in this step: shown, and passed to `link`. */
     text?: string;
     link?: LessonLink;
+    /** A guessed word to slide along `text`, showing where letters clash. */
+    crib?: string;
     question: LessonQuestion;
 }
 
@@ -360,7 +366,227 @@ const shuffledLetters: LearningPath = {
     ],
 };
 
-export const LEARNING_PATHS: LearningPath[] = [firstCodebreak, shuffledLetters, beyondOneAlphabet];
+// --- Letters in disguise (simple substitution) ------------------------------
+
+const ZEBRA = keywordAlphabet("ZEBRA");
+const SUBSTITUTION_KEYWORD = "NIGHTFALL";
+const MILL_PLAIN =
+    "THE MEETING WILL BE ON THURSDAY AT THE OLD MILL BY THE RIVER. COME ALONE AND COME AFTER DARK, " +
+    "WHEN THE STREETS ARE EMPTY. BRING THE PAPERS THAT WE SPOKE ABOUT, AND THE NAMES OF THE MEN WHO " +
+    "WATCHED THE HOUSE. IF THERE IS A LIGHT IN THE WINDOW, WALK ON AND TRY AGAIN THE NEXT NIGHT.";
+const MILL = encryptSubstitution(MILL_PLAIN, keywordAlphabet(SUBSTITUTION_KEYWORD));
+const MILL_TOP = mostCommonLetter(MILL);
+
+/** The most common group of `n` letters (ties go to the alphabetically first). */
+export function mostCommonNGram(text: string, n: number): string {
+    const counts = nGramFrequencies(normaliseText(text), n);
+    return Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b))[0] ?? "";
+}
+const MILL_TRIGRAM = mostCommonNGram(MILL, 3);
+
+const lettersInDisguise: LearningPath = {
+    id: "letters-in-disguise",
+    title: "Letters in disguise",
+    level: "Intermediate",
+    summary: "A scrambled alphabet has far too many keys to try. Break one like a crossword: letter counts, common words, then let the solver finish.",
+    steps: [
+        {
+            id: "mixed-alphabet",
+            title: "A scrambled alphabet",
+            body: [
+                "A simple substitution cipher swaps every letter for another using a scrambled alphabet. An easy way to remember one is a keyword: write the keyword (skipping repeated letters), then the rest of the alphabet in order.",
+                `With the keyword ZEBRA, the cipher alphabet is ${ZEBRA}. A becomes Z, B becomes E, and so on. Try it in the Keyword substitution tool.`,
+            ],
+            link: { label: "Keyword substitution", to: "workshop/keyword-substitution" },
+            question: {
+                kind: "text",
+                prompt: "With the keyword ZEBRA, what does CAB become?",
+                answers: [encryptSubstitution("CAB", ZEBRA)],
+                explain: `C is the third letter, so it takes the third cipher letter, ${ZEBRA[2]}. A becomes ${ZEBRA[0]} and B becomes ${ZEBRA[1]}: ${encryptSubstitution("CAB", ZEBRA)}.`,
+            },
+        },
+        {
+            id: "too-many-keys",
+            title: "Far too many keys",
+            body: [
+                "A Caesar cipher has 25 keys. A scrambled alphabet has 26 × 25 × 24 × … × 1 of them: about 400 million million million million.",
+            ],
+            question: {
+                kind: "choice",
+                prompt: "A computer can test a billion keys a second. How long would trying them all take?",
+                choices: ["A few minutes", "About a year", "Billions of times the age of the universe"],
+                answer: 2,
+                explain: "About 13 billion billion years, which is a billion times the age of the universe. Brute force is hopeless, so codebreakers solve it piece by piece instead.",
+            },
+        },
+        {
+            id: "frequency",
+            title: "Start with E",
+            body: [
+                "Every E in the message turns into the same cipher letter, so frequency analysis still works: the most common cipher letter is probably E.",
+                "Open this message in Frequency analysis.",
+            ],
+            text: MILL,
+            link: { label: "Frequency analysis", to: "analysis/frequency-analysis" },
+            question: {
+                kind: "text",
+                prompt: "Which cipher letter is probably E?",
+                answers: [MILL_TOP],
+                explain: `${MILL_TOP} is the most common letter. Unlike Caesar, that doesn't give you the rest of the alphabet: each letter has to be found separately.`,
+            },
+        },
+        {
+            id: "the",
+            title: "Look for THE",
+            body: [
+                "Common words are the next foothold. THE is the most common word in English, so the most common group of three letters is usually THE, which gives you T and H as well.",
+                "Open the message in N-gram analysis and choose trigrams (groups of 3).",
+            ],
+            text: MILL,
+            link: { label: "N-gram analysis", to: "analysis/n-gram-analysis" },
+            question: {
+                kind: "text",
+                prompt: "What's the most common three-letter group?",
+                answers: [MILL_TRIGRAM],
+                explain: `${MILL_TRIGRAM} is THE in disguise: ${MILL_TRIGRAM[0]} is T, ${MILL_TRIGRAM[1]} is H, and ${MILL_TRIGRAM[2]} is E, which matches the letter count. From here a codebreaker fills in more words like a crossword.`,
+            },
+        },
+        {
+            id: "solve",
+            title: "Let the solver finish",
+            body: [
+                "The solver does the crossword for you. It starts from a guess at the alphabet, swaps pairs of letters, and keeps any swap that makes the text read more like English. This is called hill climbing.",
+                "Open the message in the Keyword substitution tool and press Solve.",
+            ],
+            text: MILL,
+            link: { label: "Keyword substitution", to: "workshop/keyword-substitution" },
+            question: {
+                kind: "text",
+                prompt: "Which day is the meeting?",
+                answers: ["THURSDAY"],
+                explain: `Thursday, at the old mill. The keyword was ${SUBSTITUTION_KEYWORD}.`,
+            },
+        },
+    ],
+};
+
+// --- How Enigma fell --------------------------------------------------------
+
+const ENIGMA_AS = enigma("AAAAA");
+const ENIGMA_HELLO = enigma("HELLO");
+const CRIB = "WEATHER";
+const CONVOY_PLAIN = "CONVOY REPORT WEATHER CLEAR OVER THE CHANNEL TONIGHT";
+const CONVOY = enigma(CONVOY_PLAIN);
+const CRIB_AT = normaliseText(CONVOY_PLAIN).indexOf(CRIB);
+
+/** Whether the crib can sit at `offset`: Enigma never encrypts a letter as itself. */
+export function cribFits(ciphertext: string, crib: string, offset: number): boolean {
+    const letters = normaliseText(ciphertext);
+    if (offset < 0 || offset + crib.length > letters.length) return false;
+    return [...crib].every((letter, i) => letters[offset + i] !== letter);
+}
+
+/** Every position the crib could sit at. */
+const CRIB_POSITIONS = Array.from({ length: 60 }, (_, i) => i).filter(offset => cribFits(CONVOY, CRIB, offset));
+
+/** The true crib position plus three nearby positions it clashes at, in order. */
+const CRIB_CHOICES = [CRIB_AT, ...Array.from({ length: 30 }, (_, i) => i)
+    .filter(offset => !cribFits(CONVOY, CRIB, offset))
+    .sort((a, b) => Math.abs(a - CRIB_AT) - Math.abs(b - CRIB_AT))
+    .slice(0, 3)]
+    .sort((a, b) => a - b);
+
+const howEnigmaFell: LearningPath = {
+    id: "how-enigma-fell",
+    title: "How Enigma fell",
+    level: "Intermediate",
+    summary: "The German Enigma machine had more settings than anyone could try. See how it works, the one flaw in its design, and how Bletchley Park used it.",
+    steps: [
+        {
+            id: "stepping",
+            title: "A machine that keeps changing",
+            body: [
+                "Enigma sends each key press through a plugboard, three wired rotors and a reflector, which lights up a lamp. The right-hand rotor turns before every key press, so the wiring changes every time.",
+                "Open the Enigma machine and press Reset machine, so it's at the standard settings (rotors I, II and III, starting at AAA, no plugboard). The message box will hold AAAAA.",
+            ],
+            text: "AAAAA",
+            link: { label: "Enigma machine", to: "workshop/enigma" },
+            question: {
+                kind: "text",
+                prompt: "What does AAAAA come out as?",
+                answers: [ENIGMA_AS],
+                explain: `${ENIGMA_AS}: the same key five times, five different letters. Frequency analysis has nothing to grip.`,
+            },
+        },
+        {
+            id: "inverse",
+            title: "Its own inverse",
+            body: [
+                "Because the signal goes through the reflector and back out, Enigma works both ways: set it to the same starting position, type the ciphertext, and out comes the message.",
+                `Open this ciphertext in the Enigma machine (reset it first). It's ${ENIGMA_HELLO}.`,
+            ],
+            text: ENIGMA_HELLO,
+            link: { label: "Enigma machine", to: "workshop/enigma" },
+            question: {
+                kind: "text",
+                prompt: "What does it decrypt to?",
+                answers: ["HELLO"],
+                explain: "HELLO. Operators only needed to agree the day's settings: the same machine both encrypted and decrypted.",
+            },
+        },
+        {
+            id: "never-itself",
+            title: "The flaw",
+            body: [
+                "The reflector sends the signal back by a different wire from the one it came in on. That makes the machine its own inverse, but it has a side effect.",
+            ],
+            question: {
+                kind: "choice",
+                prompt: "Can Enigma ever encrypt a letter as itself?",
+                choices: ["Yes, about 1 time in 26", "No, never"],
+                answer: 1,
+                explain: "Never. An A can come out as any letter except A. It sounds harmless, but it gave the codebreakers a way in.",
+            },
+        },
+        {
+            id: "crib",
+            title: "Place the crib",
+            body: [
+                "German messages were full of predictable words, such as weather reports. A guessed word is called a crib. Since no letter can encrypt as itself, a crib can't sit anywhere one of its letters lines up with the same letter in the ciphertext.",
+                `This intercepted message probably contains ${CRIB}. Slide ${CRIB} along under the ciphertext and rule out every position where one of its letters matches the letter above it.`,
+            ],
+            text: normaliseText(CONVOY),
+            crib: CRIB,
+            question: {
+                kind: "choice",
+                prompt: `Only one of these starting letters survives. Which?`,
+                choices: CRIB_CHOICES.map(offset => String(offset + 1)),
+                answer: CRIB_CHOICES.indexOf(CRIB_AT),
+                explain: `Letter ${CRIB_AT + 1}. At each of the others, a letter of ${CRIB} sits under itself, which Enigma can't do. Across the whole message, ${CRIB_POSITIONS.length} positions survive (${CRIB_POSITIONS.map(o => o + 1).join(", ")}), out of ${normaliseText(CONVOY).length - CRIB.length + 1}. Ruling most out for free is what made cribs so useful.`,
+            },
+        },
+        {
+            id: "bombe",
+            title: "The Bombe",
+            body: [
+                "With a crib in place, Alan Turing and Gordon Welchman's Bombe, a room-sized electromechanical machine, tested rotor settings against it. It threw out every setting that contradicted the crib, which left a handful to try by hand.",
+            ],
+            question: {
+                kind: "choice",
+                prompt: "Why was a well-placed crib so valuable?",
+                choices: [
+                    "It told the codebreakers the plugboard wiring directly",
+                    "It let the Bombe rule out almost every setting, leaving a few to try by hand",
+                    "It meant the message didn't need decrypting",
+                ],
+                answer: 1,
+                explain: "A crib turned an impossible search into a few hours' work for the Bombes. Thousands of messages a day were read this way, and historians think it shortened the war by up to two years.",
+            },
+        },
+    ],
+};
+
+export const LEARNING_PATHS: LearningPath[] = [firstCodebreak, shuffledLetters, lettersInDisguise, beyondOneAlphabet, howEnigmaFell];
 
 export function findLearningPath(id: string): LearningPath | undefined {
     return LEARNING_PATHS.find(path => path.id === id);

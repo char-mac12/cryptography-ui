@@ -100,3 +100,25 @@ describe('learning paths', () => {
         expect(screen.getByRole('heading', { name: 'Path not found' })).toBeInTheDocument()
     })
 })
+
+describe('the crib slider', () => {
+    beforeEach(() => localStorage.clear())
+
+    it('marks clashes and finds the position the crib fits', () => {
+        const enigmaPath = findLearningPath('how-enigma-fell')!
+        const crib = enigmaPath.steps.find(s => s.id === 'crib')!
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify({ 'how-enigma-fell': enigmaPath.steps.slice(0, 3).map(s => s.id) }))
+        renderAt('/learn/how-enigma-fell')
+        const slider = screen.getByLabelText(/Start at letter/)
+        const question = crib.question
+        if (question.kind !== 'choice') throw new Error('expected a choice')
+        const real = Number(question.choices[question.answer])
+        fireEvent.change(slider, { target: { value: String(real - 1) } })
+        expect(screen.getByText(/No clashes: WEATHER could start at letter/)).toHaveTextContent(`letter ${real}`)
+        const clashAt = Number(question.choices.find((_, i) => i !== question.answer))
+        fireEvent.change(slider, { target: { value: String(clashAt - 1) } })
+        expect(screen.getByText(/can't start here/)).toBeInTheDocument()
+        fireEvent.click(screen.getByRole('button', { name: 'Move the crib right' }))
+        expect(screen.getByLabelText(/Start at letter/)).toHaveValue(String(clashAt))
+    })
+})
