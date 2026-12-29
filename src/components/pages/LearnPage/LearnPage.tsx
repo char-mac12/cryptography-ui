@@ -1,11 +1,38 @@
 import { Link } from "react-router-dom";
 import NavItem from "../../layout/NavBar/NavItem/NavItem";
-import { LEARNING_PATHS } from "../../../data/lessons";
+import { LEARNING_PATHS, type LearningPath } from "../../../data/lessons";
+import { HISTORICAL_MESSAGES } from "../../../data/historicalMessages";
 import { countDone, useLessonProgress } from "./lessonProgress";
 import "../ReferencePage/ReferencePage.css";
 import "./LearnPage.css";
 
-/** Learning paths first, then the reference material. */
+function PathList({ paths, completed }: { paths: LearningPath[]; completed: (path: LearningPath) => Set<string> }) {
+    return (
+        <ol className="learn-paths">
+            {paths.map(path => {
+                const done = countDone(path, completed(path));
+                const total = path.steps.length;
+                const status = done === total ? "✓ Complete" : done === 0 ? `${total} steps` : `${done} of ${total} steps done`;
+                const label = "era" in path ? `${path.era} · ${path.level}` : path.level;
+                return (
+                    <li key={path.id}>
+                        <Link to={`/learn/${path.id}`} className={`learn-path-card${done === total ? " complete" : ""}`}>
+                            <span className="learn-path-level">{label}</span>
+                            <span className="learn-path-title">{path.title}</span>
+                            <span className="learn-path-summary">{path.summary}</span>
+                            <span className="learn-path-status">{status}</span>
+                            <span className="learn-path-bar" aria-hidden="true">
+                                <span style={{ width: `${(done / total) * 100}%` }} />
+                            </span>
+                        </Link>
+                    </li>
+                );
+            })}
+        </ol>
+    );
+}
+
+/** Learning paths, historical messages, then the reference material. */
 function LearnPage() {
     const { completed } = useLessonProgress();
 
@@ -19,26 +46,14 @@ function LearnPage() {
             </p>
 
             <h2>Learning paths</h2>
-            <ol className="learn-paths">
-                {LEARNING_PATHS.map(path => {
-                    const done = countDone(path, completed(path));
-                    const total = path.steps.length;
-                    const status = done === total ? "✓ Complete" : done === 0 ? `${total} steps` : `${done} of ${total} steps done`;
-                    return (
-                        <li key={path.id}>
-                            <Link to={`/learn/${path.id}`} className={`learn-path-card${done === total ? " complete" : ""}`}>
-                                <span className="learn-path-level">{path.level}</span>
-                                <span className="learn-path-title">{path.title}</span>
-                                <span className="learn-path-summary">{path.summary}</span>
-                                <span className="learn-path-status">{status}</span>
-                                <span className="learn-path-bar" aria-hidden="true">
-                                    <span style={{ width: `${(done / total) * 100}%` }} />
-                                </span>
-                            </Link>
-                        </li>
-                    );
-                })}
-            </ol>
+            <PathList paths={LEARNING_PATHS} completed={completed} />
+
+            <h2>Historical messages</h2>
+            <p>
+                Real messages from history, from Julius Caesar to the sculpture outside the CIA. Each
+                comes with its story: crack it with the tools here, then find out what happened next.
+            </p>
+            <PathList paths={HISTORICAL_MESSAGES} completed={completed} />
 
             <h2>Reference</h2>
             <div className="reference-options">

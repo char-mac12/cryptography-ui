@@ -1,9 +1,7 @@
 import { useId, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import {
-    LEARNING_PATHS, checkTextAnswer, findLearningPath,
-    type LearningPath, type LessonLink, type LessonStep,
-} from "../../../data/lessons";
+import { checkTextAnswer, type LearningPath, type LessonLink, type LessonStep } from "../../../data/lessons";
+import { findLessonOrMessage, isHistoricalMessage, siblingsOf } from "../../../data/historicalMessages";
 import { handoffState } from "../Shared/handoff";
 import { countDone, useLessonProgress } from "./lessonProgress";
 import CribSlider from "./CribSlider";
@@ -88,15 +86,18 @@ function Question({ step, done, onCorrect }: { step: LessonStep; done: boolean; 
 }
 
 function NextPath({ path }: { path: LearningPath }) {
-    const next = LEARNING_PATHS[LEARNING_PATHS.indexOf(path) + 1];
-    return next
-        ? <Link to={`/learn/${next.id}`} className="puzzle-button">Next path: {next.title} →</Link>
+    const siblings = siblingsOf(path);
+    const next = siblings[siblings.indexOf(path) + 1];
+    const kind = isHistoricalMessage(path) ? "message" : "path";
+    if (next) return <Link to={`/learn/${next.id}`} className="puzzle-button">Next {kind}: {next.title} →</Link>;
+    return isHistoricalMessage(path)
+        ? <Link to="/learn" className="puzzle-button">Back to Learn →</Link>
         : <Link to="/puzzles" className="puzzle-button">Try the puzzles →</Link>;
 }
 
 function LessonPage() {
     const { pathId = "" } = useParams();
-    const path = findLearningPath(pathId);
+    const path = findLessonOrMessage(pathId);
     const { completed, complete, reset } = useLessonProgress();
     const done = path ? completed(path) : new Set<string>();
     const firstUndone = path ? path.steps.findIndex(step => !done.has(step.id)) : -1;
@@ -122,8 +123,18 @@ function LessonPage() {
         <section className="puzzles-page lesson-page">
             <Link to="/learn" className="puzzle-back">← Learn</Link>
             <h1>{path.title}</h1>
-            <p className="puzzle-meta">{path.level} · {doneCount} of {total} steps done</p>
+            <p className="puzzle-meta">
+                {isHistoricalMessage(path) ? `${path.era} · ` : ""}{path.level} · {doneCount} of {total} steps done
+            </p>
             <p className="puzzles-intro">{path.summary}</p>
+
+            {isHistoricalMessage(path) && (
+                <section className="lesson-story" aria-labelledby="lesson-story-heading">
+                    <h2 id="lesson-story-heading">The story</h2>
+                    {path.story.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                    <p className="lesson-note"><strong>About this ciphertext:</strong> {path.note}</p>
+                </section>
+            )}
 
             <ol className="lesson-steps">
                 {path.steps.map((step, index) => {
@@ -173,8 +184,17 @@ function LessonPage() {
 
             {finished && (
                 <section className="puzzle-solved" role="status">
-                    <h2>✓ Path complete</h2>
-                    <p>Nice work. You can reopen any step above to go over it again.</p>
+                    {isHistoricalMessage(path) ? (
+                        <>
+                            <h2>✓ Solved: what happened next</h2>
+                            {path.aftermath.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                        </>
+                    ) : (
+                        <>
+                            <h2>✓ Path complete</h2>
+                            <p>Nice work. You can reopen any step above to go over it again.</p>
+                        </>
+                    )}
                     <div className="puzzle-links">
                         <NextPath path={path} />
                         <button type="button" className="puzzle-button secondary" onClick={() => { reset(path); setOpenIndex(null); }}>
