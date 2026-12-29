@@ -13,31 +13,19 @@ import DigraphFrequencyTable from '../../../CipherShared/DigraphFrequencyTable/D
 import PlayfairWalkthrough from './PlayfairWalkthrough/PlayfairWalkthrough';
 import CiphertextPreparation from './CiphertextPreparation/CiphertextPreparation';
 import { useHandoff } from '../../../../../Shared/handoff';
+import { useCipherText } from '../../../CipherShared/useCipherText';
 import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector';
 
 function PlayfairTool() {
-    const [mode, setMode] = useState<'encrypt' | 'decrypt'>('encrypt');
-
     const [keyword, setKeyword] = useState("");
 
-    const [plaintext, setPlaintext] = useState("");
-    const [ciphertext, setCiphertext] = useState("");
-    useHandoff("playfair", handoff => {
-        setMode("decrypt");
-        setCiphertext(handoff.text);
-    });
+    const { mode, setMode, swap, load, setInput, plaintext, ciphertext } = useCipherText(
+        text => encryptPlayfair(text, keyword),
+        text => decryptPlayfair(text, keyword),
+    );
+    useHandoff("playfair", handoff => load(handoff.text, "decrypt"));
 
     const square = generateKeywordSquare(keyword);
-
-    const displayedPlaintext =
-        mode === 'decrypt'
-            ? decryptPlayfair(ciphertext, keyword)
-            : plaintext;
-
-    const displayedCiphertext =
-        mode === 'encrypt'
-            ? encryptPlayfair(plaintext, keyword)
-            : ciphertext;
 
     const steps = mode === 'encrypt'
         ? playfairEncryptionSteps(plaintext, keyword)
@@ -46,24 +34,6 @@ function PlayfairTool() {
     const handleKeywordChange = (value: string) => {
         setKeyword(value);
     }
-
-    const handlePlaintextChange = (text: string) => {
-        setPlaintext(text);
-    }
-
-    const handleCiphertextChange = (text: string) => {
-        setCiphertext(text);
-    }
-
-    const handleSwap = () => {
-        if (mode === 'encrypt') {
-            setCiphertext(displayedCiphertext);
-            setMode('decrypt');
-        } else {
-            setPlaintext(displayedPlaintext);
-            setMode('encrypt');
-        }
-    };
 
     const infoPanelText = "Encrypts pairs of letters using a 5×5 grid generated from a keyword. Designed to hide individual letter frequencies."
     const frequencyNoticeText = "Notice: Single-letter frequency analysis is less effective against the Playfair cipher as it encrypts pairs of letters rather than individual letters. This disguises the normal frequency patterns that are commonly used to analyse simple substitution ciphers.";
@@ -84,11 +54,11 @@ function PlayfairTool() {
 
             <CipherTextArea
                 mode={mode}
-                plaintext={displayedPlaintext}
-                setPlaintext={handlePlaintextChange}
-                ciphertext={displayedCiphertext}
-                setCiphertext={handleCiphertextChange}
-                onSwap={handleSwap}
+                plaintext={plaintext}
+                setPlaintext={setInput}
+                ciphertext={ciphertext}
+                setCiphertext={setInput}
+                onSwap={swap}
             />
 
             <ToolHeader title={mode === 'encrypt' ? "Encryption Walkthrough" : "Decryption Walkthrough"} />
@@ -140,15 +110,15 @@ function PlayfairTool() {
 
             <FrequencySection 
                 mode={mode}
-                plaintext={displayedPlaintext}
-                ciphertext={displayedCiphertext}
+                plaintext={plaintext}
+                ciphertext={ciphertext}
                 noticeText={frequencyNoticeText}
             />
 
             <ToolHeader title="Digraph Frequency Analysis" />
-            {displayedCiphertext.length > 0 ? (
+            {ciphertext.length > 0 ? (
                 <DigraphFrequencyTable
-                    text={displayedCiphertext}
+                    text={ciphertext}
                     noticeText={digraphNoticeText}
                 />
             ) : (

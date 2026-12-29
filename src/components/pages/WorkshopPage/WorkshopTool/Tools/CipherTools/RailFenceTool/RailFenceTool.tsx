@@ -8,55 +8,22 @@ import { decryptRailFence, encryptRailFence } from "../../../../../../../cryptog
 import RailFenceVisualisation from "./RailFenceVisualisation/RailFenceVisualisation";
 import { removeNonLetters } from "../../../../../../../cryptography/utils/alphabet";
 import { useHandoff } from '../../../../../Shared/handoff';
+import { useCipherText } from '../../../CipherShared/useCipherText';
 import RailFenceBruteForceDecrypter from "./RailFenceBruteForceDecrypter/RailFenceBruteForceDecrypter";
 
 function RailFenceTool() {
-    const [mode, setMode] = useState<'encrypt' | 'decrypt'>('encrypt');
-    
     const [rails, setRails] = useState(3);
-    
-    const [plaintext, setPlaintext] = useState("");
-    const [ciphertext, setCiphertext] = useState("");
+
+    const { mode, setMode, swap, load, setInput, plaintext, ciphertext } = useCipherText(
+        text => encryptRailFence(text, rails),
+        text => decryptRailFence(text, rails),
+    );
     useHandoff("rail-fence", handoff => {
-        const newRails = typeof handoff.params?.rails === "number" ? handoff.params.rails : rails;
-        setMode("decrypt");
-        setRails(newRails);
-        setCiphertext(handoff.text);
-        setPlaintext(decryptRailFence(handoff.text, newRails));
+        if (typeof handoff.params?.rails === "number") setRails(handoff.params.rails);
+        load(handoff.text, "decrypt");
     });
-    
-    const handleRailsChange = (value: string) => { 
-        const newRails = Number(value); 
-        setRails(newRails); 
-        
-        if (mode === 'encrypt') { 
-            setCiphertext(encryptRailFence(plaintext, newRails)); 
-        } else { 
-            setPlaintext(decryptRailFence(ciphertext, newRails)); 
-        } 
-    }; 
-    
-    const handlePlaintextChange = (text: string) => {
-        setPlaintext(text);
 
-        if (mode === 'encrypt') {
-            setCiphertext(encryptRailFence(text, rails));
-        }
-    }
-
-    const handleCiphertextChange = (text: string) => {
-        setCiphertext(text);
-
-        if (mode === 'decrypt') {
-            setPlaintext(decryptRailFence(text, rails));
-        }
-    }
-
-    const handleSwap = () => {
-        setMode((currentMode) =>
-            currentMode === 'encrypt' ? 'decrypt' : 'encrypt'
-        );
-    };
+    const handleRailsChange = (value: string) => setRails(Number(value));
 
     const infoPanelText = "A transposition cipher which rearranges letters by writing text in a zigzag pattern across multiple rails before reading it row by row."
     const frequencyNoticeText = "Notice: A Rail Fence Cipher is a transposition cipher, meaning the letters are only rearranged and not replaced. This preserves letter frequencies, making frequency analysis useful."
@@ -78,10 +45,10 @@ function RailFenceTool() {
             <CipherTextArea
                 mode={mode}
                 plaintext={plaintext}
-                setPlaintext={handlePlaintextChange}
+                setPlaintext={setInput}
                 ciphertext={ciphertext}
-                setCiphertext={handleCiphertextChange}
-                onSwap={handleSwap}
+                setCiphertext={setInput}
+                onSwap={swap}
             />
 
             <RailFenceVisualisation

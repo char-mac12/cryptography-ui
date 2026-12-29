@@ -1,43 +1,15 @@
-import { useState } from 'react'
 import CipherTextArea from '../../../CipherShared/CipherTextArea/CipherTextArea'
 import FrequencySection from '../../../CipherShared/FrequencySection/FrequencySection'
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel'
 import CaesarConversionSection from '../CaesarTool/ConversionSection/CaesarConversionSection'
 import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector'
 import { useHandoff } from '../../../../../Shared/handoff';
+import { useCipherText } from '../../../CipherShared/useCipherText';
 import { rot13 } from '../../../../../../../cryptography/ciphers/rot13'
 
 function ROT13Tool() {
-    const [mode, setMode] = useState<'encrypt' | 'decrypt'>('encrypt');
-    const [plaintext, setPlaintext] = useState("");
-    const [ciphertext, setCiphertext] = useState("");
-    useHandoff("rot13", handoff => {
-        setMode("decrypt");
-        setCiphertext(handoff.text);
-        setPlaintext(rot13(handoff.text));
-    });
-
-    const handlePlaintextChange = (text: string) => {
-        setPlaintext(text);
-
-        if (mode === 'encrypt') {
-            setCiphertext(rot13(text));
-        }
-    };
-
-    const handleCiphertextChange = (text: string) => {
-        setCiphertext(text);
-
-        if (mode === 'decrypt') {
-            setPlaintext(rot13(text));
-        }
-    };
-
-    const handleSwap = () => {
-        setMode((currentMode) =>
-            currentMode === 'encrypt' ? 'decrypt' : 'encrypt'
-        );
-    };
+    const { mode, setMode, swap, load, setInput, plaintext, ciphertext } = useCipherText(rot13, rot13);
+    useHandoff("rot13", handoff => load(handoff.text, "decrypt"));
 
     const infoPanelText =
         "A substitution cipher that replaces each letter with the letter 13 positions later in the alphabet. ROT13 is a special case of the Caesar cipher and uses a fixed shift of 13.";
@@ -57,10 +29,10 @@ function ROT13Tool() {
             <CipherTextArea
                 mode={mode}
                 plaintext={plaintext}
-                setPlaintext={handlePlaintextChange}
+                setPlaintext={setInput}
                 ciphertext={ciphertext}
-                setCiphertext={handleCiphertextChange}
-                onSwap={handleSwap}
+                setCiphertext={setInput}
+                onSwap={swap}
             />
 
             <CaesarConversionSection text={
