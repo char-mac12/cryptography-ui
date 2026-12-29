@@ -1,10 +1,20 @@
 import { useId, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { PUZZLES, checkAnswer, findPuzzle } from "../../../data/puzzles";
+import { PUZZLES, checkAnswer, findPuzzle, type PuzzleLink } from "../../../data/puzzles";
 import { handoffState } from "../Shared/handoff";
 import { usePuzzleProgress } from "./puzzleProgress";
 import "../WorkshopPage/WorkshopTool/Tools/Shared/toolLayout.css";
 import "./PuzzlesPage.css";
+
+/** A link that opens a tool or analysis with the puzzle's ciphertext already in it. */
+function TryLink({ link, ciphertext }: { link: PuzzleLink; ciphertext: string }) {
+    const [area, target = "detector"] = link.to.split("/");
+    return (
+        <Link to={`/${link.to}`} state={handoffState(area === "detector" ? "detector" : target, ciphertext)} className="tool-chip">
+            {link.label} →
+        </Link>
+    );
+}
 
 function PuzzlePage() {
     const { puzzleId = "" } = useParams();
@@ -48,21 +58,19 @@ function PuzzlePage() {
 
             <div className="puzzle-links">
                 <span className="puzzle-meta">Open it in:</span>
-                {puzzle.links.map(link => {
-                    const [area, target = "detector"] = link.to.split("/");
-                    return (
-                        <Link key={link.to} to={`/${link.to}`} state={handoffState(area === "detector" ? "detector" : target, puzzle.ciphertext)} className="tool-chip">
-                            {link.label} →
-                        </Link>
-                    );
-                })}
+                {puzzle.links.map(link => <TryLink key={link.to} link={link} ciphertext={puzzle.ciphertext} />)}
             </div>
 
             <section className="puzzle-hints" aria-label="Hints">
                 <h2>Hints</h2>
                 {progress.hints > 0 && (
                     <ol>
-                        {puzzle.hints.slice(0, progress.hints).map(hint => <li key={hint}>{hint}</li>)}
+                        {puzzle.hints.slice(0, progress.hints).map(hint => (
+                            <li key={hint.text}>
+                                {hint.text}
+                                {hint.link && <> <TryLink link={hint.link} ciphertext={puzzle.ciphertext} /></>}
+                            </li>
+                        ))}
                     </ol>
                 )}
                 {progress.hints < puzzle.hints.length && !progress.solved && (

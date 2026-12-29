@@ -15,6 +15,12 @@ export interface PuzzleLink {
     to: string;
 }
 
+/** One hint: what to try, with a link to the tool or analysis that does it. */
+export interface PuzzleHint {
+    text: string;
+    link?: PuzzleLink;
+}
+
 export interface Puzzle {
     id: string;
     title: string;
@@ -22,8 +28,8 @@ export interface Puzzle {
     ciphertext: string;
     /** The plaintext, used to check guesses. */
     answer: string;
-    /** Revealed one at a time, from a nudge to nearly the answer. */
-    hints: string[];
+    /** Revealed one at a time: a technique to try, then the next, then the key. */
+    hints: PuzzleHint[];
     links: PuzzleLink[];
     /** How it was made, shown once solved. */
     method: string;
@@ -31,18 +37,35 @@ export interface Puzzle {
     solve: () => string;
 }
 
-type PuzzleSpec = Omit<Puzzle, "ciphertext" | "solve"> & {
+type PuzzleSpec = Omit<Puzzle, "ciphertext" | "solve" | "hints"> & {
+    /** Hints, or a function making them from the ciphertext. */
+    hints: PuzzleHint[] | ((ciphertext: string) => PuzzleHint[]);
     encrypt: (text: string) => string;
     decrypt: (text: string) => string;
 };
 
-function make({ encrypt, decrypt, ...spec }: PuzzleSpec): Puzzle {
+function make({ encrypt, decrypt, hints, ...spec }: PuzzleSpec): Puzzle {
     const ciphertext = encrypt(spec.answer);
-    return { ...spec, ciphertext, solve: () => decrypt(ciphertext) };
+    return { ...spec, ciphertext, hints: typeof hints === "function" ? hints(ciphertext) : hints, solve: () => decrypt(ciphertext) };
 }
 
 const FREQUENCY = { label: "Frequency analysis", to: "analysis/frequency-analysis" };
 const DETECTOR = { label: "Cipher detector", to: "detector" };
+const IC = { label: "Index of coincidence", to: "analysis/index-of-coincidence" };
+const KASISKI = { label: "Kasiski examination", to: "analysis/kasiski-examination" };
+const CHI = { label: "Chi-squared", to: "analysis/chi-squared" };
+const NGRAMS = { label: "N-gram analysis", to: "analysis/n-gram-analysis" };
+const CAESAR = { label: "Caesar cipher", to: "workshop/caesar" };
+const ATBASH = { label: "Atbash cipher", to: "workshop/atbash" };
+const RAIL_FENCE = { label: "Rail fence cipher", to: "workshop/rail-fence" };
+const VIGENERE = { label: "Vigenère cipher", to: "workshop/vigenere" };
+
+/** The most common letter in a ciphertext. */
+function commonest(text: string): string {
+    const counts = new Map<string, number>();
+    for (const char of text.replace(/[^A-Z]/g, "")) counts.set(char, (counts.get(char) ?? 0) + 1);
+    return [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "E";
+}
 
 const substitutionKey = keywordAlphabet("SMUGGLER");
 
@@ -53,9 +76,9 @@ export const PUZZLES: Puzzle[] = [
         difficulty: "Beginner",
         answer: "MEET ME BY THE OLD OAK TREE AT NOON AND BRING THE MAP",
         hints: [
-            "Each letter has been swapped for another, always the same way.",
-            "Julius Caesar is said to have used this exact shift.",
-            "Every letter has moved three places along the alphabet.",
+            { text: "Start with the Cipher detector: it compares the letter patterns with each cipher it knows.", link: DETECTOR },
+            { text: "Every letter looks shifted by the same amount. Open the Caesar tool in decrypt mode and use its brute force to see all 25 shifts at once.", link: CAESAR },
+            { text: "It's Julius Caesar's own shift: 3." },
         ],
         links: [{ label: "Caesar cipher", to: "workshop/caesar" }],
         method: "Caesar cipher, shift 3.",
@@ -68,9 +91,9 @@ export const PUZZLES: Puzzle[] = [
         difficulty: "Beginner",
         answer: "THE ANCIENT SCRIBES SIMPLY TURNED THEIR ALPHABET BACK TO FRONT",
         hints: [
-            "There's no key to find: the method is the secret.",
-            "Look at the common short word GSV. In English it's almost certainly THE.",
-            "A became Z, B became Y, and so on. It's the Atbash cipher.",
+            { text: "Try the Cipher detector to see which ciphers fit this pattern.", link: DETECTOR },
+            { text: "Frequency analysis shows English-like counts, but moved: the common letters V and G sit exactly opposite E and T in the alphabet.", link: FREQUENCY },
+            { text: "A became Z, B became Y, and so on: it's Atbash, the alphabet reversed.", link: ATBASH },
         ],
         links: [{ label: "Atbash cipher", to: "workshop/atbash" }, DETECTOR],
         method: "Atbash: the alphabet reversed.",
@@ -83,10 +106,9 @@ export const PUZZLES: Puzzle[] = [
         difficulty: "Beginner",
         answer: "THERE ARE ONLY TWENTY FIVE POSSIBLE KEYS SO A PATIENT CODEBREAKER CAN SIMPLY TRY EVERY ONE",
         hints: [
-            "It's a shift cipher, but not by three this time.",
-            "There are only 25 possible shifts. The Caesar tool can show them all at once.",
-            "The most common ciphertext letter, V, probably stands for E.",
-            "The shift is 17.",
+            { text: "Run Frequency analysis: one letter, V, stands out above the rest. In English that's usually E.", link: FREQUENCY },
+            { text: "If V is E, every letter moved the same distance. Use the Caesar tool's brute force to read all 25 shifts and spot the English one.", link: CAESAR },
+            { text: "The shift is 17." },
         ],
         links: [{ label: "Caesar cipher", to: "workshop/caesar" }, FREQUENCY],
         method: "Caesar cipher, shift 17.",
@@ -99,10 +121,10 @@ export const PUZZLES: Puzzle[] = [
         difficulty: "Beginner",
         answer: "TRANSPOSITION KEEPS EVERY LETTER BUT MOVES THEM ALL AROUND",
         hints: [
-            "The letter frequencies look just like normal English. What does that tell you?",
-            "Nothing has been substituted: the letters have only been rearranged.",
-            "The message was written in a zigzag over a few rows, then read row by row.",
-            "Rail fence cipher with 3 rails.",
+            { text: "Check Frequency analysis: the counts look like ordinary English, so no letters were swapped, only rearranged.", link: FREQUENCY },
+            { text: "The Cipher detector can tell you which kind of rearrangement fits best.", link: DETECTOR },
+            { text: "Try the Rail fence tool's brute force, which reads the text with every number of rails.", link: RAIL_FENCE },
+            { text: "Rail fence cipher with 3 rails." },
         ],
         links: [{ label: "Rail fence cipher", to: "workshop/rail-fence" }, FREQUENCY, DETECTOR],
         method: "Rail fence cipher, 3 rails (spaces removed).",
@@ -115,10 +137,10 @@ export const PUZZLES: Puzzle[] = [
         difficulty: "Intermediate",
         answer: "TWO NUMBERS MAKE THE KEY BUT ONLY TWELVE CHOICES WORK FOR THE FIRST ONE",
         hints: [
-            "It's a simple substitution, but the letters aren't just shifted: neighbours in the alphabet land far apart.",
-            "Each letter x becomes (a × x + b) mod 26. That's the affine cipher.",
-            "If E (4) became C (2) and T (19) became Z (25), you can solve for a and b.",
-            "a = 5, b = 8.",
+            { text: "Run Frequency analysis: C and Z are the most common letters. In English those are usually E and T.", link: FREQUENCY },
+            { text: "Neighbouring letters land far apart, so it isn't a simple shift. Look at the Affine tool: each letter x becomes (a × x + b) mod 26.", link: { label: "Affine cipher", to: "workshop/affine" } },
+            { text: "If E (4) became C (2) and T (19) became Z (25), then 4a + b ≡ 2 and 19a + b ≡ 25 (mod 26). Subtract one from the other to find a, then b.", link: { label: "Affine cipher", to: "workshop/affine" } },
+            { text: "a = 5, b = 8." },
         ],
         links: [{ label: "Affine cipher", to: "workshop/affine" }, FREQUENCY],
         method: "Affine cipher, a = 5, b = 8.",
@@ -131,12 +153,12 @@ export const PUZZLES: Puzzle[] = [
         difficulty: "Intermediate",
         answer: "THE CARGO WILL COME ASHORE AT THE NORTHERN COVE ON THE FIRST DARK NIGHT AFTER THE FULL MOON. KEEP THE LANTERNS COVERED UNTIL YOU HEAR THREE SHORT WHISTLES, THEN SIGNAL TWICE FROM THE CLIFF PATH. TRUST NOBODY FROM THE VILLAGE, AND BURN THIS LETTER AS SOON AS YOU HAVE READ IT.",
         hints: [
-            "Any letter could stand for any other: there are too many keys to try them all.",
-            "Count the letters. The commonest in English are E, T, A, O, I and N.",
-            "Look for a three-letter word that keeps appearing: it's probably THE.",
-            "The key alphabet starts with a keyword: SMUGLER (the second G dropped), then the rest of the alphabet.",
+            { text: "Run Frequency analysis and compare with English: L and Q are the most common letters, so they're probably E and T.", link: FREQUENCY },
+            { text: "Use N-gram analysis to find repeated words: QAL turns up again and again. With Q = T and L = E, it's THE, so A = H.", link: NGRAMS },
+            { text: "Keep substituting letters you're sure of and guess words from the gaps, or let the Cipher detector's solver finish the job.", link: DETECTOR },
+            { text: "The key alphabet starts with the keyword SMUGGLER (the second G dropped), then the rest of the alphabet." },
         ],
-        links: [FREQUENCY, { label: "Substitution cipher", to: "workshop/substitution" }],
+        links: [FREQUENCY, { label: "Keyword substitution", to: "workshop/keyword-substitution" }],
         method: "Keyword substitution with the keyword SMUGGLER.",
         encrypt: text => encryptSubstitution(text, substitutionKey),
         decrypt: text => decryptSubstitution(text, substitutionKey),
@@ -147,10 +169,10 @@ export const PUZZLES: Puzzle[] = [
         difficulty: "Intermediate",
         answer: "THE GARDEN GATE WILL BE LEFT OPEN AFTER MIDNIGHT ON FRIDAY SO COME QUIETLY",
         hints: [
-            "The letter counts look like ordinary English, so it's a transposition.",
-            "It's not a zigzag this time: the letters were written in rows under a keyword and read out column by column.",
-            "The keyword has six letters.",
-            "The keyword is GARDEN.",
+            { text: "Check Frequency analysis: the counts look like ordinary English, so it's a transposition: the letters have only moved.", link: FREQUENCY },
+            { text: "It isn't a zigzag (rail fence). The Cipher detector can try columnar transposition, where letters are written in rows under a keyword and read out by column.", link: DETECTOR },
+            { text: "The keyword has six letters. Try six-letter keywords in the Columnar transposition tool and look for words appearing.", link: { label: "Columnar transposition", to: "workshop/columnar-transposition" } },
+            { text: "The keyword is GARDEN." },
         ],
         links: [{ label: "Columnar transposition", to: "workshop/columnar-transposition" }, FREQUENCY],
         method: "Columnar transposition with the keyword GARDEN.",
@@ -163,10 +185,10 @@ export const PUZZLES: Puzzle[] = [
         difficulty: "Advanced",
         answer: "FOR THREE HUNDRED YEARS THIS CIPHER WAS CALLED UNBREAKABLE BECAUSE EACH LETTER OF THE KEYWORD USES A DIFFERENT SHIFT, WHICH FLATTENS THE LETTER FREQUENCIES. BUT THE KEYWORD REPEATS, AND WHEN THE SAME WORDS LINE UP WITH THE SAME PART OF THE KEY THEY PRODUCE THE SAME CIPHERTEXT, WHICH GIVES AWAY THE LENGTH OF THE KEY.",
         hints: [
-            "The letter frequencies are much flatter than English: several alphabets are in use.",
-            "Find the key length first. The index of coincidence or Kasiski examination will help.",
-            "The key is 6 letters long. Split the text into 6 columns and solve each as a Caesar shift.",
-            "The keyword is CIPHER.",
+            { text: "The letter counts are flatter than English. Check the Index of coincidence: well below English's 0.066 means several alphabets are in use.", link: IC },
+            { text: "Find the key length with Kasiski examination: repeated sequences sit a multiple of the key length apart.", link: KASISKI },
+            { text: "The key is 6 letters long. Split the text into 6 columns and use Chi-squared to find each column's Caesar shift: each shift is one key letter.", link: CHI },
+            { text: "The keyword is CIPHER." },
         ],
         links: [
             { label: "Kasiski examination", to: "analysis/kasiski-examination" },
@@ -183,10 +205,10 @@ export const PUZZLES: Puzzle[] = [
         difficulty: "Advanced",
         answer: "HIDE THE GOLD IN THE TREE STUMP BEHIND THE CHAPEL",
         hints: [
-            "The ciphertext has an even number of letters and never shows a doubled letter inside a pair.",
-            "Letters are encrypted two at a time using a 5×5 keyed square.",
-            "It's a Playfair cipher. The keyword is a word for a kingdom ruled by one person.",
-            "The keyword is MONARCHY.",
+            { text: "Notice: an even number of letters, no J, and no pair with a doubled letter. N-gram analysis on letter pairs will show it works two letters at a time.", link: NGRAMS },
+            { text: "That's the signature of a Playfair cipher. The Cipher detector's Playfair solver can search for the key square (give it a little while).", link: DETECTOR },
+            { text: "The keyword is a word for a kingdom ruled by one person. Try it in the Playfair tool.", link: { label: "Playfair cipher", to: "workshop/playfair" } },
+            { text: "The keyword is MONARCHY." },
         ],
         links: [{ label: "Playfair cipher", to: "workshop/playfair" }, { label: "N-gram analysis", to: "analysis/n-gram-analysis" }],
         method: "Playfair cipher with the keyword MONARCHY.",
@@ -263,7 +285,11 @@ function dailyFor(key: string): Puzzle {
         return make({
             ...base,
             difficulty: "Beginner",
-            hints: ["Each letter has been replaced by another, always the same way.", "It's a shift cipher: try all 25 shifts.", `The shift is ${shift}.`],
+            hints: ciphertext => [
+                { text: `Run Frequency analysis: the most common letter is ${commonest(ciphertext)}, which probably stands for E.`, link: FREQUENCY },
+                { text: `If ${commonest(ciphertext)} is E, every letter moved the same distance. The Caesar tool's brute force shows all 25 shifts: find the one that reads as English.`, link: CAESAR },
+                { text: `The shift is ${shift}.` },
+            ],
             links: [{ label: "Caesar cipher", to: "workshop/caesar" }, FREQUENCY],
             method: `Caesar cipher, shift ${shift}.`,
             encrypt: text => encryptCaesar(text, shift),
@@ -274,7 +300,11 @@ function dailyFor(key: string): Puzzle {
         return make({
             ...base,
             difficulty: "Beginner",
-            hints: ["There's no key: only the method is secret.", "Look at the first and last letters of the alphabet.", "It's Atbash: the alphabet reversed."],
+            hints: [
+                { text: "Try the Cipher detector: it checks the letter pattern against each cipher.", link: DETECTOR },
+                { text: "Frequency analysis shows English-like counts, but each common letter sits at the opposite end of the alphabet from where it should be (E ↔ V, T ↔ G).", link: FREQUENCY },
+                { text: "It's Atbash: the alphabet reversed (A ↔ Z, B ↔ Y…).", link: ATBASH },
+            ],
             links: [{ label: "Atbash cipher", to: "workshop/atbash" }, DETECTOR],
             method: "Atbash: the alphabet reversed.",
             encrypt: atbash,
@@ -286,7 +316,11 @@ function dailyFor(key: string): Puzzle {
         return make({
             ...base,
             difficulty: "Intermediate",
-            hints: ["The letters look like ordinary English, only in the wrong order.", "It was written in a zigzag and read off row by row.", `Rail fence cipher with ${rails} rails.`],
+            hints: [
+                { text: "Check Frequency analysis: the counts look like ordinary English, so the letters were rearranged, not replaced.", link: FREQUENCY },
+                { text: "Try the Rail fence tool's brute force: it reads the zigzag with every number of rails, and the right one turns into English.", link: RAIL_FENCE },
+                { text: `Rail fence cipher with ${rails} rails.` },
+            ],
             links: [{ label: "Rail fence cipher", to: "workshop/rail-fence" }, DETECTOR],
             method: `Rail fence cipher, ${rails} rails.`,
             encrypt: text => encryptRailFence(text, rails),
@@ -298,10 +332,10 @@ function dailyFor(key: string): Puzzle {
         ...base,
         difficulty: "Advanced",
         hints: [
-            "The letter frequencies are flatter than English: more than one alphabet is in use.",
-            `It's a Vigenère cipher. The keyword has ${keyword.length} letters.`,
-            `The keyword starts with ${keyword[0]} and ends with ${keyword[keyword.length - 1]}.`,
-            `The keyword is ${keyword}.`,
+            { text: "The letter counts look flatter than English. Check the Index of coincidence: a low value means more than one alphabet is in use.", link: IC },
+            { text: `Estimate the key length with Kasiski examination: you're looking for ${keyword.length}.`, link: KASISKI },
+            { text: `Split the text into ${keyword.length} columns and find each column's shift with Chi-squared. The keyword starts with ${keyword[0]} and ends with ${keyword[keyword.length - 1]}.`, link: CHI },
+            { text: `The keyword is ${keyword}.`, link: VIGENERE },
         ],
         links: [{ label: "Vigenère cipher", to: "workshop/vigenere" }, { label: "Index of coincidence", to: "analysis/index-of-coincidence" }],
         method: `Vigenère cipher with the keyword ${keyword}.`,
