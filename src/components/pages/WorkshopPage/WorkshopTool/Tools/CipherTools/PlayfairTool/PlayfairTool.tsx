@@ -13,6 +13,7 @@ import PlayfairWalkthrough from './PlayfairWalkthrough/PlayfairWalkthrough';
 import CiphertextPreparation from './CiphertextPreparation/CiphertextPreparation';
 import { useHandoff } from '../../../../../Shared/handoff';
 import { useCipherText } from '../../../CipherShared/useCipherText';
+import PlayfairSolverPanel from './PlayfairSolverPanel';
 import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector';
 
@@ -64,6 +65,8 @@ function PlayfairTool() {
                 setCiphertext={setInput}
                 onSwap={swap}
             />
+
+            {mode === 'decrypt' && <PlayfairSolverPanel key={ciphertext} ciphertext={ciphertext} onUse={setKeyword} />}
 
             <ToolHeader title={mode === 'encrypt' ? "Encryption Walkthrough" : "Decryption Walkthrough"} />
 
