@@ -32,3 +32,17 @@ test('an unknown address falls back to the catalog', async ({ page }) => {
     await page.goto('#/no-such-page')
     await expect(page.locator('.tool-card').first()).toBeVisible()
 })
+
+// Some panels only appear once there's text, so check those pages with text in.
+for (const tool of ['caesar', 'affine', 'vigenere', 'rail-fence', 'playfair', 'bacon', 'morse']) {
+    test(`${tool} with text typed in has no sideways scrolling`, async ({ page }) => {
+        await page.goto(`#/workshop/${tool}`)
+        const keyword = page.locator('input.keyword-input:visible').first()
+        if (await keyword.count()) await keyword.fill('LEMON')
+        await page.locator('main textarea:visible').first().fill('the quick brown fox jumps over the lazy dog '.repeat(3))
+
+        const screenWidth = page.viewportSize()!.width
+        const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth)
+        expect(pageWidth, 'page is wider than the screen').toBeLessThanOrEqual(screenWidth + 1)
+    })
+}

@@ -8,7 +8,7 @@ export const catalog = [
     origin: "c. 100 BCE • Roman Empire",
     description: "A monoalphabetic substitution cipher which shifts each letter by a fixed number of positions in the alphabet. One of the simplest and most widely known encryption techniques.",
     inputTypes: ["Text"],
-    hasVisualisation: false,
+    hasVisualisation: true,
     tags: ["Educational", "Symmetric", "Beginner"],
   },
   {
