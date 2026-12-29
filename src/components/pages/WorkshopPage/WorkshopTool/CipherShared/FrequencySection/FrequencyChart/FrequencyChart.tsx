@@ -33,7 +33,27 @@ function FrequencyChart({ title, text }: FrequencyChartProps) {
         <div className="frequency-chart">
             <h3>{title}</h3>
 
-            <div className="frequency-histogram">
+            {/* The same numbers for screen readers, most frequent first. */}
+            <table className="visually-hidden">
+                <caption>{title}</caption>
+                <thead>
+                    <tr><th scope="col">Letter</th><th scope="col">Count</th><th scope="col">Share</th></tr>
+                </thead>
+                <tbody>
+                    {letters
+                        .filter(letter => counts[letter])
+                        .sort((a, b) => counts[b] - counts[a] || a.localeCompare(b))
+                        .map(letter => (
+                            <tr key={letter}>
+                                <th scope="row">{letter}</th>
+                                <td>{counts[letter]}</td>
+                                <td>{((counts[letter] / total) * 100).toFixed(1)}%</td>
+                            </tr>
+                        ))}
+                </tbody>
+            </table>
+
+            <div className="frequency-histogram" aria-hidden="true">
                 {letters.map((letter) => {
                     const count = counts[letter] || 0;
                     const height = (count / maxCount) * 100;

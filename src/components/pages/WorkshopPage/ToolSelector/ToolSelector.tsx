@@ -18,6 +18,7 @@ function ToolSelector(
                 className="tool-selector"
                 name="tools"
                 id="tools"
+                aria-label="Tool"
                 value={selectedToolId}
                 onChange={(e) => setSelectedToolId(e.target.value)}
             >
@@ -32,7 +33,7 @@ function ToolSelector(
                     </option>
                 ))}
             </select>
-            <span className="tool-selector-arrow">
+            <span className="tool-selector-arrow" aria-hidden="true">
                 ❯
             </span>
         </div>

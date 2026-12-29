@@ -25,6 +25,7 @@ function ShareButton() {
     };
 
     return (
+        <>
         <button
             type="button"
             className="share-button"
@@ -33,6 +34,8 @@ function ShareButton() {
         >
             {copied ? "Link copied ✓" : "Share"}
         </button>
+        <span className="visually-hidden" role="status">{copied ? "Link copied to the clipboard" : ""}</span>
+        </>
     );
 }
 

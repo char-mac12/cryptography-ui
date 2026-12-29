@@ -82,7 +82,7 @@ function EnigmaMachine({ path, windowsBefore, onKey }: Props) {
                     : path ? 'The right rotor turns before every key press.' : 'Type or press a key.'}
             </p>
 
-            <div className="enigma-diagram-wrap">
+            <div className="enigma-diagram-wrap" tabIndex={0} role="region" aria-label="Signal wiring diagram (scrolls sideways)">
                 <svg
                     className="enigma-diagram"
                     viewBox={`0 0 ${DIAGRAM_WIDTH} ${DIAGRAM_HEIGHT}`}

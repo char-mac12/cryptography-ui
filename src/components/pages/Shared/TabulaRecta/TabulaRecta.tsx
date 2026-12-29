@@ -19,7 +19,7 @@ type Props = {
  */
 function TabulaRecta({ cell, onCellChange, onLeave }: Props) {
     return (
-        <div className="tabula-wrap">
+        <div className="tabula-wrap" tabIndex={0} role="region" aria-label="Vigenère square (scrolls sideways)">
             <table className={onCellChange ? "tabula interactive" : "tabula"} onMouseLeave={onLeave}>
                 <thead>
                     <tr>

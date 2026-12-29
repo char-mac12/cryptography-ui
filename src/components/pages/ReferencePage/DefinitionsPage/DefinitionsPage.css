@@ -22,7 +22,6 @@
     color: var(--text-heading);
     font-family: var(--font-body);
     font-size: 0.85rem;
-    outline: none;
 }
 
 .definitions-search input:focus {

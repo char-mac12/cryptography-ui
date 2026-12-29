@@ -28,7 +28,24 @@ function ExpectedObservedFrequencyChart({
     return (
         <div className="expected-observed-frequency-chart">
 
-            <div className="expected-observed-histogram">
+            {/* The same numbers for screen readers. */}
+            <table className="visually-hidden">
+                <caption>Observed and expected letter counts</caption>
+                <thead>
+                    <tr><th scope="col">Letter</th><th scope="col">Observed</th><th scope="col">Expected</th></tr>
+                </thead>
+                <tbody>
+                    {letters.map(letter => (
+                        <tr key={letter}>
+                            <th scope="row">{letter}</th>
+                            <td>{observed[letter] ?? observed[letter.toLowerCase()] ?? 0}</td>
+                            <td>{(expected[letter] ?? expected[letter.toLowerCase()] ?? 0).toFixed(2)}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+
+            <div className="expected-observed-histogram" aria-hidden="true">
                 {letters.map((letter) => {
                     const observedValue =
                         observed[letter] ??
