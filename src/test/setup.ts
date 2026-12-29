@@ -1,8 +1,8 @@
-import { afterEach, expect } from 'vitest'
+import { afterEach } from 'vitest'
 import { cleanup } from '@testing-library/react'
-import * as matchers from '@testing-library/jest-dom/matchers'
-
-expect.extend(matchers)
+// Registers jest-dom matchers (toBeInTheDocument, toHaveClass, ...) with
+// Vitest's expect and adds their TypeScript types.
+import '@testing-library/jest-dom/vitest'
 
 // Vitest runs without globals, so Testing Library can't register its own
 // automatic cleanup: unmount rendered components between tests here.
