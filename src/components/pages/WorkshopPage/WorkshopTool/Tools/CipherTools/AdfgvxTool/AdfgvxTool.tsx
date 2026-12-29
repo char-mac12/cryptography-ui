@@ -1,4 +1,5 @@
 import '../../Shared/toolLayout.css';
+import './AdfgvxTool.css';
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel';
 import ToolHeader from '../../../../../Shared/ToolHeader/ToolHeader';
 import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector';
@@ -9,9 +10,48 @@ import LetterSquare from '../../Shared/LetterSquare/LetterSquare';
 import { useCipherText } from '../../../CipherShared/useCipherText';
 import { useHandoff } from '../../../../../Shared/handoff';
 import { usePersistentState } from '../../../../../Shared/usePersistentState';
-import { ADFGVX_DEFAULT_SQUARE, adfgvxSubstitute, decryptAdfgvx, encryptAdfgvx } from '../../../../../../../cryptography/ciphers/adfgvx';
+import { ADFGVX_DEFAULT_SQUARE, adfgvxGrid, adfgvxSubstitute, adfgvxUntranspose, decryptAdfgvx, encryptAdfgvx, type AdfgvxGrid } from '../../../../../../../cryptography/ciphers/adfgvx';
 
 const ALL = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+/** Rows of the grid shown; long messages are cut short. */
+const GRID_ROWS = 12;
+
+const pairsOf = (text: string) => text.match(/.{1,2}/g) ?? [];
+
+function Grid({ grid }: { grid: AdfgvxGrid }) {
+    const shown = grid.rows.slice(0, GRID_ROWS);
+    return (
+        <>
+            <div className="tool-table-wrap adfgvx-grid-wrap">
+                <table className="tool-table adfgvx-grid" aria-label="Transposition grid">
+                    <thead>
+                        <tr>{grid.header.map((char, column) => <th key={column} scope="col">{char}</th>)}</tr>
+                        <tr className="adfgvx-order">{grid.rank.map((position, column) => <th key={column} scope="col">{position}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                        {shown.map((row, r) => (
+                            <tr key={r}>{grid.header.map((_, column) => <td key={column}>{row[column] ?? ''}</td>)}</tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+            {grid.rows.length > GRID_ROWS && <p className="tool-muted">Showing the first {GRID_ROWS} of {grid.rows.length} rows.</p>}
+        </>
+    );
+}
+
+function Columns({ grid }: { grid: AdfgvxGrid }) {
+    return (
+        <ol className="adfgvx-columns">
+            {grid.columns.map(({ column, letters }, position) => (
+                <li key={column}>
+                    <span className="adfgvx-column-label">{position + 1} · {grid.header[column]}</span>
+                    <span className="tool-chip">{letters.length > 40 ? `${letters.slice(0, 40)}…` : letters || '(empty)'}</span>
+                </li>
+            ))}
+        </ol>
+    );
+}
 
 function squareProblem(square: string): string | null {
     const clean = square.toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -37,8 +77,29 @@ function AdfgvxTool() {
         if (typeof handoff.params?.keyword === "string") setKeyword(handoff.params.keyword);
     });
 
+    const squareChars = square;
     const rows = Array.from({ length: 6 }, (_, r) => [...square.slice(r * 6, r * 6 + 6)]);
-    const substituted = adfgvxSubstitute(plaintext, square);
+    // The letter pairs before transposition: from the plaintext when
+    // encrypting, from undoing the transposition when decrypting.
+    const cleanCipher = ciphertext.toUpperCase().replace(/[^ADFGVX]/g, '');
+    const pairs = mode === 'encrypt' ? adfgvxSubstitute(plaintext, square) : adfgvxUntranspose(cleanCipher, keyword);
+    const grid = pairs ? adfgvxGrid(pairs, keyword) : null;
+    const lookups = pairsOf(pairs).filter(pair => pair.length === 2).slice(0, 30);
+    const keywordName = keyword.toUpperCase() || 'the keyword';
+    const width = grid?.header.length ?? 0;
+
+    const squareEl = (
+        <LetterSquare rows={rows} labels="ADFGVX" caption="ADFGVX square" />
+    );
+    const substitution = lookups.length > 0 && (
+        <ol className="adfgvx-lookups" aria-label="Letter pairs">
+            {lookups.map((pair, i) => {
+                const index = 'ADFGVX'.indexOf(pair[0]) * 6 + 'ADFGVX'.indexOf(pair[1]);
+                return <li key={i}><span className="adfgvx-char">{squareChars[index] ?? '?'}</span><span className="tool-chip">{pair}</span></li>;
+            })}
+            {pairsOf(pairs).length > 30 && <li className="tool-muted">…</li>}
+        </ol>
+    );
 
     return (
         <div className="tool-layout">
@@ -53,21 +114,57 @@ function AdfgvxTool() {
 
             <CipherTextArea mode={mode} plaintext={plaintext} setPlaintext={setInput} ciphertext={ciphertext} setCiphertext={setInput} onSwap={swap} />
 
-            <section className="tool-section">
-                <ToolHeader title="Step 1: Substitute" />
-                <LetterSquare rows={rows} labels="ADFGVX" caption="ADFGVX square" />
-                {substituted && (
-                    <p className="tool-muted">
-                        Each character becomes its row then column: <span className="tool-chip">{substituted.match(/.{1,2}/g)!.slice(0, 30).join(' ')}{substituted.length > 60 ? ' …' : ''}</span>
-                    </p>
-                )}
-            </section>
-            {substituted && (
-                <section className="tool-section">
-                    <ToolHeader title="Step 2: Transpose" />
-                    <p className="tool-muted">Those letters are written in rows under {keyword.toUpperCase() || 'the keyword'} and read off a column at a time, in the alphabetical order of the keyword's letters (see the Columnar Transposition tool).</p>
-                </section>
+            {mode === 'encrypt' ? (
+                <>
+                    <section className="tool-section">
+                        <ToolHeader title="Step 1: Substitute" />
+                        {squareEl}
+                        <p className="tool-muted">Each letter or digit becomes its row letter then its column letter in the square.</p>
+                        {substitution}
+                    </section>
+                    {grid && (
+                        <>
+                            <section className="tool-section">
+                                <ToolHeader title="Step 2: Write Under the Keyword" />
+                                <p className="tool-muted">The pairs are written in rows of {width} under {keywordName}, splitting pairs across rows. The numbers show the alphabetical order of the keyword's letters (repeated letters go left to right).</p>
+                                <Grid grid={grid} />
+                            </section>
+                            <section className="tool-section">
+                                <ToolHeader title="Step 3: Read Off the Columns" />
+                                <p className="tool-muted">Each column is read top to bottom, in that numbered order, and joined up to give the ciphertext. This splits every pair between two columns, so the frequency of each square position is hidden.</p>
+                                <Columns grid={grid} />
+                            </section>
+                        </>
+                    )}
+                </>
+            ) : (
+                <>
+                    {grid && (
+                        <>
+                            <section className="tool-section">
+                                <ToolHeader title="Step 1: Cut Into Columns" />
+                                <p className="tool-muted">
+                                    The ciphertext has {cleanCipher.length} letters and {keywordName} has {width}, so the grid has {Math.ceil(cleanCipher.length / width)} rows
+                                    {cleanCipher.length % width ? `, with only the first ${cleanCipher.length % width} columns reaching the last row` : ''}. That fixes each column's length, so the ciphertext can be cut into columns in the keyword's alphabetical order.
+                                </p>
+                                <Columns grid={grid} />
+                            </section>
+                            <section className="tool-section">
+                                <ToolHeader title="Step 2: Read the Rows" />
+                                <p className="tool-muted">With each column back in its place under {keywordName}, reading the grid row by row gives the letter pairs in their original order.</p>
+                                <Grid grid={grid} />
+                            </section>
+                        </>
+                    )}
+                    <section className="tool-section">
+                        <ToolHeader title={grid ? 'Step 3: Look Up Each Pair' : 'Look Up Each Pair'} />
+                        {squareEl}
+                        <p className="tool-muted">The first letter of each pair is the row and the second the column.</p>
+                        {substitution}
+                    </section>
+                </>
             )}
+            {!grid && pairs && <NoticeBox text="Enter a transposition keyword of at least two letters to see the transposition steps." />}
         </div>
     );
 }

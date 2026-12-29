@@ -25,7 +25,8 @@ function transpose(text: string, keyword: string): string {
     }).join("");
 }
 
-function untranspose(text: string, keyword: string): string {
+/** Undoes the transposition: the letter pairs in their original order. */
+export function adfgvxUntranspose(text: string, keyword: string): string {
     const order = columnOrder(keyword);
     if (order.length < 2) return text;
     const columns = order.length;
@@ -58,10 +59,35 @@ export function encryptAdfgvx(text: string, square: string, keyword: string): st
 
 export function decryptAdfgvx(text: string, square: string, keyword: string): string {
     const key = clean(square);
-    const pairs = untranspose(text.toUpperCase().replace(/[^ADFGVX]/g, ""), keyword);
+    const pairs = adfgvxUntranspose(text.toUpperCase().replace(/[^ADFGVX]/g, ""), keyword);
     let out = "";
     for (let i = 0; i + 1 < pairs.length; i += 2) {
         out += key[LABELS.indexOf(pairs[i]) * 6 + LABELS.indexOf(pairs[i + 1])] ?? "";
     }
     return out;
+}
+
+export interface AdfgvxGrid {
+    /** The keyword's letters, one per column. */
+    header: string[];
+    /** Reading position of each column, from 1. */
+    rank: number[];
+    /** The pairs written row by row under the keyword. */
+    rows: string[][];
+    /** Each column's letters, in the order they are read off. */
+    columns: { column: number; letters: string }[];
+}
+
+/** How the pairs sit under the keyword, or null if the keyword is too short to transpose. */
+export function adfgvxGrid(pairs: string, keyword: string): AdfgvxGrid | null {
+    const header = clean(keyword).replace(/[0-9]/g, "").split("");
+    const order = columnOrder(keyword);
+    if (order.length < 2) return null;
+    const width = order.length;
+    const rank = new Array<number>(width);
+    order.forEach((column, position) => { rank[column] = position + 1; });
+    const rows: string[][] = [];
+    for (let i = 0; i < pairs.length; i += width) rows.push([...pairs.slice(i, i + width)]);
+    const columns = order.map(column => ({ column, letters: rows.map(row => row[column] ?? "").join("") }));
+    return { header, rank, rows, columns };
 }
