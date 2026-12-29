@@ -1,0 +1,37 @@
+.update-banner {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 32rem;
+    margin-left: auto;
+    padding: 0.75rem 1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--accent-primary);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+    color: var(--text-body);
+    font-size: 0.82rem;
+}
+
+.update-banner span {
+    flex: 1;
+}
+
+.update-banner button {
+    padding: 0.35rem 0.8rem;
+    background: transparent;
+    border: 1px solid var(--accent-primary);
+    color: var(--accent-primary);
+    font-family: var(--font-body);
+    cursor: pointer;
+}
+
+.update-banner .update-banner-close {
+    padding: 0.2rem 0.4rem;
+    border-color: transparent;
+    color: var(--text-muted);
+}

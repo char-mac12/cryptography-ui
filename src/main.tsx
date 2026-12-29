@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { applyShareLinkFromLocation } from './components/pages/Shared/share'
+import { registerServiceWorker } from './pwa'
 
 // Opening a share link: save its text and settings before the tools read them.
 applyShareLinkFromLocation()
@@ -17,3 +18,5 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 )
+
+registerServiceWorker()
