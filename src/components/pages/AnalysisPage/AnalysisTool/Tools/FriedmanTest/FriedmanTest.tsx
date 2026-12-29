@@ -1,5 +1,4 @@
-import { BlockMath } from 'react-katex';
-import 'katex/dist/katex.min.css';
+import BlockMath from '../../../../Shared/BlockMath/BlockMath';
 import TextBox from '../../../../Shared/ToolTextArea/TextBox/TextBox';
 import ToolHeader from '../../../../Shared/ToolHeader/ToolHeader';
 import InfoPanel from '../../../../Shared/InfoPanel/InfoPanel';

@@ -4,8 +4,7 @@ import { analyseChiSquared } from '../../../../../../cryptography/analysis/chiSq
 import ExpectedObservedFrequencyChart from './ExpectedObservedFrequencyChart/ExpectedObservedFrequencyChart';
 import ToolHeader from '../../../../Shared/ToolHeader/ToolHeader';
 import InfoPanel from '../../../../Shared/InfoPanel/InfoPanel';
-import { BlockMath } from 'react-katex';
-import 'katex/dist/katex.min.css';
+import BlockMath from '../../../../Shared/BlockMath/BlockMath';
 import { useHandoff } from '../../../../Shared/handoff';
 import { usePersistentState } from '../../../../Shared/usePersistentState';
 import AnalysisResult from '../Shared/AnalysisResult/AnalysisResult';
