@@ -46,3 +46,35 @@ for (const tool of ['caesar', 'affine', 'vigenere', 'rail-fence', 'playfair', 'b
         expect(pageWidth, 'page is wider than the screen').toBeLessThanOrEqual(screenWidth + 1)
     })
 }
+
+test.describe('main navigation on phones', () => {
+    for (const width of [320, 390]) {
+        test(`forms two even rows of three tabs at ${width}px`, async ({ page }) => {
+            await page.setViewportSize({ width, height: 800 })
+            await page.goto('./#/')
+            const tabs = page.locator('nav[aria-label="Main"] > *')
+            await expect(tabs).toHaveCount(6)
+            const boxes = await tabs.evaluateAll(elements => elements.map(element => {
+                const box = element.getBoundingClientRect()
+                return { x: Math.round(box.x), y: Math.round(box.y), width: Math.round(box.width), height: Math.round(box.height) }
+            }))
+            const rows = [...new Set(boxes.map(box => box.y))]
+            expect(rows).toHaveLength(2)
+            for (const row of rows) expect(boxes.filter(box => box.y === row)).toHaveLength(3)
+            // Even widths and heights, within a pixel of rounding.
+            for (const box of boxes) {
+                expect(Math.abs(box.width - boxes[0].width)).toBeLessThanOrEqual(1)
+                expect(Math.abs(box.height - boxes[0].height)).toBeLessThanOrEqual(1)
+            }
+            const overflow = await page.evaluate(limit => ({
+                width: document.documentElement.scrollWidth,
+                // Name anything sticking out, so a failure says what to fix.
+                culprits: [...document.querySelectorAll('body *')]
+                    .filter(element => element.getBoundingClientRect().right > limit + 0.5)
+                    .slice(-3)
+                    .map(element => `${element.tagName.toLowerCase()}.${String(element.className).split(' ')[0]} "${(element.textContent ?? '').trim().slice(0, 30)}"`),
+            }), width)
+            expect(overflow.width, overflow.culprits.join(', ')).toBeLessThanOrEqual(width)
+        })
+    }
+})
