@@ -149,6 +149,14 @@ export function prepareCiphertext(text: string) {
         pairs.push(cleaned.slice(i, i + 2));
     }
 
+    // Real Playfair ciphertext always has an even number of letters, but a
+    // typo or partial paste shouldn't break decryption: pad the lone last
+    // letter as encryption would.
+    const last = pairs.length - 1;
+    if (last >= 0 && pairs[last].length === 1) {
+        pairs[last] += pairs[last] === "X" ? "Z" : "X";
+    }
+
     return pairs;
 }
 

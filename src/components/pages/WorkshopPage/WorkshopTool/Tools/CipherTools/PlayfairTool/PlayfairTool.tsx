@@ -14,6 +14,7 @@ import CiphertextPreparation from './CiphertextPreparation/CiphertextPreparation
 import { useHandoff } from '../../../../../Shared/handoff';
 import { useCipherText } from '../../../CipherShared/useCipherText';
 import PlayfairSolverPanel from './PlayfairSolverPanel';
+import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
 import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector';
 
@@ -65,6 +66,8 @@ function PlayfairTool() {
                 setCiphertext={setInput}
                 onSwap={swap}
             />
+
+            {mode === 'decrypt' && ciphertext.replace(/[^a-z]/gi, '').length % 2 === 1 && <NoticeBox text="Playfair ciphertext always has an even number of letters, so a letter may be missing or extra. The last letter has been padded with X to decrypt it." />}
 
             {mode === 'decrypt' && <PlayfairSolverPanel key={ciphertext} ciphertext={ciphertext} onUse={setKeyword} />}
 
