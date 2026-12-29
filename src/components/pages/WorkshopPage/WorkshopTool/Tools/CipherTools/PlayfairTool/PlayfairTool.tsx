@@ -23,7 +23,10 @@ function PlayfairTool() {
         text => encryptPlayfair(text, keyword),
         text => decryptPlayfair(text, keyword),
     );
-    useHandoff("playfair", handoff => load(handoff.text, "decrypt"));
+    useHandoff("playfair", handoff => {
+        if (typeof handoff.params?.keyword === "string") setKeyword(handoff.params.keyword);
+        load(handoff.text, "decrypt");
+    });
 
     const square = generateKeywordSquare(keyword);
 

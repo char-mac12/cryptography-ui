@@ -283,7 +283,7 @@ export function detectPlayfair(profile: LetterProfile): CipherPrediction | null 
         reasons: [
             "Even number of letters and no J (Playfair uses a 25-letter square)",
             "No pair of letters is a double like EE: Playfair never produces one",
-            "Can't be decrypted without the keyword",
+            "No keyword to try directly, but it can often be solved from 300+ letters: use Try to solve",
         ],
         toolId: "playfair",
         analysisIds: ["n-gram-analysis"],

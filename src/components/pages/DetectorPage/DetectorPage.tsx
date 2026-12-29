@@ -6,6 +6,7 @@ import InfoPanel from "../Shared/InfoPanel/InfoPanel";
 import TextBox from "../Shared/ToolTextArea/TextBox/TextBox";
 import NoticeBox from "../WorkshopPage/WorkshopTool/Shared/NoticeBox/NoticeBox";
 import { useDetection } from "./useDetection";
+import PlayfairSolver from "./PlayfairSolver";
 import type { CipherPrediction } from "../../../cryptography/detectors/types";
 import { isToolAvailable } from "../WorkshopPage/WorkshopTool/availableTools";
 import { analyses } from "../../../data/analysis";
@@ -81,6 +82,8 @@ function PredictionCard({ prediction, rank, text }: { prediction: CipherPredicti
             </ul>
 
             {prediction.keyMapping && <KeyMapping mapping={prediction.keyMapping} />}
+
+            {prediction.id === "playfair" && <PlayfairSolver key={text} text={text} />}
 
             {prediction.decryption && (
                 <div className="prediction-decryption">
