@@ -35,7 +35,7 @@ function AsciiTool() {
             <InfoPanel text="ASCII (American Standard Code for Information Interchange) gives every letter, digit and symbol a number from 0 to 127, so computers can store text as numbers. Capital A is 65, lowercase a is 97: the two cases are always exactly 32 apart. Numbers above 127 here are Unicode code points, which extend ASCII to every writing system." />
 
             <div className="tool-settings">
-                <EncodingModeSelector mode={mode} setMode={setMode} />
+                <EncodingModeSelector mode={mode} setMode={newMode => { if (newMode !== mode) handleSwap(); }} />
                 <ParameterSelect
                     name="Number format"
                     value={format}

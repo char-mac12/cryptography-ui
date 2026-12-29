@@ -42,7 +42,7 @@ function BookCipherTool() {
         <div className="tool-layout">
             <InfoPanel text="In a book cipher, sender and receiver share the same text. Each letter is replaced by the number of a word that starts with it, so a message becomes a list of numbers that means nothing without the book. Here each repeated letter uses a different word where it can, which hides letter frequencies. The famous Beale ciphers use the Declaration of Independence this way; one of the three has been solved." />
 
-            <CipherModeSelector mode={mode} setMode={setMode} />
+            <CipherModeSelector mode={mode} setMode={newMode => { if (newMode !== mode) handleSwap(); }} />
 
             <ToolTextArea
                 inputTitle={mode === 'encrypt' ? 'Plaintext' : 'Word numbers'}

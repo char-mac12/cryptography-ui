@@ -44,7 +44,7 @@ function MorseTool() {
         <div className="morse-tool">
             <InfoPanel text={infoPanelText} />
 
-            <EncodingModeSelector mode={mode} setMode={setMode} />            
+            <EncodingModeSelector mode={mode} setMode={newMode => { if (newMode !== mode) handleSwap(); }} />            
             
             <EncodingTextArea
                 mode={mode}

@@ -30,7 +30,7 @@ function Base64Tool() {
         <div className="tool-layout">
             <InfoPanel text="Base64 turns any data into 64 safe characters (A–Z, a–z, 0–9, + and /) so it can travel through systems built for text, such as email and web addresses. Every 3 bytes (24 bits) are split into four 6-bit numbers, and each number picks a character. When the input doesn't fill the last group, = signs pad the output. It hides nothing: anyone can decode it." />
 
-            <EncodingModeSelector mode={mode} setMode={setMode} />
+            <EncodingModeSelector mode={mode} setMode={newMode => { if (newMode !== mode) handleSwap(); }} />
 
             <EncodingTextArea mode={mode} input={input} output={output} setInput={setInput} onSwap={handleSwap} />
 
