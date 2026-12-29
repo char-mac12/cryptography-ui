@@ -11,6 +11,7 @@ import { normaliseText } from '../../../../../../cryptography/utils/textNormalis
 import { COMMON_ENGLISH_NGRAMS } from '../../../../../../data/englishNgrams';
 import { useHandoff } from '../../../../Shared/handoff';
 import { usePersistentState } from '../../../../Shared/usePersistentState';
+import { useAnalysisText } from '../../../analysisText';
 import '../Shared/analysisLayout.css';
 
 const SIZE_LABELS: Record<string, string> = {
@@ -25,7 +26,7 @@ const COMMON_ENGLISH = COMMON_ENGLISH_NGRAMS;
 const CHART_LIMIT = 15;
 
 function NGramAnalysis() {
-    const [text, setText] = usePersistentState("analysis.n-gram-analysis.text", "");
+    const [text, setText] = useAnalysisText();
     useHandoff("n-gram-analysis", handoff => setText(handoff.text));
     const [size, setSize] = usePersistentState("analysis.n-gram-analysis.size", "2");
     const [sort, setSort] = usePersistentState("analysis.n-gram-analysis.sort", "frequency");

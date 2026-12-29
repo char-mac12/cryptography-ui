@@ -6,11 +6,11 @@ import ToolHeader from '../../../../Shared/ToolHeader/ToolHeader';
 import InfoPanel from '../../../../Shared/InfoPanel/InfoPanel';
 import BlockMath from '../../../../Shared/BlockMath/BlockMath';
 import { useHandoff } from '../../../../Shared/handoff';
-import { usePersistentState } from '../../../../Shared/usePersistentState';
+import { useAnalysisText } from '../../../analysisText';
 import AnalysisResult from '../Shared/AnalysisResult/AnalysisResult';
 
 function ChiSquaredAnalysis() {
-    const [text, setText] = usePersistentState("analysis.chi-squared.text", "");
+    const [text, setText] = useAnalysisText();
     useHandoff("chi-squared", handoff => setText(handoff.text));
 
     const hasText = text.trim().length > 0;

@@ -6,11 +6,11 @@ import BlockMath from '../../../../Shared/BlockMath/BlockMath';
 import { calculateIndexOfCoincidence } from '../../../../../../cryptography/analysis/indexOfCoincidence';
 import FrequencyChart from '../../../../WorkshopPage/WorkshopTool/CipherShared/FrequencySection/FrequencyChart/FrequencyChart';
 import { useHandoff } from '../../../../Shared/handoff';
-import { usePersistentState } from '../../../../Shared/usePersistentState';
+import { useAnalysisText } from '../../../analysisText';
 import AnalysisResult from '../Shared/AnalysisResult/AnalysisResult';
 
 function IndexOfCoincidence() {
-    const [text, setText] = usePersistentState("analysis.index-of-coincidence.text", "");
+    const [text, setText] = useAnalysisText();
     useHandoff("index-of-coincidence", handoff => setText(handoff.text));
 
     const hasText = text.trim().length > 0;

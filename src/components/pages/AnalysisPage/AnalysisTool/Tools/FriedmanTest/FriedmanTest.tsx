@@ -16,10 +16,11 @@ import {
 import { calculateIndexOfCoincidence } from '../../../../../../cryptography/analysis/indexOfCoincidence';
 import { useHandoff } from '../../../../Shared/handoff';
 import { usePersistentState } from '../../../../Shared/usePersistentState';
+import { useAnalysisText } from '../../../analysisText';
 import '../Shared/analysisLayout.css';
 
 function FriedmanTest() {
-    const [text, setText] = usePersistentState("analysis.friedman-test.text", "");
+    const [text, setText] = useAnalysisText();
     useHandoff("friedman-test", handoff => setText(handoff.text));
     const [maxKeyLength, setMaxKeyLength] = usePersistentState("analysis.friedman-test.maxKeyLength", "12");
 

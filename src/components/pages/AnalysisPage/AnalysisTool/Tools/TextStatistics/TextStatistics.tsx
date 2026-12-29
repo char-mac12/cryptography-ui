@@ -7,7 +7,7 @@ import StatGrid from '../Shared/StatGrid/StatGrid';
 import FrequencyChart from '../../../../WorkshopPage/WorkshopTool/CipherShared/FrequencySection/FrequencyChart/FrequencyChart';
 import { calculateVowelRatio, countWords, getTextStatistics } from '../../../../../../cryptography/analysis/textStatistics';
 import { useHandoff } from '../../../../Shared/handoff';
-import { usePersistentState } from '../../../../Shared/usePersistentState';
+import { useAnalysisText } from '../../../analysisText';
 import '../Shared/analysisLayout.css';
 
 function percent(part: number, whole: number) {
@@ -31,7 +31,7 @@ function encodingHints(text: string): string[] {
 }
 
 function TextStatistics() {
-    const [text, setText] = usePersistentState("analysis.text-statistics.text", "");
+    const [text, setText] = useAnalysisText();
     useHandoff("text-statistics", handoff => setText(handoff.text));
 
     const stats = getTextStatistics(text);

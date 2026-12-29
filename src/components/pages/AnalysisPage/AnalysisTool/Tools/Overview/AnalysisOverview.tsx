@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import TextBox from '../../../../Shared/ToolTextArea/TextBox/TextBox';
 import InfoPanel from '../../../../Shared/InfoPanel/InfoPanel';
 import { useHandoff, handoffState } from '../../../../Shared/handoff';
-import { usePersistentState } from '../../../../Shared/usePersistentState';
+import { useAnalysisText } from '../../../analysisText';
 import { useDetection } from '../../../../DetectorPage/useDetection';
 import { calculateIndexOfCoincidence } from '../../../../../../cryptography/analysis/indexOfCoincidence';
 import { calculateChiSquared } from '../../../../../../cryptography/analysis/chiSquared';
@@ -40,7 +40,7 @@ function Card({ id, title, text, value, children }: { id: string; title: string;
 
 /** One ciphertext, every analysis at a glance, each linking to its full page. */
 function AnalysisOverview() {
-    const [text, setText] = usePersistentState("analysis.overview.text", "");
+    const [text, setText] = useAnalysisText();
     useHandoff("overview", handoff => setText(handoff.text));
     const detection = useDetection(text);
 
