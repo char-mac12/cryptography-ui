@@ -6,50 +6,14 @@ import './BaconTool.css'
 import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector'
 import { decryptBacon, encryptBacon } from '../../../../../../../cryptography/ciphers/bacon'
 import { useHandoff } from '../../../../../Shared/handoff';
+import { useCipherText } from '../../../CipherShared/useCipherText';
 import ParameterSelect from '../../../Shared/ParameterSelect/ParameterSelect'
 
 function BaconTool() {
-    const [mode, setMode] = useState<'encrypt' | 'decrypt'>('encrypt');
     const [format, setFormat] = useState('AB');
 
-    const [plaintext, setPlaintext] = useState("");
-    const [ciphertext, setCiphertext] = useState("");
-    useHandoff("bacon", handoff => {
-        setMode("decrypt");
-        setCiphertext(handoff.text);
-    });
-
-    const displayedPlaintext =
-        mode === "decrypt"
-            ? decryptBacon(ciphertext)
-            : plaintext;
-
-    const displayedCiphertext =
-        mode === "encrypt"
-            ? encryptBacon(plaintext)
-            : ciphertext;
-
-    const handlePlaintextChange = (text: string) => {
-        setPlaintext(text);
-
-        if (mode === 'encrypt') {
-            setCiphertext(encryptBacon(text));
-        }
-    };
-
-    const handleCiphertextChange = (text: string) => {
-        setCiphertext(text);
-
-        if (mode === 'decrypt') {
-            setPlaintext(decryptBacon(text));
-        }
-    };
-
-    const handleSwap = () => {
-        setMode((currentMode) =>
-            currentMode === 'encrypt' ? 'decrypt' : 'encrypt'
-        );
-    };
+    const { mode, setMode, swap, load, setInput, plaintext, ciphertext } = useCipherText(encryptBacon, decryptBacon);
+    useHandoff("bacon", handoff => load(handoff.text, "decrypt"));
 
     const infoPanelText =
         "A substitution cipher which represents each letter using a five-character sequence of two symbols. This implementation uses the 26-letter Baconian alphabet.";
@@ -77,11 +41,11 @@ function BaconTool() {
 
             <CipherTextArea
                 mode={mode}
-                plaintext={displayedPlaintext}
-                setPlaintext={handlePlaintextChange}
-                ciphertext={displayedCiphertext}
-                setCiphertext={handleCiphertextChange}
-                onSwap={handleSwap}
+                plaintext={plaintext}
+                setPlaintext={setInput}
+                ciphertext={ciphertext}
+                setCiphertext={setInput}
+                onSwap={swap}
             />
 
             <FrequencySection

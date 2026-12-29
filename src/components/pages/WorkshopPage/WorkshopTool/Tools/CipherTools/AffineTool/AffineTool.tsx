@@ -8,69 +8,25 @@ import { decryptAffine, encryptAffine } from '../../../../../../../cryptography/
 import CipherParameter from '../../../CipherShared/CipherParameter/CipherParameter';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
 import { useHandoff } from '../../../../../Shared/handoff';
+import { useCipherText } from '../../../CipherShared/useCipherText';
 import AffineConversionSection from './AffineConversionSection/AffineConversionSection';
 
 function AffineTool() {
-    const [mode, setMode] = useState<'encrypt' | 'decrypt'>('encrypt');
-
     const [a, setA] = useState(1);
-    const [b, setB] = useState(0)
-    
-    const [plaintext, setPlaintext] = useState("");
-    const [ciphertext, setCiphertext] = useState("");
+    const [b, setB] = useState(0);
+
+    const { mode, setMode, swap, load, input, setInput, plaintext, ciphertext } = useCipherText(
+        text => encryptAffine(text, a, b),
+        text => decryptAffine(text, a, b),
+    );
     useHandoff("affine", handoff => {
-        const newA = typeof handoff.params?.a === "number" ? handoff.params.a : a;
-        const newB = typeof handoff.params?.b === "number" ? handoff.params.b : b;
-        setMode("decrypt");
-        setA(newA);
-        setB(newB);
-        setCiphertext(handoff.text);
-        setPlaintext(decryptAffine(handoff.text, newA, newB));
+        if (typeof handoff.params?.a === "number") setA(handoff.params.a);
+        if (typeof handoff.params?.b === "number") setB(handoff.params.b);
+        load(handoff.text, "decrypt");
     });
-    
-    const handleAChange = (value: string) => { 
-        const newA = Number(value); 
-        setA(newA); 
-        
-        if (mode === 'encrypt') { 
-            setCiphertext(encryptAffine(plaintext, newA, b)); 
-        } else { 
-            setPlaintext(decryptAffine(ciphertext, newA, b)); 
-        } 
-    }; 
-    
-    const handleBChange = (value: string) => { 
-        const newB = Number(value); 
-        setB(newB); 
-        
-        if (mode === 'encrypt') { 
-            setCiphertext(encryptAffine(plaintext, a, newB)); 
-        } else { setPlaintext(decryptAffine(ciphertext, a, newB)); 
 
-        } 
-    };
-    
-    const handlePlaintextChange = (text: string) => {
-        setPlaintext(text);
-
-        if (mode === 'encrypt') {
-            setCiphertext(encryptAffine(text, a, b));
-        }
-    }
-
-    const handleCiphertextChange = (text: string) => {
-        setCiphertext(text);
-
-        if (mode === 'decrypt') {
-            setPlaintext(decryptAffine(text, a, b));
-        }
-    }
-
-    const handleSwap = () => {
-        setMode((currentMode) =>
-            currentMode === 'encrypt' ? 'decrypt' : 'encrypt'
-        );
-    };
+    const handleAChange = (value: string) => setA(Number(value));
+    const handleBChange = (value: string) => setB(Number(value));
 
     const infoPanelText = "A substitution cipher which combines multiplication and addition using modular arithmetic to transform each letter in the alphabet."
     const aAndBNoticeText = "Choosing a and b: a must be coprime with the size of the alphabet (26) so that the cipher is reversible. This gives 12 possible values for a: 1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25. b can be any value from 0 - 25 and determines the additive shift applied after multipication.";
@@ -106,13 +62,13 @@ function AffineTool() {
             <CipherTextArea
                 mode={mode}
                 plaintext={plaintext}
-                setPlaintext={handlePlaintextChange}
+                setPlaintext={setInput}
                 ciphertext={ciphertext}
-                setCiphertext={handleCiphertextChange}
-                onSwap={handleSwap}
+                setCiphertext={setInput}
+                onSwap={swap}
             />
 
-            <AffineConversionSection text={mode === 'encrypt' ? plaintext : ciphertext} a={a} b={b} mode={mode} />
+            <AffineConversionSection text={input} a={a} b={b} mode={mode} />
 
             <FrequencySection 
                 mode={mode}
