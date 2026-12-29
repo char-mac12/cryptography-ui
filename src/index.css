@@ -15,7 +15,7 @@
   --font-title: "Playfair Display", serif;
   --font-body: "JetBrains Mono", monospace;
   --font-historical: "IM Fell English", serif;
-  --font-info: "IBM Plex Mono", monospace;
+  --font-info: "IBM Plex Mono", "JetBrains Mono", monospace;
 
   /* Accents */
   --accent-primary: #c9a55a;
@@ -43,7 +43,7 @@ body {
   margin: 0;
   background: var(--bg-main);
   color: var(--text-body);
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
 }
 
 

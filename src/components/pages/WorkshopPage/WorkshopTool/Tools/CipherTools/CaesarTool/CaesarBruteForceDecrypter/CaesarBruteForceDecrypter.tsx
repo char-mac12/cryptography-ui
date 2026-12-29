@@ -13,8 +13,6 @@ function CaesarBruteForceDecrypter({ ciphertext }: { ciphertext: string }) {
         const text = decryptCaesar(ciphertext, shift);
         const score = calculateEnglishScore(text);
 
-        console.log("shift", shift, "result: ", text);
-
         return {
             shift,
             text,

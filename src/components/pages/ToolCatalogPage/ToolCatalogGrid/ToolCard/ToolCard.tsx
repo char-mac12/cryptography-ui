@@ -6,12 +6,14 @@ import InputTypeBadge from "./InputTypeBadge/InputTypeBadge"
 import OpenToolButton from "./OpenToolButton/OpenToolButton"
 import './ToolCard.css'
 import type { Tool } from "../../../../../types/tool";
+import { isToolAvailable } from "../../../WorkshopPage/WorkshopTool/toolRegistry";
 
 function ToolCard({ tool }: { tool: Tool} ) {
     const navigate = useNavigate();
-    
+    const available = isToolAvailable(tool.id);
+
     return (
-        <div className="tool-card">
+        <div className={available ? "tool-card" : "tool-card unavailable"}>
             <div className="tool-card-header">
                 <ToolStatusBadge status={tool.status} />
                 <div className="tool-card-header-right">
@@ -47,8 +49,9 @@ function ToolCard({ tool }: { tool: Tool} ) {
                         </ToolTag>
                     ))}
                 </div>
-                <OpenToolButton 
-                    onClick={() => navigate(`/workshop/${tool.id}`)} 
+                <OpenToolButton
+                    disabled={!available}
+                    onClick={() => navigate(`/workshop/${tool.id}`)}
                 />
             </div>
 

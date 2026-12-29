@@ -51,14 +51,12 @@ function PlayfairTool() {
     }
 
     const handleSwap = () => {
-        const newMode = mode === 'encrypt' ? 'decrypt' : 'encrypt'
-
-        setMode(newMode);
-
-        if (newMode === 'encrypt') {
-            setCiphertext(encryptPlayfair(plaintext, keyword));
+        if (mode === 'encrypt') {
+            setCiphertext(displayedCiphertext);
+            setMode('decrypt');
         } else {
-            setPlaintext(decryptPlayfair(ciphertext, keyword));
+            setPlaintext(displayedPlaintext);
+            setMode('encrypt');
         }
     };
 
@@ -126,26 +124,26 @@ function PlayfairTool() {
             </CollapsiblePanel>
 
             <CollapsiblePanel title={mode === 'encrypt' ? "Encryption Walkthrough" : "Decryption Walkthrough"}>
-                {keyword.length > 0 && plaintext.length > 0
+                {keyword.length > 0 && (mode === 'encrypt' ? plaintext : ciphertext).length > 0
                     ? <PlayfairWalkthrough key={`${mode}-${plaintext}-${ciphertext}-${keyword}`} mode={mode} square={square} steps={steps} />
                     : <p>{mode === 'encrypt' 
                             ? "Enter a keyword and plaintext to see how each letter pair is encrypted using the keyword square and Playfair rules..." 
-                            : "Enter a keyword and ciphertext to see how each letter pair is decrypted using the keyword square and Plyfair rules..."
+                            : "Enter a keyword and ciphertext to see how each letter pair is decrypted using the keyword square and Playfair rules..."
                     }</p>
                 }
             </CollapsiblePanel>
 
             <FrequencySection 
                 mode={mode}
-                plaintext={plaintext}
-                ciphertext={ciphertext}
+                plaintext={displayedPlaintext}
+                ciphertext={displayedCiphertext}
                 noticeText={frequencyNoticeText}
             />
 
             <ToolHeader title="Digraph Frequency Analysis" />
-            {(mode === "encrypt" ? ciphertext : plaintext).length > 0 ? (
+            {displayedCiphertext.length > 0 ? (
                 <DigraphFrequencyTable
-                    text={ciphertext}
+                    text={displayedCiphertext}
                     noticeText={digraphNoticeText}
                 />
             ) : (

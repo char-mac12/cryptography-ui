@@ -1,6 +1,5 @@
 import ResultsCount from "./ResultsCount/ResultsCount"
 import SearchBar from "./SearchBar/SearchBar"
-import SidebarToggleButton from "./SidebarToggleButton/SidebarToggleButton"
 import './SearchPanel.css'
 
 type SearchPanelProps = {
@@ -16,7 +15,7 @@ function SearchPanel({
 }: SearchPanelProps) {
     return (
         <div className="search-panel">
-            <SidebarToggleButton />
+            {/* Sidebar toggle hidden until the category sidebar exists */}
             <SearchBar 
                 value={searchTerm}
                 onChange={onSearchChange}

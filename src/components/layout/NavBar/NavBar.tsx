@@ -6,7 +6,7 @@ function NavBar() {
         <nav className="navigation-bar">
             <NavItem
                 title="Tool Catalog"
-                description="Explore cryptography ciphers and tools"
+                description="Browse ciphers and tools"
                 path="/catalog"
             />
 
@@ -19,9 +19,9 @@ function NavBar() {
 
             <NavItem 
                 title="Analysis"
-                description="Investigate ciphertext and uncover patterns"
+                description="Find patterns in ciphertext"
                 path="/analysis/chi-squared"
-                matchPath="/workshop/:analysisId"
+                matchPath="/analysis/:analysisId"
             />
 
             <NavItem

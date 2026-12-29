@@ -56,3 +56,23 @@
     padding: 6px;
     margin: 4px;
 }
+
+@media (max-width: 700px) {
+    .header {
+        padding: 20px 16px;
+        gap: 12px;
+    }
+
+    .header-divider {
+        display: none;
+    }
+
+    .site-identity h1 {
+        font-size: 1.6rem;
+    }
+
+    .logo img {
+        width: 48px;
+        height: 48px;
+    }
+}

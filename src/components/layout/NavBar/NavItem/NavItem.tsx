@@ -9,7 +9,7 @@ interface NavItemProps {
 }
 
 function NavItem(props: NavItemProps) {
-    const isExtraMatch = useMatch(props.matchPath ?? '');
+    const isExtraMatch = useMatch(props.matchPath ?? props.path);
 
     return (
         <NavLink

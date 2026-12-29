@@ -44,9 +44,13 @@ function CaesarTool() {
     }
 
     const handleSwap = () => {
-        setMode((currentMode) =>
-            currentMode === 'encrypt' ? 'decrypt' : 'encrypt'
-        );
+        if (mode === 'encrypt') {
+            setCiphertext(displayedCiphertext);
+            setMode('decrypt');
+        } else {
+            setPlaintext(displayedPlaintext);
+            setMode('encrypt');
+        }
     };
 
     const infoPanelText = "A monoalphabetic substitution cipher which shifts each letter by a fixed number of positions in the alphabet. One of the simplest and most widely known encryption techniques."

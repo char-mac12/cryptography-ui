@@ -1,10 +1,14 @@
 import { Link } from "react-router-dom";
 import logo from '../../../assets/crypto.png'
 import './Footer.css'
+import { catalog } from '../../../data/catalog'
+import { isToolAvailable } from '../../pages/WorkshopPage/WorkshopTool/toolRegistry'
+
+const availableToolCount = catalog.filter(tool => isToolAvailable(tool.id)).length
 
 function Footer() {
     return (
-        <div className="footer">
+        <footer className="footer">
             <div className="footer-main">
                 <div className="site-identity-section">
                     <div className="identity-header">
@@ -25,19 +29,19 @@ function Footer() {
                         Workshop
                     </Link>
                     <p></p>
-                    <Link to="/frequency">
-                        Frequency Analysis
+                    <Link to="/analysis/chi-squared">
+                        Analysis
                     </Link>
                     <p></p>
                     <Link to="/reference">
-                        Reference Tables
+                        Reference
                     </Link>
                 </div>
                 <div className="about-section">
                     <h4>About</h4>
                     <p>§ Built for education</p>
                     <p>§ Step-by-step cipher breakdowns</p>
-                    <p>§ 11 algorithms</p>
+                    <p>§ {availableToolCount} interactive tools</p>
                 </div>
             </div>
             <div className="footer-bottom">
@@ -45,7 +49,7 @@ function Footer() {
                 <p>MIT License</p>
                 <p>v0.0.0</p>
             </div>
-        </div>
+        </footer>
     )
 }
 

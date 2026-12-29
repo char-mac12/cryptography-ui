@@ -35,10 +35,6 @@ function BaconTool() {
     const handleCiphertextChange = (text: string) => {
         setCiphertext(text);
 
-        const decrypted = decryptBacon(text);
-        console.log("Input:", text);
-        console.log("Decrypted:", decrypted);
-
         if (mode === 'decrypt') {
             setPlaintext(decryptBacon(text));
         }

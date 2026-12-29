@@ -9,13 +9,6 @@ function AnalysisPage() {
     const { analysisId } = useParams();
     const navigate = useNavigate();
 
-    console.log("analysisId:", analysisId);
-    console.log("analyses:", analyses);
-    console.log(
-        "match:",
-        analyses.find(analysis => analysis.id === analysisId)
-    );
-
     const selectedAnalysis = analyses.find(
         (analysis) => analysis.id === analysisId
     );

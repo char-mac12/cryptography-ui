@@ -14,3 +14,10 @@
     font-family: var(--font-body);
     text-transform: uppercase;
 }
+
+/* Encodings aren't "broken" ciphers, they were never secret: use a neutral tone */
+.tool-status-badge[data-status="not-encryption"] {
+    background-color: #1E1D18;
+    border-color: #3A372C;
+    color: var(--text-muted);
+}
