@@ -6,6 +6,7 @@ import {
 } from "../../../data/lessons";
 import { handoffState } from "../Shared/handoff";
 import { countDone, useLessonProgress } from "./lessonProgress";
+import CribSlider from "./CribSlider";
 import "../WorkshopPage/WorkshopTool/Tools/Shared/toolLayout.css";
 import "../PuzzlesPage/PuzzlesPage.css";
 import "./LearnPage.css";
@@ -149,7 +150,8 @@ function LessonPage() {
                             {open && (
                                 <div className="lesson-step-body" role="region" aria-labelledby={headingId}>
                                     {step.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-                                    {step.text && <div className="puzzle-ciphertext" aria-label="Message">{step.text}</div>}
+                                    {step.text && !step.crib && <div className="puzzle-ciphertext" aria-label="Message">{step.text}</div>}
+                                    {step.crib && step.text && <CribSlider ciphertext={step.text} crib={step.crib} />}
                                     {step.link && <div className="puzzle-links"><OpenLink link={step.link} text={step.text} /></div>}
                                     <Question
                                         key={step.id}
