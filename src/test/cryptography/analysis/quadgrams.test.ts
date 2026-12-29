@@ -1,35 +1,49 @@
 import { describe, expect, it } from 'vitest'
-import { ENGLISH_QUADGRAMS } from '../../../cryptography/analysis/quadgrams'
+// The raw counts the table is generated from.
+import RAW from '../../../../scripts/data/rawQuadgrams.txt?raw'
+import { QUADGRAM_TABLE_SIZE, quadgramLogProbability } from '../../../cryptography/analysis/quadgrams'
 
-describe('Quadgram Dictionary Loader', () => {
+const counts = new Map(
+    RAW.trim().split(/\r?\n/).map((line: string) => {
+        const [gram, count] = line.trim().split(/\s+/)
+        return [gram, Number(count)] as const
+    })
+)
+const total = [...counts.values()].reduce((sum, count) => sum + count, 0)
 
-    describe('Dictionary Population & Parsing', () => {
+describe('quadgram table', () => {
+    it('covers every possible quadgram', () => {
+        expect(QUADGRAM_TABLE_SIZE).toBe(26 ** 4)
+    })
 
-        it('populates dictionary with valid log-probabilities', () => {
-            expect(Object.keys(ENGLISH_QUADGRAMS).length).toBeGreaterThan(0)
-            expect(ENGLISH_QUADGRAMS['TION']).toBeDefined()
-            expect(ENGLISH_QUADGRAMS['TION']).toBeLessThan(0)
-        })
+    it('gives the most common English quadgrams the highest probabilities', () => {
+        const tion = quadgramLogProbability('TION')!
 
-        it('ensures keys do not contain trailing carriage returns from line endings', () => {
-            const keys = Object.keys(ENGLISH_QUADGRAMS)
-            const hasCarriageReturn = keys.some(key => key.includes('\r'))
+        expect(tion).toBeLessThan(0)
+        expect(tion).toBeGreaterThan(quadgramLogProbability('THEM')!)
+    })
 
-            expect(hasCarriageReturn).toBe(false)
-        })
+    it('matches the raw counts to within the rounding step', () => {
+        for (const [gram, count] of counts) {
+            const expected = Math.log10(count / total)
+            expect(Math.abs(quadgramLogProbability(gram)! - expected)).toBeLessThanOrEqual(0.04 + 1e-9)
+        }
+    })
 
-        it('ensures all quadgram keys are normalized to uppercase', () => {
-            const keys = Object.keys(ENGLISH_QUADGRAMS)
-            const allUppercase = keys.every(key => key === key.toUpperCase())
+    it('knows exactly which quadgrams appear in English', () => {
+        let known = 0
+        for (let i = 0; i < 26 ** 4; i++) {
+            const gram = [17576, 676, 26, 1].map(d => String.fromCharCode(65 + Math.floor(i / d) % 26)).join('')
+            if (quadgramLogProbability(gram) !== undefined) known++
+        }
 
-            expect(allUppercase).toBe(true)
-        })
+        expect(known).toBe(counts.size)
+        expect(quadgramLogProbability('QXZJ')).toBeUndefined()
+    })
 
-        it('ensures all values are valid finite numbers', () => {
-            const values = Object.values(ENGLISH_QUADGRAMS)
-            const allValidNumbers = values.every(val => typeof val === 'number' && !isNaN(val) && isFinite(val))
-
-            expect(allValidNumbers).toBe(true)
-        })
+    it('returns undefined for anything that is not four uppercase letters', () => {
+        expect(quadgramLogProbability('tion')).toBeUndefined()
+        expect(quadgramLogProbability('THE')).toBeUndefined()
+        expect(quadgramLogProbability('TH1N')).toBeUndefined()
     })
 })

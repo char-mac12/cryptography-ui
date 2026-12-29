@@ -1,7 +1,7 @@
 import logo from '../../../assets/crypto.png'
 import './Header.css'
 import { catalog } from '../../../data/catalog'
-import { isToolAvailable } from '../../pages/WorkshopPage/WorkshopTool/toolRegistry'
+import { isToolAvailable } from '../../pages/WorkshopPage/WorkshopTool/availableTools'
 
 const availableTools = catalog.filter(tool => isToolAvailable(tool.id))
 const categoryCount = new Set(availableTools.map(tool => tool.category)).size

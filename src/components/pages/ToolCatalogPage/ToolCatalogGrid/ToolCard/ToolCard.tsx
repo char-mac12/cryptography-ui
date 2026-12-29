@@ -6,7 +6,7 @@ import InputTypeBadge from "./InputTypeBadge/InputTypeBadge"
 import OpenToolButton from "./OpenToolButton/OpenToolButton"
 import './ToolCard.css'
 import type { Tool } from "../../../../../types/tool";
-import { isToolAvailable } from "../../../WorkshopPage/WorkshopTool/toolRegistry";
+import { isToolAvailable } from "../../../WorkshopPage/WorkshopTool/availableTools";
 
 function ToolCard({ tool }: { tool: Tool} ) {
     const navigate = useNavigate();

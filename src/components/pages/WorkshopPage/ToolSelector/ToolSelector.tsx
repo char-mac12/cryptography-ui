@@ -1,5 +1,5 @@
 import { catalog } from '../../../../data/catalog';
-import { isToolAvailable } from '../WorkshopTool/toolRegistry';
+import { isToolAvailable } from '../WorkshopTool/availableTools';
 import './ToolSelector.css'
 
 type ToolSelectorProps = {

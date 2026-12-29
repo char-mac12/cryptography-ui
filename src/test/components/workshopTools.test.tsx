@@ -3,11 +3,12 @@ import { fireEvent, render } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { createElement } from 'react'
 import { toolComponents } from '../../components/pages/WorkshopPage/WorkshopTool/toolRegistry'
+import { AVAILABLE_TOOL_IDS, type AvailableToolId } from '../../components/pages/WorkshopPage/WorkshopTool/availableTools'
 import { catalog } from '../../data/catalog'
 
 const SAMPLE = 'Hello World attack at dawn'
 
-function renderTool(id: string) {
+function renderTool(id: AvailableToolId) {
     return render(
         <MemoryRouter>
             {createElement(toolComponents[id])}
@@ -25,7 +26,7 @@ function fillKeywordInputs(container: HTMLElement) {
         .forEach(input => fireEvent.change(input, { target: { value: 'KEYWORD' } }))
 }
 
-const toolIds = Object.keys(toolComponents)
+const toolIds = [...AVAILABLE_TOOL_IDS]
 
 describe('workshop tool registry', () => {
     it('only registers tools that exist in the catalog', () => {

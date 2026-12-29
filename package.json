@@ -12,7 +12,8 @@
     "test:run": "vitest run",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "build:quadgrams": "node scripts/buildQuadgramTable.mjs"
   },
   "dependencies": {
     "katex": "^0.16.47",

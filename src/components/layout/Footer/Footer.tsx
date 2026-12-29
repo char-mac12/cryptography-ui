@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import logo from '../../../assets/crypto.png'
 import './Footer.css'
 import { catalog } from '../../../data/catalog'
-import { isToolAvailable } from '../../pages/WorkshopPage/WorkshopTool/toolRegistry'
+import { isToolAvailable } from '../../pages/WorkshopPage/WorkshopTool/availableTools'
 
 const availableToolCount = catalog.filter(tool => isToolAvailable(tool.id)).length
 

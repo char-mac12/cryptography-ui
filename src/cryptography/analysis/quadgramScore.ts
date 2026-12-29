@@ -1,6 +1,6 @@
 import { getNGrams } from "./nGrams";
 import { normaliseText } from "../utils/textNormaliser";
-import { ENGLISH_QUADGRAMS } from "./quadgrams";
+import { quadgramLogProbability } from "./quadgrams";
 
 const FLOOR_LOG_PROB = -6.0;
 
@@ -16,7 +16,7 @@ export function quadgramScore(text: string): number {
     let score = 0;
 
     for (const gram of grams) {
-        score += ENGLISH_QUADGRAMS[gram] ?? FLOOR_LOG_PROB;
+        score += quadgramLogProbability(gram) ?? FLOOR_LOG_PROB;
     }
 
     return score / grams.length; // divide to prevent length bias
@@ -37,7 +37,7 @@ export function quadgramBreakdown(text: string): QuadgramContribution[] {
     }
 
     return getNGrams(cleanText, 4).map(quadgram => {
-        const logProbability = ENGLISH_QUADGRAMS[quadgram];
+        const logProbability = quadgramLogProbability(quadgram);
 
         return {
             quadgram,

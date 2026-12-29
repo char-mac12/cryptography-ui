@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import App from '../../App'
 import { catalog } from '../../data/catalog'
 import { analyses } from '../../data/analysis'
-import { isToolAvailable } from '../../components/pages/WorkshopPage/WorkshopTool/toolRegistry'
+import { isToolAvailable } from '../../components/pages/WorkshopPage/WorkshopTool/availableTools'
 
 const routes = [
     '/catalog',
@@ -31,9 +31,12 @@ describe('every route renders without crashing', () => {
         window.location.hash = ''
     })
 
-    it.each(routes)('%s', (path) => {
+    it.each(routes)('%s', async (path) => {
         renderAt(path)
 
+        // Pages are lazy-loaded: wait for the real page, not the loading message.
+        await waitFor(() => expect(screen.queryByText('Loading…')).not.toBeInTheDocument(), { timeout: 5000 })
+        expect(within(screen.getByRole('main')).getAllByRole('heading').length).toBeGreaterThan(0)
         expect(screen.queryByRole('alert')).not.toBeInTheDocument()
         expect(screen.getByRole('navigation')).toBeInTheDocument()
         expect(console.error).not.toHaveBeenCalled()
