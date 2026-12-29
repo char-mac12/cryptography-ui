@@ -1,0 +1,31 @@
+{
+  "name": "cryptography-guide-mcp",
+  "version": "0.1.0",
+  "description": "MCP server giving AI assistants exact classical-cryptography tools: encrypt, decrypt, encode, analyse, detect and crack, from the Cryptography Guide.",
+  "type": "module",
+  "bin": {
+    "cryptography-guide-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "cryptography",
+    "cipher",
+    "cryptanalysis",
+    "vigenere",
+    "enigma"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/char-mac12/cryptography-ui.git",
+    "directory": "mcp"
+  },
+  "homepage": "https://char-mac12.github.io/cryptography-ui/"
+}
