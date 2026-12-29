@@ -3,6 +3,7 @@ import { Activity, Suspense, useState, type ReactNode } from 'react'
 import { HashRouter, Routes, Route, Navigate, matchPath, useLocation, type Location } from 'react-router-dom'
 
 import Footer from './components/layout/Footer/Footer'
+import UpdateBanner from './components/layout/UpdateBanner/UpdateBanner'
 import Header from './components/layout/Header/Header'
 import NavBar from './components/layout/NavBar/NavBar'
 
@@ -107,6 +108,7 @@ function App() {
                 </main>
 
                 <Footer />
+                <UpdateBanner />
             </div>
         </HashRouter>
     )

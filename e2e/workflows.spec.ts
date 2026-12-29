@@ -112,3 +112,25 @@ test('a share link opens the tool with the same text and key in a fresh browser'
     await expect(visibleTextareas(other).nth(1)).toHaveValue('LXFOPV EF RNHR')
     await fresh.close()
 })
+
+test('the built site installs a service worker and works offline', async ({ page, context }) => {
+    await page.goto('#/catalog')
+    // Wait for the service worker to finish precaching. It controls pages
+    // loaded after that, so reload once.
+    await page.evaluate(async () => { await navigator.serviceWorker.ready })
+    await page.reload()
+    await expect.poll(() => page.evaluate(() => navigator.serviceWorker.controller !== null)).toBe(true)
+    const manifest = await page.evaluate(async () => {
+        const link = document.querySelector('link[rel="manifest"]') as HTMLLinkElement
+        return (await fetch(link.href)).json()
+    })
+    expect(manifest.name).toBe('Cryptography Guide')
+
+    await context.setOffline(true)
+    await page.reload()
+    await page.goto('#/workshop/vigenere')
+    await expect(page.getByRole('heading', { name: 'Workshop' })).toBeVisible()
+    await page.goto('#/detector')
+    await expect(visibleTextareas(page).first()).toBeVisible()
+    await context.setOffline(false)
+})
