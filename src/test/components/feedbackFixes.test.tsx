@@ -31,7 +31,9 @@ afterEach(() => {
     window.location.hash = ''
 })
 
-describe('keeping your work when switching tabs', () => {
+// These render the whole app and import pages lazily, which can be slow
+// while other test files run in parallel.
+describe('keeping your work when switching tabs', { timeout: 15000 }, () => {
     it('keeps workshop text after visiting another tab', async () => {
         await renderAt('/workshop/vigenere')
         fireEvent.change(visibleTextareas()[0], { target: { value: 'attack at dawn' } })

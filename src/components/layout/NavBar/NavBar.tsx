@@ -37,6 +37,7 @@ function NavBar() {
                 description="Crack messages with hints"
                 path="/puzzles"
                 matchPath="/puzzles/*"
+                rememberLast
             />
 
             <NavItem
