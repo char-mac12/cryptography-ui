@@ -24,14 +24,13 @@
     text-decoration: none;
 }
 
-/* On small screens let the tabs wrap instead of hiding them off-screen */
+/* On small screens show the six tabs as two even rows of three, rather
+   than wrapping 4 + 2 with uneven widths. */
 @media (max-width: 700px) {
     .navigation-bar {
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
         padding: 0;
-    }
-
-    .navigation-bar > * {
-        flex: 1 1 auto;
+        overflow-x: visible;
     }
 }

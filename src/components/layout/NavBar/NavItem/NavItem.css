@@ -60,6 +60,19 @@
 
     .navigation-bar .nav-item h3 {
         font-size: 1rem;
+        text-align: center;
+    }
+}
+
+/* Keep every tab title on one line, so both rows stay the same height. */
+@media (max-width: 360px) {
+    .navigation-bar .nav-item {
+        padding: 12px 4px;
+    }
+
+    .navigation-bar .nav-item h3 {
+        font-size: 0.9rem;
+        white-space: nowrap;
     }
 }
 
