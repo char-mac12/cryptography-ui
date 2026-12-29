@@ -1,0 +1,42 @@
+.keystream-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.keystream {
+    border-collapse: collapse;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+}
+
+.keystream th {
+    padding-right: 0.6rem;
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-align: right;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.keystream td {
+    min-width: 1.6rem;
+    height: 1.6rem;
+    text-align: center;
+    border: 1px solid var(--border-default);
+    color: var(--text-body);
+}
+
+.keystream tr:nth-child(2) td {
+    color: var(--accent-primary);
+}
+
+.keystream tr:nth-child(2) td.accent {
+    background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+}
+
+.keystream tr:nth-child(3) td {
+    color: var(--text-heading);
+    font-weight: 600;
+}

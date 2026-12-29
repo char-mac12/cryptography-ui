@@ -1,0 +1,27 @@
+.scytale-rod {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.scytale-rod table {
+    border-collapse: collapse;
+    font-family: var(--font-body);
+    /* A rounded rod: lighter in the middle rows. */
+    background: linear-gradient(var(--bg-main), var(--bg-panel) 50%, var(--bg-main));
+    border: 1px solid var(--border-strong);
+    border-radius: 0.6rem;
+}
+
+.scytale-rod td {
+    min-width: 1.6rem;
+    height: 1.8rem;
+    text-align: center;
+    color: var(--text-heading);
+    font-size: 0.9rem;
+    border-right: 1px dashed var(--border-default);
+}
+
+/* Alternate columns, so the order the strip unwinds in is easy to follow. */
+.scytale-rod td.odd {
+    color: var(--accent-primary);
+}

@@ -43,7 +43,7 @@ export const TIMELINE: TimelineEvent[] = [
         title: "The Spartan scytale",
         category: "cipher",
         description: "Greek writers describe Spartan commanders winding a strip of leather around a rod of a fixed thickness and writing along it. Unwound, the letters are jumbled: an early transposition cipher.",
-        toolId: "rail-fence",
+        toolId: "scytale",
     },
     {
         date: "c. 150 BCE",

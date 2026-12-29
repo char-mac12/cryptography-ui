@@ -25,6 +25,10 @@ export const AVAILABLE_TOOL_IDS = [
     "semaphore",
     "pigpen",
     "book-cipher",
+    "autokey",
+    "beaufort",
+    "keyword-substitution",
+    "scytale",
 ] as const;
 
 export type AvailableToolId = (typeof AVAILABLE_TOOL_IDS)[number];
