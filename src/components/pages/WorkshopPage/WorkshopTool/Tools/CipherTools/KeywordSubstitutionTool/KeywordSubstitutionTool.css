@@ -1,0 +1,38 @@
+.substitution-alphabets {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.substitution-alphabets table {
+    border-collapse: collapse;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+}
+
+.substitution-alphabets th {
+    padding-right: 0.6rem;
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: right;
+}
+
+.substitution-alphabets td {
+    min-width: 1.5rem;
+    height: 1.6rem;
+    text-align: center;
+    border: 1px solid var(--border-default);
+    color: var(--text-body);
+}
+
+.substitution-alphabets tr:nth-child(2) td {
+    color: var(--text-heading);
+    font-weight: 600;
+}
+
+.substitution-alphabets td.from-keyword {
+    background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+    color: var(--accent-primary);
+}

@@ -20,6 +20,10 @@ import AsciiTool from './Tools/EncodingTools/AsciiTool/AsciiTool';
 import BinaryTool from './Tools/EncodingTools/BinaryTool/BinaryTool';
 import Base64Tool from './Tools/EncodingTools/Base64Tool/Base64Tool';
 import SemaphoreTool from './Tools/EncodingTools/SemaphoreTool/SemaphoreTool';
+import AutokeyTool from './Tools/CipherTools/AutokeyTool/AutokeyTool';
+import BeaufortTool from './Tools/CipherTools/BeaufortTool/BeaufortTool';
+import KeywordSubstitutionTool from './Tools/CipherTools/KeywordSubstitutionTool/KeywordSubstitutionTool';
+import ScytaleTool from './Tools/CipherTools/ScytaleTool/ScytaleTool';
 
 // The component for each tool in availableTools.ts. The Record type makes a
 // tool listed there without a component (or vice versa) a compile error.
@@ -44,4 +48,8 @@ export const toolComponents: Record<AvailableToolId, ComponentType> = {
     "semaphore": SemaphoreTool,
     "pigpen": PigpenTool,
     "book-cipher": BookCipherTool,
+    "autokey": AutokeyTool,
+    "beaufort": BeaufortTool,
+    "keyword-substitution": KeywordSubstitutionTool,
+    "scytale": ScytaleTool,
 };
