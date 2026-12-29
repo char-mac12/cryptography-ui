@@ -1,0 +1,62 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { render, screen, within } from '@testing-library/react'
+import App from '../../App'
+import { catalog } from '../../data/catalog'
+import { analyses } from '../../data/analysis'
+import { isToolAvailable } from '../../components/pages/WorkshopPage/WorkshopTool/toolRegistry'
+
+const routes = [
+    '/catalog',
+    ...catalog.map(tool => `/workshop/${tool.id}`),
+    ...analyses.map(analysis => `/analysis/${analysis.id}`),
+    '/detector',
+    '/reference',
+    '/reference/timeline',
+    '/reference/definitions',
+    '/reference/tables',
+]
+
+function renderAt(path: string) {
+    window.location.hash = `#${path}`
+    return render(<App />)
+}
+
+describe('every route renders without crashing', () => {
+    beforeEach(() => {
+        vi.spyOn(console, 'error').mockImplementation(() => {})
+    })
+
+    afterEach(() => {
+        vi.restoreAllMocks()
+        window.location.hash = ''
+    })
+
+    it.each(routes)('%s', (path) => {
+        renderAt(path)
+
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+        expect(screen.getByRole('navigation')).toBeInTheDocument()
+        expect(console.error).not.toHaveBeenCalled()
+    })
+})
+
+describe('catalog', () => {
+    it('marks every unimplemented tool as coming soon', () => {
+        renderAt('/catalog')
+
+        const unavailable = catalog.filter(tool => !isToolAvailable(tool.id))
+
+        expect(screen.getAllByRole('button', { name: 'Coming Soon' })).toHaveLength(unavailable.length)
+        expect(screen.getAllByRole('button', { name: 'Open Tool →' })).toHaveLength(catalog.length - unavailable.length)
+    })
+})
+
+describe('navigation', () => {
+    it('highlights the Analysis tab on every analysis page', () => {
+        renderAt('/analysis/entropy')
+
+        const nav = within(screen.getByRole('navigation'))
+        expect(nav.getByRole('link', { name: /Analysis/ })).toHaveClass('selected')
+        expect(nav.getByRole('link', { name: /Workshop/ })).not.toHaveClass('selected')
+    })
+})

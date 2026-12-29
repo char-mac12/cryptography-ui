@@ -4,6 +4,7 @@ import './AnalysisPage.css'
 import ReferencePanel from "../Shared/ReferencePanel/ReferencePanel";
 import AnalysisSelector from "./AnalysisSelector/AnalysisSelector";
 import AnalysisTool from "./AnalysisTool/AnalysisTool";
+import ErrorBoundary from "../Shared/ErrorBoundary/ErrorBoundary";
 
 function AnalysisPage() {
     const { analysisId } = useParams();
@@ -30,9 +31,12 @@ function AnalysisPage() {
                         }
                     />
 
-                    {selectedAnalysis && (
+                    <ErrorBoundary
+                        key={selectedAnalysis.id}
+                        label={selectedAnalysis.title}
+                    >
                         <AnalysisTool analysis={selectedAnalysis} />
-                    )}
+                    </ErrorBoundary>
                 </div>
             </div>
 

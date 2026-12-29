@@ -3,6 +3,7 @@ import ToolSelector from "./ToolSelector/ToolSelector";
 import WorkshopTool from "./WorkshopTool/WorkshopTool";
 import ReferencePanel from "../Shared/ReferencePanel/ReferencePanel";
 import { catalog } from "../../../data/catalog";
+import ErrorBoundary from "../Shared/ErrorBoundary/ErrorBoundary";
 import './WorkshopPage.css'
 
 function WorkshopPage() {   
@@ -26,9 +27,12 @@ function WorkshopPage() {
                         selectedToolId={toolId ?? ""}
                         setSelectedToolId={(id) => navigate(`/workshop/${id}`)}
                     />
-                    {selectedTool && (
+                    <ErrorBoundary
+                        key={selectedTool.id}
+                        label={selectedTool.title}
+                    >
                         <WorkshopTool tool={selectedTool} />
-                    )}
+                    </ErrorBoundary>
                 </div>
             </div>
             <ReferencePanel />

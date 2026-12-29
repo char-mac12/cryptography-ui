@@ -1,52 +1,24 @@
 import type { Analysis } from '../../../../types/analysis';
+import { analysisComponents } from './analysisRegistry';
+import NoticeBox from '../../WorkshopPage/WorkshopTool/Shared/NoticeBox/NoticeBox';
 import './AnalysisTool.css';
-import ChiSquaredAnalysis from './Tools/ChiSquaredAnalysis/ChiSquaredAnalysis';
-import Entropy from './Tools/Entropy/Entropy';
-import IndexOfCoincidence from './Tools/IndexOfCoincidence/IndexOfCoincidence';
-
-// import FrequencyAnalysis from './Analyses/FrequencyAnalysis/FrequencyAnalysis';
-// import IndexOfCoincidence from './Analyses/IndexOfCoincidence/IndexOfCoincidence';
-// import KasiskiExamination from './Analyses/KasiskiExamination/KasiskiExamination';
 
 type AnalysisToolProps = {
     analysis: Analysis;
 };
 
 function AnalysisTool({ analysis }: AnalysisToolProps) {
+    const AnalysisComponent = analysisComponents[analysis.id];
 
-    switch (analysis.id) {
-        case "chi-squared":
-            return (
-                <ChiSquaredAnalysis />
-            );
-
-        // case "frequency-analysis":
-        //     return (
-        //         <FrequencyAnalysis />
-        //     );
-
-        case "index-of-coincidence":
-            return (
-                <IndexOfCoincidence />
-            );
-
-        case "entropy":
-            return (
-                <Entropy />
-            );
-
-        // case "kasiski-examination":
-        //     return (
-        //         <KasiskiExamination />
-        //     );
-
-        default:
-            return (
-                <div>
-                    Analysis not available
-                </div>
-            );
+    if (!AnalysisComponent) {
+        return (
+            <NoticeBox
+                text={`${analysis.title} is coming soon. Pick another analysis from the list above to get started.`}
+            />
+        );
     }
+
+    return <AnalysisComponent />;
 }
 
 export default AnalysisTool;
