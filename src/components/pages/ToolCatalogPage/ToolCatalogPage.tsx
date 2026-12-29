@@ -17,7 +17,7 @@ function ToolCatalogPage() {
             {/* <aside className="sidebar">
                 <ToolCatalogSidebar />
             </aside> */}
-            <main>
+            <div className="tool-catalog-main">
                 <SearchPanel 
                     searchTerm={searchTerm}
                     onSearchChange={setSearchTerm}
@@ -27,7 +27,7 @@ function ToolCatalogPage() {
                 <ToolCatalogGrid tools={filteredTools}/>
                 
                 <ToolCatalogLegend />
-            </main>
+            </div>
         </section>
     )
 }

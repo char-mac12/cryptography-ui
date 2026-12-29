@@ -3,7 +3,7 @@
     flex-direction: column;
     align-items: flex-start;
 
-    padding: 16px 24px;
+    padding: 16px;
 
     background: #231E16;
     border: 1px solid #231E16;
@@ -30,8 +30,37 @@
     color: var(--text-muted);
     font-size: 0.75rem;
 
-    letter-spacing: 0.15em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
+}
+
+.navigation-bar .nav-item p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+.nav-item:hover h3 {
+    color: var(--accent-hover);
+}
+
+/* Descriptions don't fit once the tabs get narrow, so show titles only */
+@media (max-width: 1100px) {
+    .navigation-bar .nav-item p {
+        display: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .navigation-bar .nav-item {
+        align-items: center;
+        padding: 12px;
+    }
+
+    .navigation-bar .nav-item h3 {
+        font-size: 1rem;
+    }
 }
 
 .nav-item.selected {

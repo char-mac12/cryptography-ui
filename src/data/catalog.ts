@@ -28,24 +28,24 @@ export const catalog = [
     status: "Broken",
     difficulty: "Beginner",
     title: "Atbash Cipher",
-    category: "Monoalphabetic Ciphers",
-    origin: "c. 500 BCE · Ancient Israel",
+    category: "Monoalphabetic Cipher",
+    origin: "c. 500 BCE • Ancient Israel",
     description: "Maps each letter to its alphabetic mirror: A↔Z, B↔Y. Used by Hebrew scribes and found in the Book of Jeremiah.",
-    inputTypes: ["text"],
+    inputTypes: ["Text"],
     hasVisualisation: false,
-    tags: ["educational", "symmetric", "beginner"]
+    tags: ["Educational", "Symmetric", "Beginner"]
   },
   {
     id: "rot13",
     status: "Not Encryption",
     difficulty: "Beginner",
     title: "ROT-13",
-    category: "Monoalphabetic Ciphers",
+    category: "Monoalphabetic Cipher",
     origin: "Modern computing",
     description: "A Caesar cipher with a fixed shift of 13. Self-inverse: applying it twice returns the original. Used for obfuscation, not security.",
-    inputTypes: ["text"],
+    inputTypes: ["Text"],
     hasVisualisation: false,
-    tags: ["educational", "symmetric", "beginner"]
+    tags: ["Educational", "Symmetric", "Beginner"]
   },
   {
     id: "affine",

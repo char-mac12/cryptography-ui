@@ -19,3 +19,9 @@
         border-color 0.2s ease,
         color 0.2s ease;
 }
+
+.open-tool-button:disabled {
+    border-color: var(--border-default);
+    color: var(--text-muted);
+    cursor: not-allowed;
+}

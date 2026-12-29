@@ -18,12 +18,6 @@ export function detectCaesar(
 
         const score = calculateEnglishScore(decrypted);
 
-        console.log(
-            shift,
-            decrypted,
-            score
-        );
-        
         if (score > bestScore) {
             bestScore = score;
             bestShift = shift;

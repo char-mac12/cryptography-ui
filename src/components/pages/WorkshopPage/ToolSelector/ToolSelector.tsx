@@ -1,4 +1,5 @@
 import { catalog } from '../../../../data/catalog';
+import { isToolAvailable } from '../WorkshopTool/toolRegistry';
 import './ToolSelector.css'
 
 type ToolSelectorProps = {
@@ -25,7 +26,9 @@ function ToolSelector(
                         key={catalogItem.id}
                         value={catalogItem.id}
                     >
-                        {catalogItem.title}
+                        {isToolAvailable(catalogItem.id)
+                            ? catalogItem.title
+                            : `${catalogItem.title} (coming soon)`}
                     </option>
                 ))}
             </select>

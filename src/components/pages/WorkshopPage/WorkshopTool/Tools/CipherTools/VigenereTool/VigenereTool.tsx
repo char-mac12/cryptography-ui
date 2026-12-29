@@ -16,37 +16,31 @@ function VigenereTool() {
     const [plaintext, setPlaintext] = useState("");
     const [ciphertext, setCiphertext] = useState("");
 
-    const handlePlaintextChange = (text: string) => {
-        setPlaintext(text);
+    // The cipher functions throw on an empty keyword, so pass text through
+    // unchanged until the user has entered one.
+    const hasKeyword = keyword.replace(/[^a-z]/gi, "").length > 0;
 
-        if (mode === 'encrypt') {
-            setCiphertext(encryptVigenere(text, keyword));
-        }
-    }
+    const encrypt = (text: string) =>
+        hasKeyword ? encryptVigenere(text, keyword) : "";
 
-    const handleCiphertextChange = (text: string) => {
-        setCiphertext(text);
-
-        if (mode === 'decrypt') {
-            setPlaintext(decryptVigenere(text, keyword));
-        }
-    }
-
-    const handleSwap = () => {
-        setMode((currentMode) =>
-            currentMode === 'encrypt' ? 'decrypt' : 'encrypt'
-        );
-    };
+    const decrypt = (text: string) =>
+        hasKeyword ? decryptVigenere(text, keyword) : "";
 
     const displayedPlaintext =
-        mode === "decrypt"
-            ? decryptVigenere(ciphertext, keyword)
-            : plaintext;
+        mode === "decrypt" ? decrypt(ciphertext) : plaintext;
 
     const displayedCiphertext =
-        mode === "encrypt"
-            ? encryptVigenere(plaintext, keyword)
-            : plaintext;
+        mode === "encrypt" ? encrypt(plaintext) : ciphertext;
+
+    const handleSwap = () => {
+        if (mode === 'encrypt') {
+            setCiphertext(displayedCiphertext);
+            setMode('decrypt');
+        } else {
+            setPlaintext(displayedPlaintext);
+            setMode('encrypt');
+        }
+    };
 
     const infoPanelText = "A polyalphabetic substitution cipher which uses a repeating keyword to shift letters by different amounts in the alphabet."
     const frequencyNoticeText = "Notice: When a Vigenère Cipher encrypts text, each letter may be shifted by a different amount depending on the keyword. This spreads letter frequencies across multiple ciphertext letters, making patterns much harder to detect than in monoalphabetic ciphers."
@@ -74,9 +68,9 @@ function VigenereTool() {
             <CipherTextArea
                 mode={mode}
                 plaintext={displayedPlaintext}
-                setPlaintext={handlePlaintextChange}
+                setPlaintext={setPlaintext}
                 ciphertext={displayedCiphertext}
-                setCiphertext={handleCiphertextChange}
+                setCiphertext={setCiphertext}
                 onSwap={handleSwap}
             />
 
@@ -88,8 +82,8 @@ function VigenereTool() {
 
             <FrequencySection 
                 mode={mode}
-                plaintext={plaintext}
-                ciphertext={ciphertext}
+                plaintext={displayedPlaintext}
+                ciphertext={displayedCiphertext}
                 noticeText={frequencyNoticeText}
             />
         </div>

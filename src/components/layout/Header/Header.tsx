@@ -1,5 +1,10 @@
 import logo from '../../../assets/crypto.png'
 import './Header.css'
+import { catalog } from '../../../data/catalog'
+import { isToolAvailable } from '../../pages/WorkshopPage/WorkshopTool/toolRegistry'
+
+const availableTools = catalog.filter(tool => isToolAvailable(tool.id))
+const categoryCount = new Set(availableTools.map(tool => tool.category)).size
 
 function Header() {
     return (
@@ -17,7 +22,7 @@ function Header() {
             <div className="header-divider"></div>
             
             <div className="status-info">
-                <span>11 algorithms · 5 categories</span>
+                <span>{availableTools.length} tools · {categoryCount} categories</span>
             </div>
         </header>
     )

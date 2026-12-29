@@ -22,14 +22,12 @@
     padding: 0.8rem;
     font-family: var(--font-body);
     font-size: 0.8rem;
-    font-weight: 50;
     outline: none;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .text-box textarea {
     width: 100%;
-    max-width: 320px;
     height: 180px;
     resize: vertical;
 

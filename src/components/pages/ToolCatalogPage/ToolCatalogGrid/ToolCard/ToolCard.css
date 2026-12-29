@@ -1,4 +1,7 @@
 .tool-card {
+    display: flex;
+    flex-direction: column;
+
     background-color: #161310;
     border: 1px solid #2E281A;
     padding: 1.4rem;
@@ -63,6 +66,31 @@
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
+}
+
+.tool-input-types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+/* Keep the footer (tags + button) aligned along the bottom of each row */
+.tool-card-footer:last-child {
+    margin-top: auto;
+}
+
+.tool-card.unavailable {
+    opacity: 0.6;
+}
+
+.tool-card.unavailable:hover {
+    border-color: #2E281A;
+}
+
+.tool-card.unavailable:hover .open-tool-button {
+    background-color: #161310;
+    color: var(--text-muted);
+    border-color: var(--border-default);
 }
 
 .tool-tags {
