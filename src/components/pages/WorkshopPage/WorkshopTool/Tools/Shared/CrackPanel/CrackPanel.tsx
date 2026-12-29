@@ -22,13 +22,15 @@ type Props = {
     emptyText?: string;
     /** Rows shown before "Show more". */
     initialCount?: number;
+    /** Controls shown under the explanation, e.g. a Solve button for slow attacks. */
+    actions?: ReactNode;
 };
 
 /**
  * A ranked list of candidate keys for a cipher, best English first, with
  * a button to load each one into the tool.
  */
-function CrackPanel({ title = 'Crack It', explanation, rows, onUse, emptyText = 'Enter ciphertext to try every key.', initialCount = 8 }: Props) {
+function CrackPanel({ title = 'Crack It', explanation, rows, onUse, emptyText = 'Enter ciphertext to try every key.', initialCount = 8, actions }: Props) {
     const [showAll, setShowAll] = useState(false);
     const shown = showAll ? rows : rows.slice(0, initialCount);
 
@@ -36,6 +38,7 @@ function CrackPanel({ title = 'Crack It', explanation, rows, onUse, emptyText = 
         <section className="tool-section crack-panel" aria-label={title}>
             <ToolHeader title={title} />
             <p className="tool-muted">{explanation}</p>
+            {actions}
             {rows.length === 0 ? (
                 <p className="tool-muted">{emptyText}</p>
             ) : (

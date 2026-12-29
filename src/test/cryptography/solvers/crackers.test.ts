@@ -1,3 +1,5 @@
+import { solveColumnar } from '../../../cryptography/solvers/columnarSolver'
+import { encryptColumnar } from '../../../cryptography/ciphers/columnarTransposition'
 import { cipherAlphabetFromSolution, keywordForAlphabet } from '../../../cryptography/solvers/crackers'
 import { encryptSubstitution, keywordAlphabet } from '../../../cryptography/ciphers/substitution'
 import { solveSubstitution } from '../../../cryptography/solvers/substitutionSolver'
@@ -107,5 +109,19 @@ describe('keyword substitution helpers', () => {
         for (const letter of new Set(NOTE.toUpperCase().replace(/[^A-Z]/g, ''))) {
             expect(recovered[letter.charCodeAt(0) - 65], letter).toBe(alphabet[letter.charCodeAt(0) - 65])
         }
+    })
+})
+
+describe('solveColumnar by key length', () => {
+    it('reports the best order for every key length, with the real one winning', () => {
+        const ciphertext = encryptColumnar('the garden gate will be left open after midnight on friday so come quietly', 'GARDEN')
+        const solution = solveColumnar(ciphertext, { maxColumns: 8 })
+        expect(solution.columns).toBe(6)
+        expect(solution.byLength.map(entry => entry.columns)).toEqual([2, 3, 4, 5, 6, 7, 8])
+        const six = solution.byLength.find(entry => entry.columns === 6)!
+        // Quadgram scoring can prefer a rotation of the text by a letter (also a valid
+        // decryption, under a different keyword), so check the body and the round trip.
+        expect(six.plaintext).toContain('GARDENGATEWILLBELEFTOPEN')
+        expect(encryptColumnar(six.plaintext, six.keyword)).toBe(ciphertext)
     })
 })

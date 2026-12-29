@@ -3,6 +3,7 @@ import './ColumnarTool.css';
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel';
 import ToolHeader from '../../../../../Shared/ToolHeader/ToolHeader';
 import ToolTextArea from '../../../../../Shared/ToolTextArea/ToolTextArea';
+import ColumnarSolverPanel from './ColumnarSolverPanel';
 import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector';
 import KeywordInput from '../../../Shared/KeywordInput/KeywordInput';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
@@ -57,6 +58,8 @@ function ColumnarTool() {
             />
 
             {!validKey && <NoticeBox text="Enter a keyword of at least two letters." />}
+
+            {mode === 'decrypt' && <ColumnarSolverPanel ciphertext={input} onUse={setKeyword} />}
 
             <section className="tool-section">
                 <ToolHeader title="The Grid" />
