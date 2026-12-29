@@ -1,4 +1,5 @@
 import { analyses } from '../../../../data/analysis';
+import { isAnalysisAvailable } from '../AnalysisTool/analysisRegistry';
 import ParameterSelect from '../../WorkshopPage/WorkshopTool/Shared/ParameterSelect/ParameterSelect';
 
 type AnalysisSelectorProps = {
@@ -17,7 +18,9 @@ function AnalysisSelector({
             onChange={setSelectedAnalysisId}
             options={analyses.map((analysis) => ({
                 value: analysis.id,
-                label: analysis.title,
+                label: isAnalysisAvailable(analysis.id)
+                    ? analysis.title
+                    : `${analysis.title} (coming soon)`,
             }))}
         />
     );
