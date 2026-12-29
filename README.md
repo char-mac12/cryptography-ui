@@ -20,7 +20,7 @@ Everything runs in your browser. Nothing you type is sent anywhere, and once loa
 - **Workshop:** encrypt and decrypt with any of them: Caesar, Vigenère, Playfair, Enigma, Hill, ADFGVX, Morse, semaphore, Pigpen and more. Most tools walk through every step visually, and many have a **Crack It** panel that recovers the key from the ciphertext alone.
 - **Analysis:** 11 codebreaking techniques (frequency analysis, index of coincidence, Kasiski examination, the Friedman test, n-grams, entropy and more), each explained with the maths behind it, ready to run on your own text.
 - **Detector:** paste a mystery message and it guesses which cipher was used, explains why, and often decrypts it outright, with one click to open the right tool with the key filled in.
-- **Puzzles:** coded messages to crack, from beginner to hard, with hints that teach a technique at each step, plus a new daily puzzle.
+- **Puzzles:** coded messages to crack, from beginner to advanced, with hints that teach a technique at each step, plus a new daily puzzle.
 - **Reference:** a timeline of cryptography through history, a glossary, and English letter-frequency tables.
 
 ## A quick taste
