@@ -7,6 +7,7 @@ import BarChart from '../Shared/BarChart/BarChart';
 import StatGrid from '../Shared/StatGrid/StatGrid';
 import FrequencyChart from '../../../../WorkshopPage/WorkshopTool/CipherShared/FrequencySection/FrequencyChart/FrequencyChart';
 import { calculateVowelRatio, countWords, getTextStatistics } from '../../../../../../cryptography/analysis/textStatistics';
+import { useHandoff } from '../../../../Shared/handoff';
 import '../Shared/analysisLayout.css';
 
 function percent(part: number, whole: number) {
@@ -31,6 +32,7 @@ function encodingHints(text: string): string[] {
 
 function TextStatistics() {
     const [text, setText] = useState("");
+    useHandoff("text-statistics", handoff => setText(handoff.text));
 
     const stats = getTextStatistics(text);
     const hasText = stats.length > 0;

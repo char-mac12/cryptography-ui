@@ -7,6 +7,7 @@ import ParameterSelect from '../../../Shared/ParameterSelect/ParameterSelect';
 import './TapCodeTool.css';
 
 import TapCodeGrid from './TapCodeGrid/TapCodeGrid';
+import { useHandoff } from '../../../../../Shared/handoff';
 import { characterToTapCode, tapCodeToCharacter, tapCodeToTaps, tapsToTapCode } from '../../../../../../../cryptography/encodings/tapCode';
 
 type TapCodeFormat = 'coordinates' | 'taps';
@@ -19,6 +20,10 @@ function TapCodeTool() {
         useState<TapCodeFormat>('coordinates');
 
     const [input, setInput] = useState("");
+    useHandoff("tap-code", handoff => {
+        setMode("decode");
+        setInput(handoff.text);
+    });
 
     const getOutput = () => {
         if (mode === "encode") {

@@ -4,12 +4,18 @@ import FrequencySection from '../../../CipherShared/FrequencySection/FrequencySe
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel'
 import CaesarConversionSection from '../CaesarTool/ConversionSection/CaesarConversionSection'
 import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector'
+import { useHandoff } from '../../../../../Shared/handoff';
 import { rot13 } from '../../../../../../../cryptography/ciphers/rot13'
 
 function ROT13Tool() {
     const [mode, setMode] = useState<'encrypt' | 'decrypt'>('encrypt');
     const [plaintext, setPlaintext] = useState("");
     const [ciphertext, setCiphertext] = useState("");
+    useHandoff("rot13", handoff => {
+        setMode("decrypt");
+        setCiphertext(handoff.text);
+        setPlaintext(rot13(handoff.text));
+    });
 
     const handlePlaintextChange = (text: string) => {
         setPlaintext(text);

@@ -6,6 +6,7 @@ import './PolybiusTool.css'
 import { characterToPolybius, generatePolybiusSquare, polybiusToCharacter } from './polybiusData';
 import PolybiusSquare from './PolybiusSquare/PolybiusSquare';
 import ToolHeader from '../../../../../Shared/ToolHeader/ToolHeader';
+import { useHandoff } from '../../../../../Shared/handoff';
 import KeywordInput from '../../../Shared/KeywordInput/KeywordInput';
 
 function PolybiusTool() {
@@ -14,6 +15,10 @@ function PolybiusTool() {
     const [keyword, setKeyword] = useState("");
 
     const [input, setInput] = useState("");
+    useHandoff("polybius", handoff => {
+        setMode("decode");
+        setInput(handoff.text);
+    });
 
     const square = generatePolybiusSquare(keyword);
 

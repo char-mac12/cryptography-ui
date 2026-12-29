@@ -7,6 +7,7 @@ import EncodingModeSelector from '../../../EncodingShared/EncodingModeSelector/E
 import EncodingTextArea from '../../../EncodingShared/EncodingTextArea/EncodingTextArea';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
 import SemaphoreFigure from './SemaphoreFigure';
+import { useHandoff } from '../../../../../Shared/handoff';
 import {
     DIRECTION_ARROWS,
     SEMAPHORE,
@@ -20,6 +21,10 @@ const LETTERS = Object.keys(SEMAPHORE).sort();
 function SemaphoreTool() {
     const [mode, setMode] = useState<'encode' | 'decode'>('encode');
     const [input, setInput] = useState("");
+    useHandoff("semaphore", handoff => {
+        setMode("decode");
+        setInput(handoff.text);
+    });
 
     const output = mode === 'encode' ? characterToSemaphore(input) : semaphoreToCharacter(input);
     const text = (mode === 'encode' ? input : output).toUpperCase();

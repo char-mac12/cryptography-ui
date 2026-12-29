@@ -7,10 +7,12 @@ import ToolHeader from '../../../../Shared/ToolHeader/ToolHeader';
 import InfoPanel from '../../../../Shared/InfoPanel/InfoPanel';
 import { BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
+import { useHandoff } from '../../../../Shared/handoff';
 import AnalysisResult from '../Shared/AnalysisResult/AnalysisResult';
 
 function ChiSquaredAnalysis() {
     const [text, setText] = useState("");
+    useHandoff("chi-squared", handoff => setText(handoff.text));
 
     const hasText = text.trim().length > 0;
     const result = analyseChiSquared(text);

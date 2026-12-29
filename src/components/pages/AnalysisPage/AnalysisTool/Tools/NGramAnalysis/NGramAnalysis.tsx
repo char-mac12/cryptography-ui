@@ -10,6 +10,7 @@ import DataTable from '../Shared/DataTable/DataTable';
 import { nGramFrequencies } from '../../../../../../cryptography/analysis/nGrams';
 import { normaliseText } from '../../../../../../cryptography/utils/textNormaliser';
 import { COMMON_ENGLISH_NGRAMS } from '../../../../../../data/englishNgrams';
+import { useHandoff } from '../../../../Shared/handoff';
 import '../Shared/analysisLayout.css';
 
 const SIZE_LABELS: Record<string, string> = {
@@ -25,6 +26,7 @@ const CHART_LIMIT = 15;
 
 function NGramAnalysis() {
     const [text, setText] = useState("");
+    useHandoff("n-gram-analysis", handoff => setText(handoff.text));
     const [size, setSize] = useState("2");
     const [sort, setSort] = useState("frequency");
 

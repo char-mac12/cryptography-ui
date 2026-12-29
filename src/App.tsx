@@ -1,6 +1,6 @@
 import './App.css'
-import { lazy, Suspense, type ReactNode } from 'react'
-import { HashRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { Activity, Suspense, useState, type ReactNode } from 'react'
+import { HashRouter, Routes, Route, Navigate, matchPath, useLocation, type Location } from 'react-router-dom'
 
 import Footer from './components/layout/Footer/Footer'
 import Header from './components/layout/Header/Header'
@@ -8,16 +8,56 @@ import NavBar from './components/layout/NavBar/NavBar'
 
 import ToolCatalogPage from './components/pages/ToolCatalogPage/ToolCatalogPage'
 import ErrorBoundary from './components/pages/Shared/ErrorBoundary/ErrorBoundary'
+import { lazyPage } from './components/pages/Shared/lazyPage'
 
 // The catalog is the landing page; every other page loads on first visit,
 // so the quadgram table, KaTeX and the cipher tools aren't in the first download.
-const WorkshopPage = lazy(() => import('./components/pages/WorkshopPage/WorkshopPage'))
-const AnalysisPage = lazy(() => import('./components/pages/AnalysisPage/AnalysisPage'))
-const DetectorPage = lazy(() => import('./components/pages/DetectorPage/DetectorPage'))
-const ReferencePage = lazy(() => import('./components/pages/ReferencePage/ReferencePage'))
-const TimelinePage = lazy(() => import('./components/pages/ReferencePage/TimelinePage/TimelinePage'))
-const DefinitionsPage = lazy(() => import('./components/pages/ReferencePage/DefinitionsPage/DefinitionsPage'))
-const TablesPage = lazy(() => import('./components/pages/ReferencePage/TablesPage/TablesPage'))
+const WorkshopPage = lazyPage(() => import('./components/pages/WorkshopPage/WorkshopPage'))
+const AnalysisPage = lazyPage(() => import('./components/pages/AnalysisPage/AnalysisPage'))
+const DetectorPage = lazyPage(() => import('./components/pages/DetectorPage/DetectorPage'))
+const ReferencePage = lazyPage(() => import('./components/pages/ReferencePage/ReferencePage'))
+const TimelinePage = lazyPage(() => import('./components/pages/ReferencePage/TimelinePage/TimelinePage'))
+const DefinitionsPage = lazyPage(() => import('./components/pages/ReferencePage/DefinitionsPage/DefinitionsPage'))
+const TablesPage = lazyPage(() => import('./components/pages/ReferencePage/TablesPage/TablesPage'))
+
+const loading = <p className="page-loading" role="status">Loading…</p>
+
+// Pages where people type: kept alive (hidden, with their state) when you
+// switch to another tab, so coming back shows what you were doing.
+const KEPT_ALIVE: { path: string; label: string; element: ReactNode }[] = [
+    { path: '/workshop/:toolId', label: 'the workshop', element: <WorkshopPage /> },
+    { path: '/analysis/:analysisId', label: 'the analysis page', element: <AnalysisPage /> },
+    { path: '/detector', label: 'the detector', element: <DetectorPage /> },
+]
+
+/**
+ * Renders a page once it has been visited and keeps it mounted afterwards.
+ * While another tab is open, it is hidden with <Activity> and sees the last
+ * location it was shown at, so its route params don't change underneath it.
+ */
+function KeptAlivePage({ path, label, children }: { path: string; label: string; children: ReactNode }) {
+    const location = useLocation()
+    const active = matchPath(path, location.pathname) !== null
+    const [lastLocation, setLastLocation] = useState<Location | null>(active ? location : null)
+
+    if (active && lastLocation !== location) {
+        setLastLocation(location)
+    }
+
+    if (!lastLocation) return null
+
+    return (
+        <Activity mode={active ? 'visible' : 'hidden'}>
+            <ErrorBoundary label={label}>
+                <Suspense fallback={loading}>
+                    <Routes location={active ? location : lastLocation}>
+                        <Route path={path} element={children} />
+                    </Routes>
+                </Suspense>
+            </ErrorBoundary>
+        </Activity>
+    )
+}
 
 // Page-level safety net: keeps the header and nav usable if a page crashes,
 // and resets when the user navigates elsewhere.
@@ -26,7 +66,7 @@ function PageErrorBoundary({ children }: { children: ReactNode }) {
 
     return (
         <ErrorBoundary key={location.pathname} label="this page">
-            <Suspense fallback={<p className="page-loading" role="status">Loading…</p>}>
+            <Suspense fallback={loading}>
                 {children}
             </Suspense>
         </ErrorBoundary>
@@ -42,56 +82,26 @@ function App() {
                 <NavBar />
 
                 <main>
+                    {KEPT_ALIVE.map(page => (
+                        <KeptAlivePage key={page.path} path={page.path} label={page.label}>
+                            {page.element}
+                        </KeptAlivePage>
+                    ))}
+
                     <PageErrorBoundary>
                         <Routes>
-                            <Route 
-                                path="/" 
-                                element={<Navigate to="/catalog" replace />} 
-                            />
-                            <Route 
-                                path="/catalog" 
-                                element={<ToolCatalogPage />} 
-                            />
+                            <Route path="/" element={<Navigate to="/catalog" replace />} />
+                            <Route path="/catalog" element={<ToolCatalogPage />} />
 
-                            <Route 
-                                path="/workshop/:toolId" 
-                                element={<WorkshopPage />} 
-                            />
+                            {/* Rendered by KeptAlivePage above. */}
+                            {KEPT_ALIVE.map(page => <Route key={page.path} path={page.path} element={null} />)}
 
-                            <Route 
-                                path="/analysis/:analysisId"
-                                element={<AnalysisPage />}
-                            />
+                            <Route path="/reference" element={<ReferencePage />} />
+                            <Route path="/reference/timeline" element={<TimelinePage />} />
+                            <Route path="/reference/definitions" element={<DefinitionsPage />} />
+                            <Route path="/reference/tables" element={<TablesPage />} />
 
-                            <Route 
-                                path="/detector"
-                                element={<DetectorPage />}
-                            />
-
-                            <Route 
-                                path="/reference" 
-                                element={<ReferencePage />} 
-                            />
-
-                            <Route 
-                                path="/reference/timeline"
-                                element={<TimelinePage />}
-                            />
-
-                            <Route 
-                                path="/reference/definitions"
-                                element={<DefinitionsPage />}
-                            />
-
-                            <Route 
-                                path="/reference/tables"
-                                element={<TablesPage />}
-                            />
-
-                            <Route 
-                                path="*" 
-                                element={<ToolCatalogPage />} 
-                            />
+                            <Route path="*" element={<ToolCatalogPage />} />
                         </Routes>
                     </PageErrorBoundary>
                 </main>

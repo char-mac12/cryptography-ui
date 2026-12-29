@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import './KeywordInput.css';
 
 interface KeywordInputProps {
@@ -13,13 +14,16 @@ function KeywordInput({
     value,
     onChange
 }: KeywordInputProps) {
+    const id = useId();
+
     return (
         <div className="keyword-input-container">
-            <label className="keyword-input-label">
+            <label className="keyword-input-label" htmlFor={id}>
                 {label}
             </label>
 
             <input
+                id={id}
                 className="keyword-input"
                 type="text"
                 placeholder={placeholder}

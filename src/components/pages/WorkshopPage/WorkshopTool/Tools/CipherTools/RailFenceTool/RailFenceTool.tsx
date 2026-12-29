@@ -7,6 +7,7 @@ import FrequencySection from "../../../CipherShared/FrequencySection/FrequencySe
 import { decryptRailFence, encryptRailFence } from "../../../../../../../cryptography/ciphers/railFence";
 import RailFenceVisualisation from "./RailFenceVisualisation/RailFenceVisualisation";
 import { removeNonLetters } from "../../../../../../../cryptography/utils/alphabet";
+import { useHandoff } from '../../../../../Shared/handoff';
 import RailFenceBruteForceDecrypter from "./RailFenceBruteForceDecrypter/RailFenceBruteForceDecrypter";
 
 function RailFenceTool() {
@@ -16,6 +17,13 @@ function RailFenceTool() {
     
     const [plaintext, setPlaintext] = useState("");
     const [ciphertext, setCiphertext] = useState("");
+    useHandoff("rail-fence", handoff => {
+        const newRails = typeof handoff.params?.rails === "number" ? handoff.params.rails : rails;
+        setMode("decrypt");
+        setRails(newRails);
+        setCiphertext(handoff.text);
+        setPlaintext(decryptRailFence(handoff.text, newRails));
+    });
     
     const handleRailsChange = (value: string) => { 
         const newRails = Number(value); 

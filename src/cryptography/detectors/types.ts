@@ -11,6 +11,8 @@ export interface CipherPrediction {
     decryption?: string;
     /** The key or setting behind the decryption, e.g. "shift 3". */
     key?: string;
+    /** The same key as values a workshop tool can use, e.g. { shift: 3 }. */
+    keyParams?: Record<string, string | number>;
     /** Catalog tool id for this cipher, for linking to the workshop. */
     toolId?: string;
     /** Analysis page ids that help confirm or break this cipher. */

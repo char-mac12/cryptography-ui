@@ -6,6 +6,7 @@ import FrequencySection from '../../../CipherShared/FrequencySection/FrequencySe
 import KeywordInput from '../../../Shared/KeywordInput/KeywordInput';
 import VigenereConversionSection from './VigenereConversionSection/VigenereConversionSection';
 import ModeSelector from '../../../Shared/ModeSelector/ModeSelector';
+import { useHandoff } from '../../../../../Shared/handoff';
 import { decryptVigenere, encryptVigenere } from '../../../../../../../cryptography/ciphers/vigenere';
 
 function VigenereTool() {
@@ -15,6 +16,11 @@ function VigenereTool() {
 
     const [plaintext, setPlaintext] = useState("");
     const [ciphertext, setCiphertext] = useState("");
+    useHandoff("vigenere", handoff => {
+        setMode("decrypt");
+        setCiphertext(handoff.text);
+        if (typeof handoff.params?.keyword === "string") setKeyword(handoff.params.keyword);
+    });
 
     // The cipher functions throw on an empty keyword, so pass text through
     // unchanged until the user has entered one.

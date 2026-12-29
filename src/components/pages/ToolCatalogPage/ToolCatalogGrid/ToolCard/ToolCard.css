@@ -22,13 +22,23 @@
 
 .tool-card-header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 0.5rem 1rem;
+    min-height: 2.2rem;
+}
+
+/* The badges are spaced by gap, not by the visualisation symbol's padding,
+   so cards without the symbol keep the same spacing. */
+.tool-card-header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
 }
 
 .visualisation-symbol {
     color: #755F37;
-    padding: 0.6rem;
 }
 
 .tool-card-footer {

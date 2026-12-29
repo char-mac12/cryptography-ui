@@ -8,12 +8,14 @@ import AnalysisResult from '../Shared/AnalysisResult/AnalysisResult';
 import DataTable from '../Shared/DataTable/DataTable';
 import BarChart from '../Shared/BarChart/BarChart';
 import { kasiskiReport } from '../../../../../../cryptography/analysis/kasiski';
+import { useHandoff } from '../../../../Shared/handoff';
 import '../Shared/analysisLayout.css';
 
 const MAX_FACTOR = 20;
 
 function KasiskiExamination() {
     const [text, setText] = useState("");
+    useHandoff("kasiski-examination", handoff => setText(handoff.text));
     const [sequenceLength, setSequenceLength] = useState("3");
 
     const report = kasiskiReport(text, Number(sequenceLength), MAX_FACTOR);

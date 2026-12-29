@@ -15,6 +15,7 @@ function NavBar() {
                 description="Encrypt and decrypt messages"
                 path="/workshop/caesar"
                 matchPath="/workshop/:toolId"
+                rememberLast
             />
 
             <NavItem 
@@ -22,6 +23,7 @@ function NavBar() {
                 description="Find patterns in ciphertext"
                 path="/analysis/frequency-analysis"
                 matchPath="/analysis/:analysisId"
+                rememberLast
             />
 
             <NavItem

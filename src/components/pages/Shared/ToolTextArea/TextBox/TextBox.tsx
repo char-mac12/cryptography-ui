@@ -1,3 +1,4 @@
+import { useEffect, useId, useState } from 'react'
 import './TextBox.css'
 
 type Props = {
@@ -15,12 +16,44 @@ function TextBox({
     onChange,
     readOnly = false,
 }: Props) {
+    const id = useId();
+    const [copied, setCopied] = useState(false);
+
+    useEffect(() => {
+        if (!copied) return;
+        const timer = setTimeout(() => setCopied(false), 1500);
+        return () => clearTimeout(timer);
+    }, [copied]);
+
+    const copy = async () => {
+        try {
+            await navigator.clipboard.writeText(value);
+            setCopied(true);
+        } catch {
+            // Clipboard access can be blocked (e.g. insecure context); select the text instead.
+            const textarea = document.getElementById(id) as HTMLTextAreaElement | null;
+            textarea?.select();
+        }
+    };
+
     return (
         <div className="text-box">
-            <label>{title}</label>
-            <textarea 
+            <div className="text-box-header">
+                <label htmlFor={id}>{title}</label>
+                <button
+                    type="button"
+                    className="text-box-copy"
+                    onClick={copy}
+                    disabled={value === ''}
+                    aria-label={`Copy ${title.toLowerCase()}`}
+                >
+                    {copied ? 'Copied ✓' : 'Copy'}
+                </button>
+            </div>
+            <textarea
+                id={id}
                 value={value}
-                onChange={(e) => onChange?.(e.target.value)} 
+                onChange={(e) => onChange?.(e.target.value)}
                 readOnly={readOnly}
                 placeholder={placeholder}
             />

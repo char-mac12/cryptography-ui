@@ -6,12 +6,17 @@ import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
 import './MorseTool.css'
 import MorseConversionSection from './MorseConversionSection/MorseConversionSection';
 import MorseReference from './MorseReference/MorseReference';
+import { useHandoff } from '../../../../../Shared/handoff';
 import { characterToMorse, morseToCharacter } from '../../../../../../../cryptography/encodings/morseCode';
 
 function MorseTool() {
     const [mode, setMode] = useState<'encode' | 'decode'>('encode');
 
     const [input, setInput] = useState("");
+    useHandoff("morse", handoff => {
+        setMode("decode");
+        setInput(handoff.text);
+    });
     const output =
         mode === "encode"
             ? characterToMorse(input)

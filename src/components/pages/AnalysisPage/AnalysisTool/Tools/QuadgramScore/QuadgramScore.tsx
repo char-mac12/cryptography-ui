@@ -9,6 +9,7 @@ import AnalysisResult from '../Shared/AnalysisResult/AnalysisResult';
 import BarChart from '../Shared/BarChart/BarChart';
 import ScoreGauge from '../Shared/ScoreGauge/ScoreGauge';
 import { quadgramBreakdown, quadgramScore } from '../../../../../../cryptography/analysis/quadgramScore';
+import { useHandoff } from '../../../../Shared/handoff';
 import '../Shared/analysisLayout.css';
 
 // Same range the English score uses: about -7.5 for random letters and
@@ -27,6 +28,7 @@ function toPercent(avgLogProb: number) {
 
 function QuadgramScore() {
     const [text, setText] = useState("");
+    useHandoff("quadgram-score", handoff => setText(handoff.text));
 
     const breakdown = quadgramBreakdown(text);
     const hasResults = breakdown.length > 0;

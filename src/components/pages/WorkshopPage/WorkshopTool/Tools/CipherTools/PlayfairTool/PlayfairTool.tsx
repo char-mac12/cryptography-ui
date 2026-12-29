@@ -12,6 +12,7 @@ import ToolHeader from '../../../../../Shared/ToolHeader/ToolHeader';
 import DigraphFrequencyTable from '../../../CipherShared/DigraphFrequencyTable/DigraphFrequencyTable';
 import PlayfairWalkthrough from './PlayfairWalkthrough/PlayfairWalkthrough';
 import CiphertextPreparation from './CiphertextPreparation/CiphertextPreparation';
+import { useHandoff } from '../../../../../Shared/handoff';
 import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector';
 
 function PlayfairTool() {
@@ -21,6 +22,10 @@ function PlayfairTool() {
 
     const [plaintext, setPlaintext] = useState("");
     const [ciphertext, setCiphertext] = useState("");
+    useHandoff("playfair", handoff => {
+        setMode("decrypt");
+        setCiphertext(handoff.text);
+    });
 
     const square = generateKeywordSquare(keyword);
 

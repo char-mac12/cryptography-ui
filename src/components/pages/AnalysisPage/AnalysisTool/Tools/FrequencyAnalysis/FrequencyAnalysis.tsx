@@ -12,6 +12,7 @@ import {
     rankLettersByFrequency,
 } from '../../../../../../cryptography/analysis/characterFrequency';
 import { ENGLISH_LETTER_PROBABILITIES } from '../../../../../../cryptography/utils/alphabet';
+import { useHandoff } from '../../../../Shared/handoff';
 import '../Shared/analysisLayout.css';
 
 const ENGLISH_PERCENTAGES = Object.fromEntries(
@@ -20,6 +21,7 @@ const ENGLISH_PERCENTAGES = Object.fromEntries(
 
 function FrequencyAnalysis() {
     const [text, setText] = useState("");
+    useHandoff("frequency-analysis", handoff => setText(handoff.text));
 
     const ranked = rankLettersByFrequency(text);
     const hasText = ranked.length > 0;

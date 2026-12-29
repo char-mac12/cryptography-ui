@@ -8,12 +8,17 @@ import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherM
 import KeywordInput from '../../../Shared/KeywordInput/KeywordInput';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
 import { columnOrder, columnarGrid, decryptColumnar, encryptColumnar } from '../../../../../../../cryptography/ciphers/columnarTransposition';
+import { useHandoff } from '../../../../../Shared/handoff';
 import { normaliseText } from '../../../../../../../cryptography/utils/textNormaliser';
 
 function ColumnarTool() {
     const [mode, setMode] = useState<'encrypt' | 'decrypt'>('encrypt');
     const [keyword, setKeyword] = useState("ZEBRAS");
     const [input, setInput] = useState("");
+    useHandoff("columnar-transposition", handoff => {
+        setMode("decrypt");
+        setInput(handoff.text);
+    });
 
     const key = normaliseText(keyword);
     const validKey = key.length >= 2;
