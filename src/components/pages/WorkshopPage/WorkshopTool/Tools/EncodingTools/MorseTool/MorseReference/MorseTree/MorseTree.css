@@ -2,89 +2,91 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2rem;
-
-    padding: 1.5rem;
-    overflow-x: auto;
+    gap: 1rem;
 }
 
 .tree-key {
     display: flex;
     gap: 2rem;
-
-    padding: 0.75rem 1rem;
-
-    background: var(--bg-card);
-    border: 1px solid var(--border-default);
-    border-radius: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
 }
 
 .tree-key strong {
-    font-size: 1.2rem;
+    color: var(--accent-primary);
 }
 
-
-.morse-level {
-    position: relative;
-
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-
+/* On phones the tree keeps a readable size and scrolls sideways in its own box. */
+.morse-tree-scroll {
     width: 100%;
+    overflow-x: auto;
 }
 
-
-.morse-level:not(:first-of-type)::before {
-    content: "";
-
-    position: absolute;
-
-    top: -1rem;
-    left: 50%;
-
-    height: 1rem;
-
-    border-left: 1px solid var(--border-default);
+.morse-tree-svg {
+    display: block;
+    width: 100%;
+    min-width: 500px;
+    max-width: 640px;
+    height: auto;
+    margin: 0 auto;
 }
 
-
-.morse-node {
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    width: 70px;
-    height: 70px;
-
-    background: var(--bg-card);
-
-    border: 1px solid var(--border-default);
-    border-radius: 50%;
-
-    z-index: 1;
+.morse-tree-branch {
+    stroke: var(--border-default);
+    stroke-width: 1.5;
+    transition: stroke 0.2s ease;
 }
 
-
-.morse-node strong {
-    font-size: 1.1rem;
+.morse-tree-branch.on {
+    stroke: var(--accent-primary);
+    stroke-width: 2.5;
 }
 
-
-.morse-node span {
-    margin-top: 0.25rem;
-
-    font-size: 1rem;
-    font-weight: 600;
-
-    letter-spacing: 0.15rem;
+.morse-tree-start circle,
+.morse-tree-node circle {
+    fill: var(--bg-card);
+    stroke: var(--border-default);
+    transition: fill 0.2s ease, stroke 0.2s ease;
 }
 
+.morse-tree-start text,
+.morse-tree-node text {
+    font-family: var(--font-body);
+    font-size: 13px;
+    text-anchor: middle;
+    dominant-baseline: central;
+    fill: var(--text-body);
+}
 
-.morse-node.root {
-    background: var(--accent-primary);
-    color: white;
+.morse-tree-start text {
+    fill: var(--accent-primary);
+    font-size: 10px;
+}
+
+.morse-tree-node.on circle {
+    fill: var(--accent-primary);
+    stroke: var(--accent-primary);
+}
+
+.morse-tree-node.on text {
+    fill: var(--bg-main);
+    font-weight: 700;
+}
+
+.morse-tree-caption {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.morse-tree-caption strong {
+    color: var(--accent-primary);
+    letter-spacing: 0.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .morse-tree-branch,
+    .morse-tree-node circle {
+        transition: none;
+    }
 }

@@ -22,6 +22,11 @@ function MorseTool() {
             ? characterToMorse(input)
             : morseToCharacter(input);
 
+    // The letter to trace in the tree: the last one typed (or its code when decoding).
+    const treeCode = mode === "encode"
+        ? characterToMorse([...input.toUpperCase()].reverse().find(char => /[A-Z]/.test(char)) ?? "")
+        : (input.trim().split(/[\s/]+/).pop() ?? "");
+
     const handleSwap = () => {
         setInput(output);
 
@@ -53,7 +58,7 @@ function MorseTool() {
 
             <MorseConversionSection text={input} mode={mode} />
 
-            <MorseReference />
+            <MorseReference treeCode={treeCode} />
         </div>
     )
 }
