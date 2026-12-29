@@ -4,6 +4,7 @@ All notable changes to the Cryptography Guide. The version is shown in the site 
 
 ## Unreleased
 
+- **Detector:** now recognises Beaufort, autokey, 2×2 Hill and scytale (and decrypts them), ADFGVX/ADFGX and the straddling checkerboard, and points at Four-square or Bifid when a long text has no J. A solved substitution now opens in the keyword substitution tool with its keyword, readable rail fence, scytale or columnar answers beat over-fitted substitution solves, and a double transposition is called a transposition instead of a wrong rail fence.
 - **Turning grille and Jefferson wheel:** a Fleissner grille (4×4, 6×6 or 8×8, holes picked by a keyword) you can turn step by step and watch fill in, and a 25-disc wheel cypher drawn as discs with the message and ciphertext rows highlighted, with a disc-order key and a shuffle button.
 - **Three new ciphers:** the running key cipher (Vigenère keyed by a book passage, with four public-domain passages and a starting letter), double transposition (both grids shown) and the straddling checkerboard (with an optional number added without carrying, as in the Soviet VIC cipher). All three are in the MCP server too.
 - **Six new encodings:** A1Z26, Braille (with dot-cell diagrams), Base32, URL encoding, Baudot/ITA2 (drawn as punched paper tape, with letters/figures shifts) and phone keypad multi-tap. The Detector recognises all six, and the MCP server can encode and decode them.
