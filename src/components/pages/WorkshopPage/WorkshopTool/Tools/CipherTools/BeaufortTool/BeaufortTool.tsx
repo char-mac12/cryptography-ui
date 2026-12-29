@@ -5,6 +5,8 @@ import ToolTextArea from '../../../../../Shared/ToolTextArea/ToolTextArea';
 import KeywordInput from '../../../Shared/KeywordInput/KeywordInput';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
 import KeyStreamStrip from '../../Shared/KeyStreamStrip/KeyStreamStrip';
+import CollapsiblePanel from '../../../Shared/CollapsiblePanel/CollapsiblePanel';
+import PolyalphabeticCrack from '../../Shared/PolyalphabeticCrack/PolyalphabeticCrack';
 import { useHandoff } from '../../../../../Shared/handoff';
 import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import { beaufort } from '../../../../../../../cryptography/ciphers/beaufort';
@@ -50,6 +52,11 @@ function BeaufortTool() {
                     <KeyStreamStrip columns={columns} labels={['In', 'Key', 'Out']} />
                 </section>
             )}
+
+            <CollapsiblePanel title="Crack a Beaufort Ciphertext">
+                <p className="tool-muted">Paste a ciphertext in the box above: this treats it as Beaufort and recovers the key, the same way Vigenère is broken.</p>
+                <PolyalphabeticCrack ciphertext={input} kind="beaufort" onUse={setKey} />
+            </CollapsiblePanel>
         </div>
     );
 }
