@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { encryptAffine } from '../../../cryptography/ciphers/affine'
-import { crackAffine, crackPolyalphabetic, keyLengthScores } from '../../../cryptography/solvers/crackers'
+import { crackAffine, crackPolyalphabetic, crackScytale, keyLengthScores } from '../../../cryptography/solvers/crackers'
+import { encryptScytale } from '../../../cryptography/ciphers/scytale'
 import { encryptVigenere } from '../../../cryptography/ciphers/vigenere'
 import { beaufort } from '../../../cryptography/ciphers/beaufort'
 
@@ -62,5 +63,21 @@ describe('crackPolyalphabetic', () => {
         const six = scores.find(score => score.length === 6)!
         expect(six.ic).toBeGreaterThan(0.06)
         expect(scores.find(score => score.length === 1)!.ic).toBeLessThan(0.05)
+    })
+})
+
+describe('crackScytale', () => {
+    it('ranks the right rod size first', () => {
+        const [best] = crackScytale(encryptScytale(SENTENCE, 7))
+        expect(best.key).toBe(7)
+        expect(best.text).toBe(SENTENCE.toUpperCase().replace(/[^A-Z]/g, ''))
+    })
+
+    it('tries every size the tool offers, 2 to 12', () => {
+        expect(crackScytale(encryptScytale(SENTENCE, 3)).map(result => result.key).sort((a, b) => a - b)).toEqual([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
+    })
+
+    it('needs a few letters', () => {
+        expect(crackScytale('ab')).toEqual([])
     })
 })

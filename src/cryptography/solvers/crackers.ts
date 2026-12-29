@@ -1,6 +1,7 @@
 import { decryptAffine } from "../ciphers/affine";
 import { decryptVigenere } from "../ciphers/vigenere";
 import { beaufort } from "../ciphers/beaufort";
+import { decryptScytale } from "../ciphers/scytale";
 import { calculateEnglishScore } from "../analysis/englishScore";
 import { calculateChiSquared } from "../analysis/chiSquared";
 import { friedmanTest, likelyKeyLengthFromColumns, splitIntoColumns } from "../analysis/friedman";
@@ -99,4 +100,18 @@ export function crackPolyalphabetic(ciphertext: string, kind: Polyalphabetic, ke
     const key = columns.map(column => column.letter).join("");
     const decryption = kind === "vigenere" ? decryptVigenere(ciphertext, key) : beaufort(ciphertext, key);
     return { keyLength: length, key, columns, decryption, score: calculateEnglishScore(decryption) };
+}
+
+// --- Scytale ----------------------------------------------------------------
+
+/** Every rod size the Scytale tool offers (2–12 letters around), best English first. */
+export function crackScytale(ciphertext: string): CrackCandidate<number>[] {
+    const letters = ciphertext.replace(/[^a-z]/gi, "");
+    if (letters.length < 4) return [];
+    const max = Math.min(12, Math.floor(letters.length / 2));
+    return Array.from({ length: max - 1 }, (_, i) => {
+        const turns = i + 2;
+        const text = decryptScytale(ciphertext, turns).slice(0, CRACK_SAMPLE_LENGTH);
+        return { key: turns, text, score: calculateEnglishScore(text) };
+    }).sort((x, y) => y.score - x.score);
 }

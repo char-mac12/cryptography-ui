@@ -6,6 +6,9 @@ import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherM
 import CipherTextArea from '../../../CipherShared/CipherTextArea/CipherTextArea';
 import CipherParameter from '../../../CipherShared/CipherParameter/CipherParameter';
 import { useCipherText } from '../../../CipherShared/useCipherText';
+import CrackPanel from '../../Shared/CrackPanel/CrackPanel';
+import { crackScytale } from '../../../../../../../cryptography/solvers/crackers';
+import { useMemo } from 'react';
 import { useHandoff } from '../../../../../Shared/handoff';
 import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import { decryptScytale, encryptScytale, scytaleGrid } from '../../../../../../../cryptography/ciphers/scytale';
@@ -34,6 +37,8 @@ function ScytaleTool() {
 
             <CipherTextArea mode={mode} plaintext={plaintext} setPlaintext={setInput} ciphertext={ciphertext} setCiphertext={setInput} onSwap={swap} />
 
+            {mode === 'decrypt' && <ScytaleCrack ciphertext={ciphertext} onUse={setTurns} />}
+
             {hasText && (
                 <section className="tool-section">
                     <ToolHeader title="On the Rod" />
@@ -52,6 +57,22 @@ function ScytaleTool() {
                 </section>
             )}
         </div>
+    );
+}
+
+/** Tries every rod size: there are only 11, which is why the scytale offers no real secrecy. */
+function ScytaleCrack({ ciphertext, onUse }: { ciphertext: string; onUse: (turns: number) => void }) {
+    const rows = useMemo(
+        () => crackScytale(ciphertext).map(({ key, text, score }) => ({ id: String(key), label: `${key} around`, text, score })),
+        [ciphertext],
+    );
+    return (
+        <CrackPanel
+            explanation="The only key is the rod's thickness, and there are just a handful of sizes. Wrap the strip around each one and see which reads as English: an enemy with a few rods could read every message."
+            rows={rows}
+            onUse={id => onUse(Number(id))}
+            initialCount={5}
+        />
     );
 }
 
