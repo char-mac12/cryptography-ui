@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import EncodingModeSelector from '../../../EncodingShared/EncodingModeSelector/EncodingModeSelector';
 import EncodingTextArea from '../../../EncodingShared/EncodingTextArea/EncodingTextArea';
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel'
@@ -7,14 +6,15 @@ import { characterToPolybius, generatePolybiusSquare, polybiusToCharacter } from
 import PolybiusSquare from './PolybiusSquare/PolybiusSquare';
 import ToolHeader from '../../../../../Shared/ToolHeader/ToolHeader';
 import { useHandoff } from '../../../../../Shared/handoff';
+import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import KeywordInput from '../../../Shared/KeywordInput/KeywordInput';
 
 function PolybiusTool() {
-    const [mode, setMode] = useState<'encode' | 'decode'>('encode');
+    const [mode, setMode] = usePersistentState<'encode' | 'decode'>("polybius.mode", 'encode');
    
-    const [keyword, setKeyword] = useState("");
+    const [keyword, setKeyword] = usePersistentState("polybius.keyword", "");
 
-    const [input, setInput] = useState("");
+    const [input, setInput] = usePersistentState("polybius.input", "");
     useHandoff("polybius", handoff => {
         setMode("decode");
         setInput(handoff.text);

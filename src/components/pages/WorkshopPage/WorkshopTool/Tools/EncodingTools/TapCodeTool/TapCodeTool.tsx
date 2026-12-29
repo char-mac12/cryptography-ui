@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import EncodingModeSelector from '../../../EncodingShared/EncodingModeSelector/EncodingModeSelector';
 import EncodingTextArea from '../../../EncodingShared/EncodingTextArea/EncodingTextArea';
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel';
@@ -8,18 +7,17 @@ import './TapCodeTool.css';
 
 import TapCodeGrid from './TapCodeGrid/TapCodeGrid';
 import { useHandoff } from '../../../../../Shared/handoff';
+import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import { characterToTapCode, tapCodeToCharacter, tapCodeToTaps, tapsToTapCode } from '../../../../../../../cryptography/encodings/tapCode';
 
 type TapCodeFormat = 'coordinates' | 'taps';
 
 function TapCodeTool() {
-    const [mode, setMode] =
-        useState<'encode' | 'decode'>('encode');
+    const [mode, setMode] = usePersistentState<'encode' | 'decode'>("tap-code.mode", 'encode');
 
-    const [format, setFormat] =
-        useState<TapCodeFormat>('coordinates');
+    const [format, setFormat] = usePersistentState<TapCodeFormat>("tap-code.format", 'coordinates');
 
-    const [input, setInput] = useState("");
+    const [input, setInput] = usePersistentState("tap-code.input", "");
     useHandoff("tap-code", handoff => {
         setMode("decode");
         setInput(handoff.text);

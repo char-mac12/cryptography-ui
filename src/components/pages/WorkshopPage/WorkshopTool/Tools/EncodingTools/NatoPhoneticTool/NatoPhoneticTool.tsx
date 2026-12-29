@@ -1,16 +1,16 @@
-import { useState } from 'react';
 import EncodingModeSelector from '../../../EncodingShared/EncodingModeSelector/EncodingModeSelector';
 import EncodingTextArea from '../../../EncodingShared/EncodingTextArea/EncodingTextArea';
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel';
 import NatoPhoneticReference from './NatoPhoneticReference/NatoPhoneticReference';
 import './NatoPhoneticTool.css'
 import { useHandoff } from '../../../../../Shared/handoff';
+import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import { characterToNatoPhonetic, natoPhoneticToCharacter } from '../../../../../../../cryptography/encodings/natoPhonetic';
 
 function NatoPhoneticTool() {
-    const [mode, setMode] = useState<'encode' | 'decode'>('encode');
+    const [mode, setMode] = usePersistentState<'encode' | 'decode'>("nato-phonetic.mode", 'encode');
 
-    const [input, setInput] = useState("");
+    const [input, setInput] = usePersistentState("nato-phonetic.input", "");
     useHandoff("nato-phonetic", handoff => {
         setMode("decode");
         setInput(handoff.text);

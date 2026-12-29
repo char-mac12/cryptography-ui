@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import TextBox from '../../../../Shared/ToolTextArea/TextBox/TextBox';
@@ -10,6 +9,7 @@ import BarChart from '../Shared/BarChart/BarChart';
 import ScoreGauge from '../Shared/ScoreGauge/ScoreGauge';
 import { quadgramBreakdown, quadgramScore } from '../../../../../../cryptography/analysis/quadgramScore';
 import { useHandoff } from '../../../../Shared/handoff';
+import { usePersistentState } from '../../../../Shared/usePersistentState';
 import '../Shared/analysisLayout.css';
 
 // Same range the English score uses: about -7.5 for random letters and
@@ -27,7 +27,7 @@ function toPercent(avgLogProb: number) {
 }
 
 function QuadgramScore() {
-    const [text, setText] = useState("");
+    const [text, setText] = usePersistentState("analysis.quadgram-score.text", "");
     useHandoff("quadgram-score", handoff => setText(handoff.text));
 
     const breakdown = quadgramBreakdown(text);

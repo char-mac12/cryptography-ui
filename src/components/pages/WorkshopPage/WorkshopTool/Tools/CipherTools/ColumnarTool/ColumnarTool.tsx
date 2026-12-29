@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import '../../Shared/toolLayout.css';
 import './ColumnarTool.css';
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel';
@@ -9,12 +8,13 @@ import KeywordInput from '../../../Shared/KeywordInput/KeywordInput';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
 import { columnOrder, columnarGrid, decryptColumnar, encryptColumnar } from '../../../../../../../cryptography/ciphers/columnarTransposition';
 import { useHandoff } from '../../../../../Shared/handoff';
+import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import { normaliseText } from '../../../../../../../cryptography/utils/textNormaliser';
 
 function ColumnarTool() {
-    const [mode, setMode] = useState<'encrypt' | 'decrypt'>('encrypt');
-    const [keyword, setKeyword] = useState("ZEBRAS");
-    const [input, setInput] = useState("");
+    const [mode, setMode] = usePersistentState<'encrypt' | 'decrypt'>("columnar-transposition.mode", 'encrypt');
+    const [keyword, setKeyword] = usePersistentState("columnar-transposition.keyword", "ZEBRAS");
+    const [input, setInput] = usePersistentState("columnar-transposition.input", "");
     useHandoff("columnar-transposition", handoff => {
         setMode("decrypt");
         setInput(handoff.text);

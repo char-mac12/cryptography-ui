@@ -78,3 +78,18 @@ test('detector solves a Playfair cipher on request and opens it in the workshop'
     await expect(page).toHaveURL(/#\/workshop\/playfair$/)
     await expect(visibleTextareas(page).nth(1)).toHaveValue(/^ITISATRUTHUNIVERSAL/)
 })
+
+test('work is still there after refreshing the page', async ({ page }) => {
+    await page.goto('#/workshop/vigenere')
+    await page.locator('input.keyword-input:visible').first().fill('LEMON')
+    await visibleTextareas(page).first().fill('attack at dawn')
+    await page.goto('#/analysis/frequency-analysis')
+    await visibleTextareas(page).first().fill('some text to analyse')
+
+    await page.reload()
+    await expect(visibleTextareas(page).first()).toHaveValue('some text to analyse')
+
+    await page.goto('#/workshop/vigenere')
+    await expect(visibleTextareas(page).first()).toHaveValue('attack at dawn')
+    await expect(visibleTextareas(page).nth(1)).toHaveValue('LXFOPV EF RNHR')
+})

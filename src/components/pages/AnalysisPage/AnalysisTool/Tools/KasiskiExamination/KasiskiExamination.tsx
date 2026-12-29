@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import TextBox from '../../../../Shared/ToolTextArea/TextBox/TextBox';
 import ToolHeader from '../../../../Shared/ToolHeader/ToolHeader';
 import InfoPanel from '../../../../Shared/InfoPanel/InfoPanel';
@@ -9,14 +8,15 @@ import DataTable from '../Shared/DataTable/DataTable';
 import BarChart from '../Shared/BarChart/BarChart';
 import { kasiskiReport } from '../../../../../../cryptography/analysis/kasiski';
 import { useHandoff } from '../../../../Shared/handoff';
+import { usePersistentState } from '../../../../Shared/usePersistentState';
 import '../Shared/analysisLayout.css';
 
 const MAX_FACTOR = 20;
 
 function KasiskiExamination() {
-    const [text, setText] = useState("");
+    const [text, setText] = usePersistentState("analysis.kasiski-examination.text", "");
     useHandoff("kasiski-examination", handoff => setText(handoff.text));
-    const [sequenceLength, setSequenceLength] = useState("3");
+    const [sequenceLength, setSequenceLength] = usePersistentState("analysis.kasiski-examination.sequenceLength", "3");
 
     const report = kasiskiReport(text, Number(sequenceLength), MAX_FACTOR);
     const hasText = report.letterCount > 0;

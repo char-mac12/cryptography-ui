@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import CipherTextArea from '../../../CipherShared/CipherTextArea/CipherTextArea'
 import FrequencySection from '../../../CipherShared/FrequencySection/FrequencySection'
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel'
@@ -9,14 +8,16 @@ import CaesarConversionSection from './ConversionSection/CaesarConversionSection
 import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector'
 import { useHandoff } from '../../../../../Shared/handoff';
 import { useCipherText } from '../../../CipherShared/useCipherText';
+import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import { decryptCaesar, encryptCaesar } from '../../../../../../../cryptography/ciphers/caesar'
 // import CaesarWheelPanel from './CaesarWheelPanel/CaesarWheelPanel'
 
 function CaesarTool() {
-    const [shift, setShift] = useState(3);
+    const [shift, setShift] = usePersistentState("caesar.shift", 3);
     const { mode, setMode, swap, load, input, setInput, plaintext, ciphertext } = useCipherText(
         text => encryptCaesar(text, shift),
         text => decryptCaesar(text, shift),
+        "caesar",
     );
     useHandoff("caesar", handoff => {
         load(handoff.text, "decrypt");

@@ -40,6 +40,18 @@ function TextBox({
         <div className="text-box">
             <div className="text-box-header">
                 <label htmlFor={id}>{title}</label>
+                <span className="text-box-actions">
+                {onChange && !readOnly && (
+                    <button
+                        type="button"
+                        className="text-box-copy"
+                        onClick={() => onChange("")}
+                        disabled={value === ''}
+                        aria-label={`Clear ${title.toLowerCase()}`}
+                    >
+                        Clear
+                    </button>
+                )}
                 <button
                     type="button"
                     className="text-box-copy"
@@ -49,6 +61,7 @@ function TextBox({
                 >
                     {copied ? 'Copied ✓' : 'Copy'}
                 </button>
+                </span>
             </div>
             <textarea
                 id={id}

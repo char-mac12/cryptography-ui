@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import TextBox from '../../../../Shared/ToolTextArea/TextBox/TextBox';
 import ToolHeader from '../../../../Shared/ToolHeader/ToolHeader';
 import InfoPanel from '../../../../Shared/InfoPanel/InfoPanel';
@@ -11,6 +10,7 @@ import { nGramFrequencies } from '../../../../../../cryptography/analysis/nGrams
 import { normaliseText } from '../../../../../../cryptography/utils/textNormaliser';
 import { COMMON_ENGLISH_NGRAMS } from '../../../../../../data/englishNgrams';
 import { useHandoff } from '../../../../Shared/handoff';
+import { usePersistentState } from '../../../../Shared/usePersistentState';
 import '../Shared/analysisLayout.css';
 
 const SIZE_LABELS: Record<string, string> = {
@@ -25,10 +25,10 @@ const COMMON_ENGLISH = COMMON_ENGLISH_NGRAMS;
 const CHART_LIMIT = 15;
 
 function NGramAnalysis() {
-    const [text, setText] = useState("");
+    const [text, setText] = usePersistentState("analysis.n-gram-analysis.text", "");
     useHandoff("n-gram-analysis", handoff => setText(handoff.text));
-    const [size, setSize] = useState("2");
-    const [sort, setSort] = useState("frequency");
+    const [size, setSize] = usePersistentState("analysis.n-gram-analysis.size", "2");
+    const [sort, setSort] = usePersistentState("analysis.n-gram-analysis.sort", "frequency");
 
     const cleanText = normaliseText(text);
     const frequencies = nGramFrequencies(cleanText, Number(size));

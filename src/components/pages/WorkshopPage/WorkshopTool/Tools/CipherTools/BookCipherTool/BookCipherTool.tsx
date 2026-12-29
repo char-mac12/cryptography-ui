@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import '../../Shared/toolLayout.css';
 import './BookCipherTool.css';
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel';
@@ -8,6 +7,7 @@ import TextBox from '../../../../../Shared/ToolTextArea/TextBox/TextBox';
 import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
 import { useHandoff } from '../../../../../Shared/handoff';
+import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import {
     DECLARATION_OF_INDEPENDENCE,
     decryptBookCipher,
@@ -18,13 +18,13 @@ import {
 const SHOWN_WORDS = 400;
 
 function BookCipherTool() {
-    const [mode, setMode] = useState<'encrypt' | 'decrypt'>('encrypt');
-    const [input, setInput] = useState("");
+    const [mode, setMode] = usePersistentState<'encrypt' | 'decrypt'>("book-cipher.mode", 'encrypt');
+    const [input, setInput] = usePersistentState("book-cipher.input", "");
     useHandoff("book-cipher", handoff => {
         setMode("decrypt");
         setInput(handoff.text);
     });
-    const [keyText, setKeyText] = useState(DECLARATION_OF_INDEPENDENCE);
+    const [keyText, setKeyText] = usePersistentState("book-cipher.keyText", DECLARATION_OF_INDEPENDENCE);
 
     const encrypted = mode === 'encrypt' ? encryptBookCipher(input, keyText) : null;
     const output = encrypted ? encrypted.output : decryptBookCipher(input, keyText);

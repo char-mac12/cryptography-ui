@@ -8,7 +8,7 @@ import { useCipherText } from '../../../CipherShared/useCipherText';
 import { rot13 } from '../../../../../../../cryptography/ciphers/rot13'
 
 function ROT13Tool() {
-    const { mode, setMode, swap, load, setInput, plaintext, ciphertext } = useCipherText(rot13, rot13);
+    const { mode, setMode, swap, load, setInput, plaintext, ciphertext } = useCipherText(rot13, rot13, "rot13");
     useHandoff("rot13", handoff => load(handoff.text, "decrypt"));
 
     const infoPanelText =

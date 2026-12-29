@@ -9,7 +9,7 @@ import { useCipherText } from '../../../CipherShared/useCipherText';
 import { atbash } from '../../../../../../../cryptography/ciphers/atbash';
 
 function AtbashTool() {
-    const { mode, setMode, swap, load, setInput, plaintext, ciphertext } = useCipherText(atbash, atbash);
+    const { mode, setMode, swap, load, setInput, plaintext, ciphertext } = useCipherText(atbash, atbash, "atbash");
     useHandoff("atbash", handoff => load(handoff.text, "decrypt"));
 
     const infoPanelText = "Maps each letter to its alphabetic mirror: A↔Z, B↔Y."

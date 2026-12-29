@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import TextBox from '../../../../Shared/ToolTextArea/TextBox/TextBox';
 import ToolHeader from '../../../../Shared/ToolHeader/ToolHeader';
 import InfoPanel from '../../../../Shared/InfoPanel/InfoPanel';
@@ -8,6 +7,7 @@ import StatGrid from '../Shared/StatGrid/StatGrid';
 import FrequencyChart from '../../../../WorkshopPage/WorkshopTool/CipherShared/FrequencySection/FrequencyChart/FrequencyChart';
 import { calculateVowelRatio, countWords, getTextStatistics } from '../../../../../../cryptography/analysis/textStatistics';
 import { useHandoff } from '../../../../Shared/handoff';
+import { usePersistentState } from '../../../../Shared/usePersistentState';
 import '../Shared/analysisLayout.css';
 
 function percent(part: number, whole: number) {
@@ -31,7 +31,7 @@ function encodingHints(text: string): string[] {
 }
 
 function TextStatistics() {
-    const [text, setText] = useState("");
+    const [text, setText] = usePersistentState("analysis.text-statistics.text", "");
     useHandoff("text-statistics", handoff => setText(handoff.text));
 
     const stats = getTextStatistics(text);

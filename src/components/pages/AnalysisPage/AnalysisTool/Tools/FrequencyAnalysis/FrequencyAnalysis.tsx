@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import TextBox from '../../../../Shared/ToolTextArea/TextBox/TextBox';
 import ToolHeader from '../../../../Shared/ToolHeader/ToolHeader';
 import InfoPanel from '../../../../Shared/InfoPanel/InfoPanel';
@@ -13,6 +12,7 @@ import {
 } from '../../../../../../cryptography/analysis/characterFrequency';
 import { ENGLISH_LETTER_PROBABILITIES } from '../../../../../../cryptography/utils/alphabet';
 import { useHandoff } from '../../../../Shared/handoff';
+import { usePersistentState } from '../../../../Shared/usePersistentState';
 import '../Shared/analysisLayout.css';
 
 const ENGLISH_PERCENTAGES = Object.fromEntries(
@@ -20,7 +20,7 @@ const ENGLISH_PERCENTAGES = Object.fromEntries(
 );
 
 function FrequencyAnalysis() {
-    const [text, setText] = useState("");
+    const [text, setText] = usePersistentState("analysis.frequency-analysis.text", "");
     useHandoff("frequency-analysis", handoff => setText(handoff.text));
 
     const ranked = rankLettersByFrequency(text);

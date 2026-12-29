@@ -3,8 +3,16 @@ import logo from '../../../assets/crypto.png'
 import './Footer.css'
 import { catalog } from '../../../data/catalog'
 import { isToolAvailable } from '../../pages/WorkshopPage/WorkshopTool/availableTools'
+import { clearSavedWork } from '../../pages/Shared/usePersistentState'
 
 const availableToolCount = catalog.filter(tool => isToolAvailable(tool.id)).length
+
+function clearAndReload() {
+    if (!window.confirm("Clear all the text and settings this site has saved in your browser?")) return;
+    clearSavedWork();
+    // Reload so pages that are open in the background start empty too.
+    window.location.reload();
+}
 
 function Footer() {
     return (
@@ -47,6 +55,7 @@ function Footer() {
             <div className="footer-bottom">
                 <p>2026 Cryptography Guide</p>
                 <p>MIT License</p>
+                <button type="button" className="footer-clear" onClick={clearAndReload}>Clear saved work</button>
                 <p>v{__APP_VERSION__}</p>
             </div>
         </footer>

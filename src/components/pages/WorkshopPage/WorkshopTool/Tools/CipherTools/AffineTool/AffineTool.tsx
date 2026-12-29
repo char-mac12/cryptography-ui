@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import './AffineTool.css'
 import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel';
 import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector';
@@ -9,15 +8,17 @@ import CipherParameter from '../../../CipherShared/CipherParameter/CipherParamet
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
 import { useHandoff } from '../../../../../Shared/handoff';
 import { useCipherText } from '../../../CipherShared/useCipherText';
+import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import AffineConversionSection from './AffineConversionSection/AffineConversionSection';
 
 function AffineTool() {
-    const [a, setA] = useState(1);
-    const [b, setB] = useState(0);
+    const [a, setA] = usePersistentState("affine.a", 1);
+    const [b, setB] = usePersistentState("affine.b", 0);
 
     const { mode, setMode, swap, load, input, setInput, plaintext, ciphertext } = useCipherText(
         text => encryptAffine(text, a, b),
         text => decryptAffine(text, a, b),
+        "affine",
     );
     useHandoff("affine", handoff => {
         if (typeof handoff.params?.a === "number") setA(handoff.params.a);

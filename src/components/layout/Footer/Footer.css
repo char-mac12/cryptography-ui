@@ -96,3 +96,17 @@
     font-family: var(--font-body);
     font-size: 0.75rem;
 }
+.footer-clear {
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.footer-clear:hover {
+    color: var(--accent-primary);
+}

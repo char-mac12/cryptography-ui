@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import TextBox from '../../../../Shared/ToolTextArea/TextBox/TextBox';
 import ToolHeader from '../../../../Shared/ToolHeader/ToolHeader';
 import InfoPanel from '../../../../Shared/InfoPanel/InfoPanel';
@@ -9,6 +8,7 @@ import ScoreGauge from '../Shared/ScoreGauge/ScoreGauge';
 import { analyseEnglishScore } from '../../../../../../cryptography/analysis/englishScore';
 import { normaliseText } from '../../../../../../cryptography/utils/textNormaliser';
 import { useHandoff } from '../../../../Shared/handoff';
+import { usePersistentState } from '../../../../Shared/usePersistentState';
 import '../Shared/analysisLayout.css';
 
 function describeScore(score: number) {
@@ -18,7 +18,7 @@ function describeScore(score: number) {
 }
 
 function EnglishScore() {
-    const [text, setText] = useState("");
+    const [text, setText] = usePersistentState("analysis.english-score.text", "");
     useHandoff("english-score", handoff => setText(handoff.text));
 
     const letterCount = normaliseText(text).length;
