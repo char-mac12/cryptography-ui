@@ -1,0 +1,270 @@
+export type TimelineCategory = "cipher" | "codebreaking" | "machine" | "modern";
+
+export interface TimelineEvent {
+    /** Display date, e.g. "c. 150 BCE" or "1918". */
+    date: string;
+    /** Used for ordering; negative for BCE. */
+    year: number;
+    title: string;
+    category: TimelineCategory;
+    description: string;
+    /** Workshop tool to try, if this guide has one. */
+    toolId?: string;
+    /** Analysis page that demonstrates the technique, if any. */
+    analysisId?: string;
+}
+
+export const TIMELINE_CATEGORIES: Record<TimelineCategory, string> = {
+    cipher: "Ciphers & codes",
+    codebreaking: "Codebreaking",
+    machine: "Machines",
+    modern: "Modern cryptography",
+};
+
+export const TIMELINE: TimelineEvent[] = [
+    {
+        date: "c. 1900 BCE",
+        year: -1900,
+        title: "Unusual hieroglyphs in Khnumhotep II's tomb",
+        category: "cipher",
+        description: "A scribe in Egypt used non-standard hieroglyphs in a tomb inscription. It was meant to impress rather than conceal, but it is often cited as the earliest known deliberate transformation of writing.",
+    },
+    {
+        date: "c. 6th century BCE",
+        year: -600,
+        title: "Atbash in the Hebrew Bible",
+        category: "cipher",
+        description: "The Book of Jeremiah uses Atbash, which swaps the first and last letters of the Hebrew alphabet, the second and second-to-last, and so on. \"Sheshach\" stands for Babel.",
+        toolId: "atbash",
+    },
+    {
+        date: "c. 5th century BCE",
+        year: -450,
+        title: "The Spartan scytale",
+        category: "cipher",
+        description: "Greek writers describe Spartan commanders winding a strip of leather around a rod of a fixed thickness and writing along it. Unwound, the letters are jumbled: an early transposition cipher.",
+        toolId: "rail-fence",
+    },
+    {
+        date: "c. 150 BCE",
+        year: -150,
+        title: "The Polybius square",
+        category: "cipher",
+        description: "The Greek historian Polybius describes a 5×5 grid that turns each letter into two numbers, designed for signalling with torches. The idea underlies tap code and many later ciphers.",
+        toolId: "polybius",
+    },
+    {
+        date: "1st century BCE",
+        year: -58,
+        title: "Julius Caesar's shift cipher",
+        category: "cipher",
+        description: "According to Suetonius, Caesar wrote private letters by replacing each letter with the one three places further down the alphabet. With only 25 possible keys it is broken by trying them all.",
+        toolId: "caesar",
+    },
+    {
+        date: "9th century",
+        year: 850,
+        title: "Al-Kindi invents frequency analysis",
+        category: "codebreaking",
+        description: "The Arab scholar Al-Kindi's manuscript on deciphering cryptographic messages is the earliest known description of frequency analysis: count the letters in the ciphertext and match them to the most common letters of the language.",
+        analysisId: "frequency-analysis",
+    },
+    {
+        date: "1467",
+        year: 1467,
+        title: "Alberti's cipher disk",
+        category: "cipher",
+        description: "Leon Battista Alberti describes two concentric disks of letters and the idea of changing the alphabet during a message. This is the first polyalphabetic cipher, defeating simple frequency analysis.",
+    },
+    {
+        date: "1553",
+        year: 1553,
+        title: "Bellaso's keyword cipher",
+        category: "cipher",
+        description: "Giovan Battista Bellaso publishes a polyalphabetic cipher driven by an easy-to-remember keyword. It was later misattributed to Blaise de Vigenère and became known as \"le chiffre indéchiffrable\".",
+        toolId: "vigenere",
+    },
+    {
+        date: "1586",
+        year: 1586,
+        title: "Mary, Queen of Scots is betrayed by her cipher",
+        category: "codebreaking",
+        description: "Thomas Phelippes, working for Francis Walsingham, uses frequency analysis to break the nomenclator cipher in Mary's letters about the Babington Plot. The decrypts led to her execution in 1587.",
+        analysisId: "frequency-analysis",
+    },
+    {
+        date: "1605",
+        year: 1605,
+        title: "Bacon's biliteral cipher",
+        category: "cipher",
+        description: "Francis Bacon describes writing each letter as five A/B symbols, which can be hidden in the choice between two typefaces: an early link between cryptography and steganography and a forerunner of binary.",
+        toolId: "bacon",
+    },
+    {
+        date: "18th century",
+        year: 1750,
+        title: "Freemasons adopt the Pigpen cipher",
+        category: "cipher",
+        description: "Letters drawn as fragments of grids become popular with Freemasons for keeping records private. The symbols still appear on gravestones and in puzzle books.",
+        toolId: "pigpen",
+    },
+    {
+        date: "1844",
+        year: 1844,
+        title: "Morse code on the telegraph",
+        category: "cipher",
+        description: "Samuel Morse's telegraph line between Washington and Baltimore carries \"What hath God wrought\". Morse code was designed for communication, not secrecy, but telegraphs made codebooks and ciphers commonplace.",
+        toolId: "morse",
+    },
+    {
+        date: "1854",
+        year: 1854,
+        title: "Wheatstone invents the Playfair cipher",
+        category: "cipher",
+        description: "Charles Wheatstone's digraph cipher encrypts letters in pairs using a keyword square. It was promoted by his friend Lord Playfair, whose name stuck, and was used by the British army into the 20th century.",
+        toolId: "playfair",
+    },
+    {
+        date: "1863",
+        year: 1863,
+        title: "Kasiski breaks the Vigenère cipher",
+        category: "codebreaking",
+        description: "Friedrich Kasiski publishes a method for finding the key length of a Vigenère cipher from the distances between repeated sequences. Charles Babbage had found a similar attack earlier but never published it.",
+        toolId: "vigenere",
+        analysisId: "kasiski-examination",
+    },
+    {
+        date: "1883",
+        year: 1883,
+        title: "Kerckhoffs's principles",
+        category: "codebreaking",
+        description: "Auguste Kerckhoffs argues that a cipher system should stay secure even if the enemy knows everything about it except the key. The principle is still the foundation of modern cryptography.",
+    },
+    {
+        date: "1885",
+        year: 1885,
+        title: "The Beale papers",
+        category: "cipher",
+        description: "A pamphlet publishes three ciphers said to reveal the location of buried treasure. The second is a book cipher keyed to the Declaration of Independence; the other two remain unsolved.",
+        toolId: "book-cipher",
+    },
+    {
+        date: "1917",
+        year: 1917,
+        title: "The Zimmermann Telegram",
+        category: "codebreaking",
+        description: "British codebreakers in Room 40 decrypt a German telegram proposing a military alliance with Mexico. Its publication helped bring the United States into the First World War.",
+    },
+    {
+        date: "1917",
+        year: 1917.5,
+        title: "Vernam's cipher and the one-time pad",
+        category: "cipher",
+        description: "Gilbert Vernam combines teleprinter code with a key tape. Used with a truly random key that is never reused, as Joseph Mauborgne realised, it becomes the one-time pad: the only cipher proven unbreakable.",
+    },
+    {
+        date: "1918",
+        year: 1918,
+        title: "Scherbius patents the Enigma",
+        category: "machine",
+        description: "Arthur Scherbius patents a rotor cipher machine and sells it commercially as Enigma. Military versions with a plugboard became the backbone of German communications in the Second World War.",
+        toolId: "enigma",
+    },
+    {
+        date: "1920s",
+        year: 1922,
+        title: "Friedman's index of coincidence",
+        category: "codebreaking",
+        description: "William Friedman shows how the chance of two letters matching reveals whether a text uses one alphabet or several, and how many. It turned codebreaking into a statistical science.",
+        analysisId: "index-of-coincidence",
+    },
+    {
+        date: "1932",
+        year: 1932,
+        title: "Rejewski reconstructs the Enigma",
+        category: "codebreaking",
+        description: "Polish mathematician Marian Rejewski works out the wiring of the military Enigma's rotors using permutation theory. In July 1939 the Polish Cipher Bureau shared its results with Britain and France.",
+        toolId: "enigma",
+    },
+    {
+        date: "1940",
+        year: 1940,
+        title: "Turing's bombe at Bletchley Park",
+        category: "machine",
+        description: "Alan Turing and Gordon Welchman's electromechanical bombe searches Enigma settings using guessed plaintext (\"cribs\"), relying on the fact that Enigma never encrypts a letter as itself.",
+        toolId: "enigma",
+    },
+    {
+        date: "1942",
+        year: 1942,
+        title: "Navajo code talkers",
+        category: "cipher",
+        description: "The US Marine Corps recruits Navajo speakers to pass messages in a code built on their language. It was fast and was never broken during the war.",
+    },
+    {
+        date: "1944",
+        year: 1944,
+        title: "Colossus breaks the Lorenz cipher",
+        category: "machine",
+        description: "Tommy Flowers's Colossus, one of the first programmable electronic computers, helps Bletchley Park read messages encrypted by the Lorenz machine used by the German high command.",
+    },
+    {
+        date: "1949",
+        year: 1949,
+        title: "Shannon's theory of secrecy",
+        category: "modern",
+        description: "Claude Shannon's \"Communication Theory of Secrecy Systems\" puts cryptography on a mathematical footing, proving the one-time pad is perfectly secure and introducing confusion and diffusion.",
+        analysisId: "entropy",
+    },
+    {
+        date: "1963",
+        year: 1963,
+        title: "ASCII is published",
+        category: "modern",
+        description: "The American Standard Code for Information Interchange gives every letter, digit and symbol a 7-bit number, the basis for how computers store text.",
+        toolId: "ascii",
+    },
+    {
+        date: "1976",
+        year: 1976,
+        title: "Diffie–Hellman key exchange",
+        category: "modern",
+        description: "Whitfield Diffie and Martin Hellman publish \"New Directions in Cryptography\", showing two people can agree a secret key over a public channel: the birth of public-key cryptography.",
+    },
+    {
+        date: "1977",
+        year: 1977,
+        title: "DES and RSA",
+        category: "modern",
+        description: "The Data Encryption Standard becomes the US federal block cipher, and Rivest, Shamir and Adleman publish RSA, a public-key system based on the difficulty of factoring large numbers.",
+    },
+    {
+        date: "1987",
+        year: 1987,
+        title: "Base64 for email",
+        category: "modern",
+        description: "The Privacy-Enhanced Mail standard defines the Base64 encoding to send binary data, such as encrypted messages, through text-only email systems.",
+        toolId: "base64",
+    },
+    {
+        date: "1991",
+        year: 1991,
+        title: "Pretty Good Privacy",
+        category: "modern",
+        description: "Phil Zimmermann releases PGP, bringing strong public-key encryption of email to the general public.",
+    },
+    {
+        date: "2001",
+        year: 2001,
+        title: "AES replaces DES",
+        category: "modern",
+        description: "After an open competition, the Rijndael cipher by Joan Daemen and Vincent Rijmen is standardised as the Advanced Encryption Standard, now used to protect most of the world's data.",
+    },
+    {
+        date: "2024",
+        year: 2024,
+        title: "Post-quantum standards",
+        category: "modern",
+        description: "NIST publishes its first standards for public-key algorithms designed to resist attack by future quantum computers.",
+    },
+];
