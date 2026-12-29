@@ -1,5 +1,5 @@
 import './App.css'
-import { Activity, Suspense, useState, type ReactNode } from 'react'
+import { Activity, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { HashRouter, Routes, Route, Navigate, matchPath, useLocation, type Location } from 'react-router-dom'
 
 import Footer from './components/layout/Footer/Footer'
@@ -9,7 +9,7 @@ import NavBar from './components/layout/NavBar/NavBar'
 
 import ToolCatalogPage from './components/pages/ToolCatalogPage/ToolCatalogPage'
 import ErrorBoundary from './components/pages/Shared/ErrorBoundary/ErrorBoundary'
-import { lazyPage } from './components/pages/Shared/lazyPage'
+import { lazyPage, schedulePagePreload } from './components/pages/Shared/lazyPage'
 
 // The catalog is the landing page; every other page loads on first visit,
 // so the quadgram table, KaTeX and the cipher tools aren't in the first download.
@@ -78,6 +78,9 @@ function PageErrorBoundary({ children }: { children: ReactNode }) {
 }
 
 function App() {
+    // Fetch the other pages in the background so switching tabs is instant.
+    useEffect(() => schedulePagePreload(), []);
+
     return (
         <HashRouter>
             <div className="site">
