@@ -115,3 +115,38 @@ export function crackScytale(ciphertext: string): CrackCandidate<number>[] {
         return { key: turns, text, score: calculateEnglishScore(text) };
     }).sort((x, y) => y.score - x.score);
 }
+
+// --- Keyword substitution ---------------------------------------------------
+
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+/**
+ * Turns the substitution solver's key (the plaintext letter for each
+ * ciphertext letter, "?" for letters that never appear) into a cipher
+ * alphabet: the cipher letter for each plaintext letter A–Z. Letters the
+ * text doesn't pin down are filled in with the unused ones, in order.
+ */
+export function cipherAlphabetFromSolution(solvedKey: string): string {
+    const cipherFor: (string | null)[] = Array(26).fill(null);
+    [...solvedKey].forEach((plain, cipherIndex) => {
+        const p = plain.toUpperCase().charCodeAt(0) - 65;
+        if (p >= 0 && p < 26 && cipherFor[p] === null) cipherFor[p] = ALPHABET[cipherIndex];
+    });
+    const unused = [...ALPHABET].filter(letter => !cipherFor.includes(letter));
+    return cipherFor.map(letter => letter ?? unused.shift()!).join("");
+}
+
+/**
+ * The shortest keyword that produces this cipher alphabet: a keyword
+ * alphabet is the keyword (repeats dropped) then the remaining letters in
+ * order. If the alphabet isn't keyword-shaped, the whole alphabet works as
+ * the "keyword".
+ */
+export function keywordForAlphabet(alphabet: string): string {
+    for (let length = 0; length <= 26; length++) {
+        const prefix = alphabet.slice(0, length);
+        const rest = [...ALPHABET].filter(letter => !prefix.includes(letter)).join("");
+        if (alphabet.slice(length) === rest) return prefix || "A";
+    }
+    return alphabet;
+}

@@ -1,3 +1,6 @@
+import { cipherAlphabetFromSolution, keywordForAlphabet } from '../../../cryptography/solvers/crackers'
+import { encryptSubstitution, keywordAlphabet } from '../../../cryptography/ciphers/substitution'
+import { solveSubstitution } from '../../../cryptography/solvers/substitutionSolver'
 import { describe, expect, it } from 'vitest'
 import { encryptAffine } from '../../../cryptography/ciphers/affine'
 import { crackAffine, crackPolyalphabetic, crackScytale, keyLengthScores } from '../../../cryptography/solvers/crackers'
@@ -79,5 +82,30 @@ describe('crackScytale', () => {
 
     it('needs a few letters', () => {
         expect(crackScytale('ab')).toEqual([])
+    })
+})
+
+
+const NOTE = 'The cargo will come ashore at the northern cove on the first dark night after the full moon. Keep the lanterns covered until you hear three short whistles, then signal twice from the cliff path. Trust nobody from the village, and burn this letter as soon as you have read it.'
+
+describe('keyword substitution helpers', () => {
+    it('recovers the keyword from a keyword alphabet', () => {
+        expect(keywordForAlphabet(keywordAlphabet('SMUGGLER'))).toBe('SMUGLER')
+        expect(keywordForAlphabet(keywordAlphabet('zebras'))).toBe('ZEBRAS')
+    })
+
+    it('uses the whole alphabet when it is not keyword-shaped', () => {
+        const scrambled = 'QWERTYUIOPASDFGHJKLZXCVBNM'
+        expect(keywordAlphabet(keywordForAlphabet(scrambled))).toBe(scrambled)
+    })
+
+    it('turns a solver key into the cipher alphabet', () => {
+        const alphabet = keywordAlphabet('SMUGGLER')
+        const solved = solveSubstitution(encryptSubstitution(NOTE, alphabet))
+        const recovered = cipherAlphabetFromSolution(solved.key)
+        // Every letter the note uses is mapped correctly.
+        for (const letter of new Set(NOTE.toUpperCase().replace(/[^A-Z]/g, ''))) {
+            expect(recovered[letter.charCodeAt(0) - 65], letter).toBe(alphabet[letter.charCodeAt(0) - 65])
+        }
     })
 })

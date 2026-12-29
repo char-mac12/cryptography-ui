@@ -36,3 +36,33 @@
     background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
     color: var(--accent-primary);
 }
+
+.substitution-solution {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.substitution-solution.stale {
+    opacity: 0.6;
+}
+
+.substitution-solution .substitution-alphabets td.pinned {
+    background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+    color: var(--accent-primary);
+}
+
+.substitution-solution .substitution-alphabets td.guessed {
+    color: var(--text-faint);
+    font-weight: 400;
+}
+
+.substitution-preview {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border-default);
+    color: var(--text-heading);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}

@@ -10,6 +10,7 @@ import { useCipherText } from '../../../CipherShared/useCipherText';
 import { useHandoff, handoffState } from '../../../../../Shared/handoff';
 import { usePersistentState } from '../../../../../Shared/usePersistentState';
 import { decryptSubstitution, encryptSubstitution, keywordAlphabet } from '../../../../../../../cryptography/ciphers/substitution';
+import SubstitutionSolverPanel from './SubstitutionSolverPanel';
 
 const PLAIN = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
@@ -51,6 +52,8 @@ function KeywordSubstitutionTool() {
             </section>
 
             <CipherTextArea mode={mode} plaintext={plaintext} setPlaintext={setInput} ciphertext={ciphertext} setCiphertext={setInput} onSwap={swap} />
+
+            {mode === 'decrypt' && <SubstitutionSolverPanel ciphertext={ciphertext} onUse={setKeyword} />}
 
             {ciphertext.trim() && (
                 <p className="tool-muted">
