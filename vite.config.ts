@@ -33,12 +33,24 @@ export default defineConfig({
       },
       workbox: {
         // woff2 is enough: every browser that runs service workers supports it.
-        globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
+        globPatterns: ['**/*.{js,css,html,png,svg,woff2,txt}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
       },
     }),
   ],
+  worker: {
+    // Workers fetch the quadgram table as one shared file instead of each
+    // bundling a ~300 KB (gzipped) copy: see quadgramTableSource.worker.ts.
+    plugins: () => [{
+      name: 'worker-quadgram-table',
+      enforce: 'pre' as const,
+      async resolveId(source: string, importer: string | undefined) {
+        if (source !== './quadgramTableSource' || !importer?.includes('/analysis/')) return null
+        return this.resolve('./quadgramTableSource.worker.ts', importer, { skipSelf: true })
+      },
+    }],
+  },
   base: '/cryptography-ui/',
   define: {
     // The version shown in the footer, taken from package.json at build time.
