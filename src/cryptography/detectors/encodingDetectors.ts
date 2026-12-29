@@ -7,6 +7,12 @@ import { asciiToText } from "../encodings/ascii";
 import { semaphoreToCharacter, DIRECTION_ARROWS } from "../encodings/semaphore";
 import { decryptBookCipher, DECLARATION_OF_INDEPENDENCE } from "../ciphers/bookCipher";
 import { calculateEnglishScore } from "../analysis/englishScore";
+import { a1z26ToText } from "../encodings/a1z26";
+import { brailleToText } from "../encodings/braille";
+import { base32ToText } from "../encodings/base32";
+import { urlEncodingToText } from "../encodings/urlEncoding";
+import { baudotToText } from "../encodings/baudot";
+import { KEYPAD, multiTapToText } from "../encodings/phoneKeypad";
 import type { CipherPrediction } from "./types";
 
 // Encodings are recognised by their character set, which is very reliable,
@@ -353,5 +359,108 @@ export function detectBookCipher(text: string): CipherPrediction | null {
         ],
         decryption: readable ? decoded : undefined,
         toolId: "book-cipher",
+    };
+}
+
+/** Numbers from 1 to 26, e.g. "8-5-12-12-15 23-15-18-12-4". */
+export function detectA1Z26(text: string): CipherPrediction | null {
+    const trimmed = text.trim();
+    if (!/^[\d\s,.\-/]+$/.test(trimmed)) return null;
+    const numbers = trimmed.match(/\d+/g) ?? [];
+    if (numbers.length < 3 || !numbers.every(n => Number(n) >= 1 && Number(n) <= 26)) return null;
+    const decoded = a1z26ToText(trimmed);
+    const english = calculateEnglishScore(decoded);
+    return {
+        id: "a1z26",
+        cipher: "A1Z26",
+        confidence: Math.round(Math.min(95, 55 + english * 0.4)),
+        reasons: ["Only numbers from 1 to 26: each could be a letter's place in the alphabet", `${numbers.length} numbers`],
+        decryption: decoded,
+        toolId: "a1z26",
+    };
+}
+
+/** Unicode Braille cells (U+2800–U+28FF). */
+export function detectBraille(text: string): CipherPrediction | null {
+    const trimmed = text.trim();
+    if (!/^[\u2800-\u28FF\s]+$/.test(trimmed) || !/[\u2801-\u28FF]/.test(trimmed)) return null;
+    return {
+        id: "braille",
+        cipher: "Braille",
+        confidence: 97,
+        reasons: ["Only Unicode Braille cells, the six-dot patterns used for touch reading"],
+        decryption: brailleToText(trimmed),
+        toolId: "braille",
+    };
+}
+
+/** A–Z and 2–7, usually padded with = to a multiple of 8. */
+export function detectBase32(text: string): CipherPrediction | null {
+    const compact = text.replace(/\s+/g, "");
+    if (compact.length < 8 || !/^[A-Z2-7]+=*$/.test(compact)) return null;
+    // Plain capitals are valid Base32 too: need padding or its digits.
+    if (!/[2-7=]/.test(compact)) return null;
+    const decoded = base32ToText(compact);
+    if (decoded === null) return null;
+    const readable = textLikeRatio(decoded);
+    if (readable < 0.8) return null;
+    return {
+        id: "base32",
+        cipher: "Base32",
+        confidence: Math.round(Math.min(96, 60 + 30 * readable + (compact.length % 8 === 0 ? 6 : 0))),
+        reasons: ["Only capital letters and the digits 2–7, Base32's 32 characters", compact.includes("=") ? "Padded with = signs to a multiple of 8" : "No lowercase letters, and no 0, 1, 8 or 9", `Decodes to ${Math.round(readable * 100)}% ordinary text`],
+        decryption: decoded,
+        toolId: "base32",
+    };
+}
+
+/** Text with %XX escapes, e.g. "Fish%20%26%20chips". */
+export function detectUrlEncoding(text: string): CipherPrediction | null {
+    const trimmed = text.trim();
+    const escapes = trimmed.match(/%[0-9A-Fa-f]{2}/g) ?? [];
+    if (escapes.length < 2 || /\s/.test(trimmed)) return null;
+    const decoded = urlEncodingToText(trimmed);
+    if (decoded === null) return null;
+    return {
+        id: "url-encoding",
+        cipher: "URL Encoding",
+        confidence: 92,
+        reasons: [`${escapes.length} percent escapes such as ${escapes[0]}, which stand for bytes in hex`, "No spaces: they're written as %20 or +"],
+        decryption: decoded,
+        toolId: "url-encoding",
+    };
+}
+
+/** Groups of five bits, e.g. "10000 00001". */
+export function detectBaudot(text: string): CipherPrediction | null {
+    const trimmed = text.trim();
+    if (!/^[01]{5}(\s+[01]{5}){2,}$/.test(trimmed)) return null;
+    const decoded = baudotToText(trimmed);
+    const english = calculateEnglishScore(decoded);
+    return {
+        id: "baudot",
+        cipher: "Baudot Code (ITA2)",
+        confidence: Math.round(Math.min(96, 75 + english * 0.25)),
+        reasons: ["Groups of exactly five bits: the teleprinter code, not 8-bit binary"],
+        decryption: decoded,
+        toolId: "baudot",
+    };
+}
+
+/** Repeated keypad digits, e.g. "44 444 0 7777". */
+export function detectMultiTap(text: string): CipherPrediction | null {
+    const groups = text.trim().split(/\s+/);
+    if (groups.length < 3) return null;
+    const valid = groups.every(group => /^0+$/.test(group) || (/^([2-9])\1*$/.test(group) && group.length <= KEYPAD[group[0]].length));
+    if (!valid || !groups.some(group => group.length > 1)) return null;
+    const decoded = multiTapToText(text);
+    const english = calculateEnglishScore(decoded);
+    return {
+        id: "phone-keypad",
+        cipher: "Phone Keypad (Multi-tap)",
+        confidence: Math.round(Math.min(94, 55 + english * 0.4)),
+        reasons: ["Each group repeats one phone key, 2–9, up to as many times as it has letters", "0 for spaces"],
+        decryption: decoded,
+        toolId: "phone-keypad",
     };
 }

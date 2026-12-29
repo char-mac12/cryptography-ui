@@ -28,6 +28,12 @@ import { characterToNatoPhonetic, natoPhoneticToCharacter } from "../cryptograph
 import { characterToPolybius, polybiusSquare, polybiusToCharacter } from "../cryptography/encodings/polybius";
 import { characterToTapCode, tapCodeToCharacter } from "../cryptography/encodings/tapCode";
 import { characterToSemaphore, semaphoreToCharacter } from "../cryptography/encodings/semaphore";
+import { a1z26ToText, textToA1Z26 } from "../cryptography/encodings/a1z26";
+import { brailleToText, textToBraille } from "../cryptography/encodings/braille";
+import { base32ToText, textToBase32 } from "../cryptography/encodings/base32";
+import { textToUrlEncoding, urlEncodingToText } from "../cryptography/encodings/urlEncoding";
+import { baudotToText, textToBaudot } from "../cryptography/encodings/baudot";
+import { multiTapToText, textToMultiTap } from "../cryptography/encodings/phoneKeypad";
 import { analyseText } from "../cryptography/analysis/analyser";
 import { quadgramScore } from "../cryptography/analysis/quadgramScore";
 import { kasiskiReport } from "../cryptography/analysis/kasiski";
@@ -227,6 +233,28 @@ export const ENCODINGS = {
     },
     "tap-code": { description: "Prison tap code as row-column pairs (C/K share a cell).", encode: characterToTapCode, decode: tapCodeToCharacter },
     semaphore: { description: "Flag semaphore as pairs of directions.", encode: characterToSemaphore, decode: semaphoreToCharacter },
+    a1z26: { description: "Letter numbers A=1 … Z=26: letters joined by -, words separated by spaces.", encode: textToA1Z26, decode: a1z26ToText },
+    braille: { description: "Grade 1 English Braille as Unicode Braille cells (decodes to lowercase).", encode: textToBraille, decode: brailleToText },
+    base32: {
+        description: "RFC 4648 Base32 of the UTF-8 bytes.",
+        encode: textToBase32,
+        decode: text => {
+            const decoded = base32ToText(text);
+            if (decoded === null) throw new InputError("That isn't valid Base32.");
+            return decoded;
+        },
+    },
+    url: {
+        description: "URL percent-encoding of the UTF-8 bytes.",
+        encode: textToUrlEncoding,
+        decode: text => {
+            const decoded = urlEncodingToText(text);
+            if (decoded === null) throw new InputError("That isn't valid percent-encoding.");
+            return decoded;
+        },
+    },
+    baudot: { description: "ITA2 Baudot code as 5-bit groups, with LTRS/FIGS shifts.", encode: textToBaudot, decode: baudotToText },
+    "phone-keypad": { description: "Phone keypad multi-tap (44 444 = HI), 0 for a space.", encode: textToMultiTap, decode: multiTapToText },
 } satisfies Record<string, EncodingSpec>;
 
 export type EncodingId = keyof typeof ENCODINGS;

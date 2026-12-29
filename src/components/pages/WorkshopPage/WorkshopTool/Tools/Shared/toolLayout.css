@@ -110,3 +110,7 @@
 .tool-button:hover {
     border-color: var(--accent-primary);
 }
+
+.tool-card.tool-card-active {
+    border-color: var(--accent-primary);
+}

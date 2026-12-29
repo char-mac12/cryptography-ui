@@ -8,6 +8,12 @@ import {
     detectAscii,
     detectSemaphore,
     detectBookCipher,
+    detectA1Z26,
+    detectBraille,
+    detectBase32,
+    detectUrlEncoding,
+    detectBaudot,
+    detectMultiTap,
 } from "./encodingDetectors";
 import {
     detectAffine,
@@ -58,6 +64,12 @@ export function detectCipher(text: string): DetectionResult {
         ...detectAscii(trimmed),
         detectSemaphore(trimmed),
         detectBookCipher(trimmed),
+        detectA1Z26(trimmed),
+        detectBraille(trimmed),
+        detectBase32(trimmed),
+        detectUrlEncoding(trimmed),
+        detectBaudot(trimmed),
+        detectMultiTap(trimmed),
     ].filter(isPrediction);
 
     const profile = profileLetters(trimmed);
