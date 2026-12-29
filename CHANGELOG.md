@@ -4,6 +4,7 @@ All notable changes to the Cryptography Guide. The version is shown in the site 
 
 ## Unreleased
 
+- **Six new encodings:** A1Z26, Braille (with dot-cell diagrams), Base32, URL encoding, Baudot/ITA2 (drawn as punched paper tape, with letters/figures shifts) and phone keypad multi-tap. The Detector recognises all six, and the MCP server can encode and decode them.
 - **Learn:** learning paths, guided lessons that walk through breaking a cipher with the site's tools, checking an answer at each step. Five paths: *Your first codebreak* (Caesar), *Shuffled, not substituted* (transposition), *Letters in disguise* (simple substitution, solved like a crossword), *Beyond one alphabet* (Vigenère) and *How Enigma fell* (stepping rotors, the never-itself flaw, and placing a crib with an interactive slider). The Reference tab is now Learn, with the reference pages below the paths; old `#/reference` links still work.
 
 ## 1.0.0 (2026-12-29)

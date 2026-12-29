@@ -11,7 +11,7 @@
 
 <p align="center"><a href="https://char-mac12.github.io/cryptography-ui/"><strong>Open the live site →</strong></a></p>
 
-![The Tool Catalog: 28 ciphers and encodings, each with its era, origin and difficulty](docs/images/catalog.png)
+![The Tool Catalog: 34 ciphers and encodings, each with its era, origin and difficulty](docs/images/catalog.png)
 
 ## What is this?
 
@@ -27,7 +27,7 @@ Everything runs in your browser. Nothing you type is sent anywhere, and once loa
 
 ### 🔧 Workshop: encrypt, decrypt, and crack
 
-All 28 ciphers and encodings, including Caesar, Vigenère, Playfair, Enigma, Hill, ADFGVX, Morse, semaphore and Pigpen. Most tools walk through every step visually. Many have a **Crack It** panel that recovers the key from the ciphertext alone and shows how, like finding a Vigenère key length from the index of coincidence and then solving each column.
+All 34 ciphers and encodings, including Caesar, Vigenère, Playfair, Enigma, Hill, ADFGVX, Morse, Braille, Baudot, semaphore and Pigpen. Most tools walk through every step visually. Many have a **Crack It** panel that recovers the key from the ciphertext alone and shows how, like finding a Vigenère key length from the index of coincidence and then solving each column.
 
 <table>
   <tr>

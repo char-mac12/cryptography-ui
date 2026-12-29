@@ -33,6 +33,12 @@ export const AVAILABLE_TOOL_IDS = [
     "bifid",
     "four-square",
     "adfgvx",
+    "a1z26",
+    "braille",
+    "base32",
+    "url-encoding",
+    "baudot",
+    "phone-keypad",
 ] as const;
 
 export type AvailableToolId = (typeof AVAILABLE_TOOL_IDS)[number];

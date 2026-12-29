@@ -28,6 +28,12 @@ import HillTool from './Tools/CipherTools/HillTool/HillTool';
 import BifidTool from './Tools/CipherTools/BifidTool/BifidTool';
 import FourSquareTool from './Tools/CipherTools/FourSquareTool/FourSquareTool';
 import AdfgvxTool from './Tools/CipherTools/AdfgvxTool/AdfgvxTool';
+import A1Z26Tool from './Tools/EncodingTools/A1Z26Tool/A1Z26Tool';
+import BrailleTool from './Tools/EncodingTools/BrailleTool/BrailleTool';
+import Base32Tool from './Tools/EncodingTools/Base32Tool/Base32Tool';
+import UrlEncodingTool from './Tools/EncodingTools/UrlEncodingTool/UrlEncodingTool';
+import BaudotTool from './Tools/EncodingTools/BaudotTool/BaudotTool';
+import PhoneKeypadTool from './Tools/EncodingTools/PhoneKeypadTool/PhoneKeypadTool';
 
 // The component for each tool in availableTools.ts. The Record type makes a
 // tool listed there without a component (or vice versa) a compile error.
@@ -60,4 +66,10 @@ export const toolComponents: Record<AvailableToolId, ComponentType> = {
     "bifid": BifidTool,
     "four-square": FourSquareTool,
     "adfgvx": AdfgvxTool,
+    "a1z26": A1Z26Tool,
+    "braille": BrailleTool,
+    "base32": Base32Tool,
+    "url-encoding": UrlEncodingTool,
+    "baudot": BaudotTool,
+    "phone-keypad": PhoneKeypadTool,
 };
