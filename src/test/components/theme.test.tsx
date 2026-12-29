@@ -29,7 +29,7 @@ describe('light theme', () => {
 
     it('stylesheets use variables, not fixed colours, apart from illustrations', () => {
         // Colours that are part of a picture, the same in either theme.
-        const ILLUSTRATIONS = ['TimelinePage.css', 'EnigmaMachine.css', 'SemaphoreTool.css']
+        const ILLUSTRATIONS = ['TimelinePage.css', 'EnigmaMachine.css', 'SemaphoreTool.css', 'PaintMixing.css']
         const offenders = globSync('src/**/*.css')
             .filter(path => path !== 'src/index.css' && !ILLUSTRATIONS.some(name => path.endsWith(name)))
             .flatMap(path => {

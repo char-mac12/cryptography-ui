@@ -29,6 +29,12 @@ function ReferencePage() {
                     description="View useful cryptography reference tables"
                     path="/reference/tables"
                 />
+
+                <NavItem
+                    title="Modern Cryptography"
+                    description="One-time pad, Diffie–Hellman, RSA and hashing demos"
+                    path="/reference/modern"
+                />
             </div>
         </section>
     );
