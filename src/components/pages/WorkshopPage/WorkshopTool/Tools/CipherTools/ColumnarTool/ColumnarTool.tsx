@@ -18,6 +18,7 @@ function ColumnarTool() {
     useHandoff("columnar-transposition", handoff => {
         setMode("decrypt");
         setInput(handoff.text);
+        if (typeof handoff.params?.keyword === "string") setKeyword(handoff.params.keyword);
     });
 
     const key = normaliseText(keyword);
