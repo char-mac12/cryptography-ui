@@ -83,8 +83,7 @@
     background: var(--accent-primary);
 }
 
-.tables-scroll,
-.tabula-wrap {
+.tables-scroll {
     max-width: 100%;
     overflow-x: auto;
 }
@@ -154,42 +153,3 @@
     color: var(--accent-primary);
 }
 
-.tabula {
-    border-collapse: collapse;
-    font-size: 0.7rem;
-    user-select: none;
-}
-
-.tabula th,
-.tabula td {
-    width: 1.45rem;
-    height: 1.45rem;
-    padding: 0;
-    text-align: center;
-}
-
-.tabula th {
-    color: var(--accent-primary);
-    font-weight: 600;
-}
-
-.tabula th.active {
-    background: var(--accent-primary);
-    color: var(--bg-card);
-}
-
-.tabula td {
-    color: var(--text-muted);
-    cursor: crosshair;
-}
-
-.tabula td.path {
-    background: rgba(201, 165, 90, 0.14);
-    color: var(--text-heading);
-}
-
-.tabula td.selected {
-    background: var(--accent-primary);
-    color: var(--bg-card);
-    font-weight: 700;
-}

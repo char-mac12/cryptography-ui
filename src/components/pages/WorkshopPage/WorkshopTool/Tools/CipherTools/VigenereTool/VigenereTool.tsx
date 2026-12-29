@@ -4,6 +4,8 @@ import CipherTextArea from '../../../CipherShared/CipherTextArea/CipherTextArea'
 import FrequencySection from '../../../CipherShared/FrequencySection/FrequencySection';
 import KeywordInput from '../../../Shared/KeywordInput/KeywordInput';
 import VigenereConversionSection from './VigenereConversionSection/VigenereConversionSection';
+import VigenereVisualisation from './VigenereVisualisation/VigenereVisualisation';
+import CollapsiblePanel from '../../../Shared/CollapsiblePanel/CollapsiblePanel';
 import ModeSelector from '../../../Shared/ModeSelector/ModeSelector';
 import { useHandoff } from '../../../../../Shared/handoff';
 import { useCipherText } from '../../../CipherShared/useCipherText';
@@ -58,6 +60,10 @@ function VigenereTool() {
                 setCiphertext={setInput}
                 onSwap={swap}
             />
+
+            <CollapsiblePanel title="Keyword and Vigenère Square" defaultOpen>
+                <VigenereVisualisation text={input} keyword={keyword} mode={mode} />
+            </CollapsiblePanel>
 
             <VigenereConversionSection 
                 text={input}

@@ -20,7 +20,7 @@ export const catalog = [
     origin: "1553 • France",
     description: "A polyalphabetic substitution cipher which uses a repeating keyword to shift letters by different amounts in the alphabet. It improves on simple substitution ciphers by using multiple Caesar shifts.",
     inputTypes: ["Text"],
-    hasVisualisation: false,
+    hasVisualisation: true,
     tags: ["Educational", "Symmetric"],
   },
   {
