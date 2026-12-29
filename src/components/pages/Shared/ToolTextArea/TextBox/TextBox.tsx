@@ -62,6 +62,7 @@ function TextBox({
                     {copied ? 'Copied ✓' : 'Copy'}
                 </button>
                 </span>
+                <span className="visually-hidden" role="status">{copied ? `${title} copied` : ''}</span>
             </div>
             <textarea
                 id={id}

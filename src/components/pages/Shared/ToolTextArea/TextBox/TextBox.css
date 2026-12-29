@@ -22,7 +22,6 @@
     padding: 0.8rem;
     font-family: var(--font-body);
     font-size: 0.8rem;
-    outline: none;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 

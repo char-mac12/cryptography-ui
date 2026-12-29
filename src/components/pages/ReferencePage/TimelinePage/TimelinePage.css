@@ -35,6 +35,17 @@
 .machine { --category-colour: #7fa7c9; }
 .modern { --category-colour: #7fb08f; }
 
+/* Deeper versions on the light parchment, for readable text. */
+:root[data-theme="light"] .codebreaking { --category-colour: #9a4128; }
+:root[data-theme="light"] .machine { --category-colour: #2d5d87; }
+:root[data-theme="light"] .modern { --category-colour: #2c6b43; }
+
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme]) .codebreaking { --category-colour: #9a4128; }
+    :root:not([data-theme]) .machine { --category-colour: #2d5d87; }
+    :root:not([data-theme]) .modern { --category-colour: #2c6b43; }
+}
+
 .timeline-era h2 {
     margin: 1.5rem 0 0.75rem;
     color: var(--accent-primary);

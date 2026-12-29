@@ -37,7 +37,11 @@ function DefinitionsPage() {
                     {letters.map(letter => <a key={letter} href={`#definitions-${letter}`} onClick={event => {
                         // The app uses hash routing, so scroll manually rather than changing the hash.
                         event.preventDefault();
-                        document.getElementById(`definitions-${letter}`)?.scrollIntoView({ behavior: "smooth" });
+                        const target = document.getElementById(`definitions-${letter}`);
+                        const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+                        target?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+                        // Move focus too, so keyboard and screen reader users land on the section.
+                        target?.focus({ preventScroll: true });
                     }}>{letter}</a>)}
                 </nav>
             )}
@@ -45,7 +49,7 @@ function DefinitionsPage() {
             {matches.length === 0 && <p className="reference-empty">No terms match "{query}".</p>}
 
             {letters.map(letter => (
-                <section key={letter} id={`definitions-${letter}`} className="definitions-group">
+                <section key={letter} id={`definitions-${letter}`} className="definitions-group" tabIndex={-1}>
                     <h2>{letter}</h2>
                     <dl>
                         {matches.filter(entry => entry.term[0].toUpperCase() === letter).map(entry => (

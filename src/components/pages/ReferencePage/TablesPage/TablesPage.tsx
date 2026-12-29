@@ -84,7 +84,7 @@ function AlphabetTable() {
         <section className="tables-section" aria-labelledby="tables-alphabet">
             <h2 id="tables-alphabet">The Alphabet in Every Encoding</h2>
             <p className="tables-note">Each letter's position, its simple cipher equivalents and its encodings side by side.</p>
-            <div className="tables-scroll">
+            <div className="tables-scroll" tabIndex={0} role="region" aria-label="Table (scrolls sideways)">
                 <table className="reference-table">
                     <thead>
                         <tr>
@@ -154,7 +154,7 @@ function NgramTable() {
         <section className="tables-section" aria-labelledby="tables-ngrams">
             <h2 id="tables-ngrams">Most Common English N-grams</h2>
             <p className="tables-note">The ten most frequent sequences of each length, most common first.</p>
-            <div className="tables-scroll">
+            <div className="tables-scroll" tabIndex={0} role="region" aria-label="Table (scrolls sideways)">
                 <table className="reference-table">
                     <tbody>
                         {rows.map(row => (

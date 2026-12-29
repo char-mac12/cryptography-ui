@@ -24,7 +24,6 @@
 
     background: transparent;
     border: none;
-    outline: none;
 
     color: var(--text-body);
     font-size: inherit;
@@ -38,7 +37,6 @@
 .cancel-search {
     background: transparent;
     border: none;
-    outline: none;
 
     color: var(--text-muted);
 

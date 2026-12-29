@@ -22,7 +22,7 @@ function MorseTree({ code }: Props) {
                 <span><strong>—</strong> dash = right</span>
             </div>
 
-            <div className="morse-tree-scroll">
+            <div className="morse-tree-scroll" tabIndex={0} role="region" aria-label="Morse code tree (scrolls sideways)">
             <svg
                 className="morse-tree-svg"
                 viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
