@@ -9,9 +9,11 @@ import EnglishScore from './Tools/EnglishScore/EnglishScore';
 import QuadgramScore from './Tools/QuadgramScore/QuadgramScore';
 import FriedmanTest from './Tools/FriedmanTest/FriedmanTest';
 import KasiskiExamination from './Tools/KasiskiExamination/KasiskiExamination';
+import AnalysisOverview from './Tools/Overview/AnalysisOverview';
 
 // Single source of truth for which analyses have a working page.
 export const analysisComponents: Record<string, ComponentType> = {
+    "overview": AnalysisOverview,
     "text-statistics": TextStatistics,
     "frequency-analysis": FrequencyAnalysis,
     "n-gram-analysis": NGramAnalysis,

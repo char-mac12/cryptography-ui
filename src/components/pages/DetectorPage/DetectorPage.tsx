@@ -10,7 +10,7 @@ import PlayfairSolver from "./PlayfairSolver";
 import type { CipherPrediction } from "../../../cryptography/detectors/types";
 import { isToolAvailable } from "../WorkshopPage/WorkshopTool/availableTools";
 import { analyses } from "../../../data/analysis";
-import { handoffState } from "../Shared/handoff";
+import { handoffState, useHandoff } from "../Shared/handoff";
 import { encryptCaesar } from "../../../cryptography/ciphers/caesar";
 import { encryptVigenere } from "../../../cryptography/ciphers/vigenere";
 import { encryptRailFence } from "../../../cryptography/ciphers/railFence";
@@ -116,6 +116,7 @@ function PredictionCard({ prediction, rank, text }: { prediction: CipherPredicti
 
 function DetectorPage() {
     const [text, setText] = useState("");
+    useHandoff("detector", handoff => setText(handoff.text));
     // Detection brute-forces hundreds of keys and can solve substitution
     // ciphers, so it runs in a worker and the results follow a moment behind.
     const { text: detectedText, result, pending } = useDetection(text);

@@ -1,5 +1,17 @@
 export const analyses = [
     {
+        id: "overview",
+        title: "Overview",
+        difficulty: "Beginner",
+        category: "Overview",
+        origin: "Every analysis at once",
+        description: "Runs every analysis on one ciphertext and shows a summary of each, with the detector's best guess, linking to the full pages.",
+        inputTypes: ["Text"],
+        hasVisualisation: false,
+        tags: ["Educational", "Cryptanalysis", "Beginner"],
+    },
+
+    {
         id: "text-statistics",
         title: "Text Statistics",
         difficulty: "Beginner",
