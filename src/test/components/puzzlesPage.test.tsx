@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import PuzzlesPage from '../../components/pages/PuzzlesPage/PuzzlesPage'
 import PuzzlePage from '../../components/pages/PuzzlesPage/PuzzlePage'
@@ -30,13 +30,13 @@ describe('puzzle mode', () => {
         const first = PUZZLES[0]
         const { unmount } = renderAt(`/puzzles/${first.id}`)
         fireEvent.click(screen.getByRole('button', { name: 'Show a hint' }))
-        expect(screen.getByText(first.hints[0])).toBeInTheDocument()
-        expect(screen.queryByText(first.hints[1])).not.toBeInTheDocument()
+        expect(screen.getByText(first.hints[0].text)).toBeInTheDocument()
+        expect(screen.queryByText(first.hints[1].text)).not.toBeInTheDocument()
         fireEvent.click(screen.getByRole('button', { name: 'Show another hint' }))
-        expect(screen.getByText(first.hints[1])).toBeInTheDocument()
+        expect(screen.getByText(first.hints[1].text)).toBeInTheDocument()
         unmount()
         renderAt(`/puzzles/${first.id}`)
-        expect(screen.getByText(first.hints[1])).toBeInTheDocument()
+        expect(screen.getByText(first.hints[1].text)).toBeInTheDocument()
     })
 
     it('rejects a wrong answer, accepts the right one in any format and links to the next puzzle', () => {
@@ -65,6 +65,13 @@ describe('puzzle mode', () => {
         renderAt(`/puzzles/${PUZZLES[2].id}`)
         expect(screen.getByRole('link', { name: 'Caesar cipher →' })).toHaveAttribute('href', '/workshop/caesar')
         expect(screen.getByRole('link', { name: 'Frequency analysis →' })).toHaveAttribute('href', '/analysis/frequency-analysis')
+    })
+
+    it('each hint links to the technique it suggests', () => {
+        renderAt(`/puzzles/${PUZZLES[2].id}`)
+        fireEvent.click(screen.getByRole('button', { name: 'Show a hint' }))
+        const hints = screen.getByRole('region', { name: 'Hints' })
+        expect(within(hints).getByRole('link', { name: 'Frequency analysis →' })).toHaveAttribute('href', '/analysis/frequency-analysis')
     })
 
     it('explains an unknown puzzle', () => {
