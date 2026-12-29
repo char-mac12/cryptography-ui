@@ -8,10 +8,12 @@ import 'katex/dist/katex.min.css';
 import { calculateEntropy } from '../../../../../../cryptography/analysis/entropy';
 import FrequencyChart from '../../../../WorkshopPage/WorkshopTool/CipherShared/FrequencySection/FrequencyChart/FrequencyChart';
 import { removeNonLetters } from '../../../../../../cryptography/utils/alphabet';
+import { useHandoff } from '../../../../Shared/handoff';
 import AnalysisResult from '../Shared/AnalysisResult/AnalysisResult';
 
 function Entropy() {
     const [text, setText] = useState("");
+    useHandoff("entropy", handoff => setText(handoff.text));
 
     const hasText = text.trim().length > 0;
     const result = calculateEntropy(text);

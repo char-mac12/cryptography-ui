@@ -46,3 +46,31 @@
     border-color: var(--accent-primary);
     box-shadow: 0 0 0 2px rgba(201, 165, 90, 0.12);
 }
+.text-box-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.text-box-copy {
+    padding: 0.1rem 0.45rem;
+    margin-bottom: 0.15rem;
+    background: transparent;
+    border: 1px solid var(--border-default);
+    color: var(--accent-primary);
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.text-box-copy:hover:not(:disabled) {
+    border-color: var(--accent-primary);
+}
+
+.text-box-copy:disabled {
+    opacity: 0.35;
+    cursor: default;
+}

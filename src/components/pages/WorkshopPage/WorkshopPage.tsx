@@ -1,15 +1,19 @@
+import { Activity } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import ToolSelector from "./ToolSelector/ToolSelector";
 import WorkshopTool from "./WorkshopTool/WorkshopTool";
 import ReferencePanel from "../Shared/ReferencePanel/ReferencePanel";
 import { catalog } from "../../../data/catalog";
 import ErrorBoundary from "../Shared/ErrorBoundary/ErrorBoundary";
+import { useVisited } from "../Shared/useVisited";
 import './WorkshopPage.css'
 
 function WorkshopPage() {   
     const { toolId } = useParams();
     const navigate = useNavigate();
-    
+    // Tools you've opened stay mounted (hidden), so switching back keeps your text.
+    const visited = useVisited(toolId);
+
     const selectedTool = catalog.find(
         (catalogItem) => catalogItem.id === toolId
     );
@@ -27,12 +31,18 @@ function WorkshopPage() {
                         selectedToolId={toolId ?? ""}
                         setSelectedToolId={(id) => navigate(`/workshop/${id}`)}
                     />
-                    <ErrorBoundary
-                        key={selectedTool.id}
-                        label={selectedTool.title}
-                    >
-                        <WorkshopTool tool={selectedTool} />
-                    </ErrorBoundary>
+                    {visited.map(id => {
+                        const tool = catalog.find(item => item.id === id);
+                        if (!tool) return null;
+
+                        return (
+                            <Activity key={id} mode={id === selectedTool.id ? "visible" : "hidden"}>
+                                <ErrorBoundary label={tool.title}>
+                                    <WorkshopTool tool={tool} />
+                                </ErrorBoundary>
+                            </Activity>
+                        );
+                    })}
                 </div>
             </div>
             <ReferencePanel />

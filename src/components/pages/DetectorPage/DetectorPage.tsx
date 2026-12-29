@@ -9,6 +9,7 @@ import { detectCipher } from "../../../cryptography/detectors/detector";
 import type { CipherPrediction } from "../../../cryptography/detectors/types";
 import { isToolAvailable } from "../WorkshopPage/WorkshopTool/availableTools";
 import { analyses } from "../../../data/analysis";
+import { handoffState } from "../Shared/handoff";
 import { encryptCaesar } from "../../../cryptography/ciphers/caesar";
 import { encryptVigenere } from "../../../cryptography/ciphers/vigenere";
 import { encryptRailFence } from "../../../cryptography/ciphers/railFence";
@@ -32,7 +33,7 @@ const EXAMPLES: { label: string; text: string }[] = [
 
 const ANALYSIS_TITLES = Object.fromEntries(analyses.map(a => [a.id, a.title]));
 
-function PredictionCard({ prediction, rank }: { prediction: CipherPrediction; rank: number }) {
+function PredictionCard({ prediction, rank, text }: { prediction: CipherPrediction; rank: number; text: string }) {
     const workshopAvailable = prediction.toolId !== undefined && isToolAvailable(prediction.toolId);
 
     return (
@@ -71,12 +72,16 @@ function PredictionCard({ prediction, rank }: { prediction: CipherPrediction; ra
             {(workshopAvailable || prediction.analysisIds?.length) && (
                 <footer>
                     {workshopAvailable && (
-                        <Link className="prediction-link primary" to={`/workshop/${prediction.toolId}`}>
+                        <Link
+                            className="prediction-link primary"
+                            to={`/workshop/${prediction.toolId}`}
+                            state={handoffState(prediction.toolId!, text, prediction.keyParams)}
+                        >
                             Open in Workshop →
                         </Link>
                     )}
                     {prediction.analysisIds?.map(id => (
-                        <Link key={id} className="prediction-link" to={`/analysis/${id}`}>
+                        <Link key={id} className="prediction-link" to={`/analysis/${id}`} state={handoffState(id, text)}>
                             {ANALYSIS_TITLES[id] ?? id}
                         </Link>
                     ))}
@@ -123,7 +128,7 @@ function DetectorPage() {
                 <section className="results" aria-live="polite">
                     <h2>Most likely ciphers</h2>
                     {result.predictions.map((prediction, index) => (
-                        <PredictionCard key={prediction.id} prediction={prediction} rank={index + 1} />
+                        <PredictionCard key={prediction.id} prediction={prediction} rank={index + 1} text={deferredText} />
                     ))}
                 </section>
             )}

@@ -7,6 +7,7 @@ import ToolTextArea from '../../../../../Shared/ToolTextArea/ToolTextArea';
 import TextBox from '../../../../../Shared/ToolTextArea/TextBox/TextBox';
 import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
+import { useHandoff } from '../../../../../Shared/handoff';
 import {
     DECLARATION_OF_INDEPENDENCE,
     decryptBookCipher,
@@ -19,6 +20,10 @@ const SHOWN_WORDS = 400;
 function BookCipherTool() {
     const [mode, setMode] = useState<'encrypt' | 'decrypt'>('encrypt');
     const [input, setInput] = useState("");
+    useHandoff("book-cipher", handoff => {
+        setMode("decrypt");
+        setInput(handoff.text);
+    });
     const [keyText, setKeyText] = useState(DECLARATION_OF_INDEPENDENCE);
 
     const encrypted = mode === 'encrypt' ? encryptBookCipher(input, keyText) : null;

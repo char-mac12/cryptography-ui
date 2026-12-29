@@ -1,3 +1,4 @@
+import { Activity } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { analyses } from "../../../data/analysis";
 import './AnalysisPage.css'
@@ -5,10 +6,13 @@ import ReferencePanel from "../Shared/ReferencePanel/ReferencePanel";
 import AnalysisSelector from "./AnalysisSelector/AnalysisSelector";
 import AnalysisTool from "./AnalysisTool/AnalysisTool";
 import ErrorBoundary from "../Shared/ErrorBoundary/ErrorBoundary";
+import { useVisited } from "../Shared/useVisited";
 
 function AnalysisPage() {
     const { analysisId } = useParams();
     const navigate = useNavigate();
+    // Analyses you've opened stay mounted (hidden), so switching back keeps your text.
+    const visited = useVisited(analysisId);
 
     const selectedAnalysis = analyses.find(
         (analysis) => analysis.id === analysisId
@@ -31,12 +35,18 @@ function AnalysisPage() {
                         }
                     />
 
-                    <ErrorBoundary
-                        key={selectedAnalysis.id}
-                        label={selectedAnalysis.title}
-                    >
-                        <AnalysisTool analysis={selectedAnalysis} />
-                    </ErrorBoundary>
+                    {visited.map(id => {
+                        const analysis = analyses.find(item => item.id === id);
+                        if (!analysis) return null;
+
+                        return (
+                            <Activity key={id} mode={id === selectedAnalysis.id ? "visible" : "hidden"}>
+                                <ErrorBoundary label={analysis.title}>
+                                    <AnalysisTool analysis={analysis} />
+                                </ErrorBoundary>
+                            </Activity>
+                        );
+                    })}
                 </div>
             </div>
 

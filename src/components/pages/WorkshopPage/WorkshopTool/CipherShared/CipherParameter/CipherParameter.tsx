@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import './CipherParameter.css';
 
 interface CipherParameterProps {
@@ -18,7 +18,16 @@ function CipherParameter({
     max,
     options
 }: CipherParameterProps) {
-    const [inputValue, setInputValue] = useState("");
+    // Show the value in use, while letting the box be cleared mid-edit.
+    const [inputValue, setInputValue] = useState(String(value));
+    const [shownValue, setShownValue] = useState(value);
+    const id = useId();
+
+    // Follow changes made from outside, e.g. a key passed from the detector.
+    if (value !== shownValue) {
+        setShownValue(value);
+        if (Number(inputValue) !== value) setInputValue(String(value));
+    }
 
     const handleChange = (newValue: string) => {
         setInputValue(newValue);
@@ -30,13 +39,13 @@ function CipherParameter({
 
     return (
         <div className="cipher-parameter">
-            <label htmlFor={`cipher-parameter-${name}`}>
+            <label htmlFor={id}>
                 {name}
             </label>
 
             {options ? (
                 <select
-                    id={`cipher-parameter-${name}`}
+                    id={id}
                     value={value}
                     onChange={(event) => onChange(event.target.value)}
                 >
@@ -48,7 +57,7 @@ function CipherParameter({
                 </select>
             ) : (
                 <input
-                    id={`cipher-parameter-${name}`}
+                    id={id}
                     type="number"
                     value={inputValue}
                     onChange={(event) => handleChange(event.target.value)}

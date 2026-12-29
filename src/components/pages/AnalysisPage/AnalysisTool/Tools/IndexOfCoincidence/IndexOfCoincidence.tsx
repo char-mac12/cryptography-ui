@@ -7,10 +7,12 @@ import { BlockMath } from 'react-katex';
 import 'katex/dist/katex.min.css';
 import { calculateIndexOfCoincidence } from '../../../../../../cryptography/analysis/indexOfCoincidence';
 import FrequencyChart from '../../../../WorkshopPage/WorkshopTool/CipherShared/FrequencySection/FrequencyChart/FrequencyChart';
+import { useHandoff } from '../../../../Shared/handoff';
 import AnalysisResult from '../Shared/AnalysisResult/AnalysisResult';
 
 function IndexOfCoincidence() {
     const [text, setText] = useState("");
+    useHandoff("index-of-coincidence", handoff => setText(handoff.text));
 
     const hasText = text.trim().length > 0;
     const result = calculateIndexOfCoincidence(text);

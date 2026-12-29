@@ -73,6 +73,8 @@ export function preparePlaintextSteps(text: string) {
     }
 
     const separatedPairs: string[] = [];
+    /** Indexes of pairs in separatedPairs whose second letter is an inserted X. */
+    const insertedXPairs: number[] = [];
 
     let i = 0;
 
@@ -81,6 +83,7 @@ export function preparePlaintextSteps(text: string) {
         const second = cleanedPlaintext[i + 1];
 
         if (first === second) {
+            insertedXPairs.push(separatedPairs.length);
             separatedPairs.push(first + "X");
             i++;
         } else {
@@ -92,17 +95,19 @@ export function preparePlaintextSteps(text: string) {
     const paddedPairs = [...separatedPairs];
 
     const lastIndex = paddedPairs.length - 1;
+    const paddedFinalPair = lastIndex >= 0 && paddedPairs[lastIndex].length === 1;
 
-    if (paddedPairs[lastIndex].length === 1) {
+    if (paddedFinalPair) {
         paddedPairs[lastIndex] += "X";
     }
-
 
     return {
         cleanedPlaintext,
         initialPairs,
         separatedPairs,
-        paddedPairs
+        paddedPairs,
+        insertedXPairs,
+        paddedFinalPair,
     };
 }
 

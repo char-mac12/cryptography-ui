@@ -6,6 +6,7 @@ import ToolHeader from '../../../../../Shared/ToolHeader/ToolHeader';
 import EncodingModeSelector from '../../../EncodingShared/EncodingModeSelector/EncodingModeSelector';
 import EncodingTextArea from '../../../EncodingShared/EncodingTextArea/EncodingTextArea';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
+import { useHandoff } from '../../../../../Shared/handoff';
 import { binaryToText, textToBinary } from '../../../../../../../cryptography/encodings/binary';
 
 const PLACE_VALUES = [128, 64, 32, 16, 8, 4, 2, 1];
@@ -13,6 +14,10 @@ const PLACE_VALUES = [128, 64, 32, 16, 8, 4, 2, 1];
 function BinaryTool() {
     const [mode, setMode] = useState<'encode' | 'decode'>('encode');
     const [input, setInput] = useState("");
+    useHandoff("binary", handoff => {
+        setMode("decode");
+        setInput(handoff.text);
+    });
 
     const output = mode === 'encode' ? textToBinary(input) : binaryToText(input);
     const text = mode === 'encode' ? input : output;

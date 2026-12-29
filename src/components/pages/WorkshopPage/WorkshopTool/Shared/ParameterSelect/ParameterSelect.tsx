@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import './ParameterSelect.css';
 
 interface ParameterSelectOption {
@@ -18,14 +19,16 @@ function ParameterSelect({
     options,
     onChange
 }: ParameterSelectProps) {
+    const id = useId();
+
     return (
         <div className="parameter-select">
-            <label htmlFor={`parameter-select-${name}`}>
+            <label htmlFor={id}>
                 {name}
             </label>
 
             <select
-                id={`parameter-select-${name}`}
+                id={id}
                 value={value}
                 onChange={(event) =>
                     onChange(event.target.value)

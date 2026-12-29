@@ -7,6 +7,7 @@ import './CaesarTool.css'
 import CaesarBruteForceDecrypter from './CaesarBruteForceDecrypter/CaesarBruteForceDecrypter'
 import CaesarConversionSection from './ConversionSection/CaesarConversionSection'
 import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector'
+import { useHandoff } from '../../../../../Shared/handoff';
 import { decryptCaesar, encryptCaesar } from '../../../../../../../cryptography/ciphers/caesar'
 // import CaesarWheelPanel from './CaesarWheelPanel/CaesarWheelPanel'
 
@@ -16,6 +17,11 @@ function CaesarTool() {
 
     const [plaintext, setPlaintext] = useState("");
     const [ciphertext, setCiphertext] = useState("");
+    useHandoff("caesar", handoff => {
+        setMode("decrypt");
+        setCiphertext(handoff.text);
+        if (typeof handoff.params?.shift === "number") setShift(handoff.params.shift);
+    });
 
     const displayedPlaintext = 
         mode === "decrypt"

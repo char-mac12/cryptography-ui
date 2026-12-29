@@ -7,6 +7,7 @@ import ToolTextArea from '../../../../../Shared/ToolTextArea/ToolTextArea';
 import ParameterSelect from '../../../Shared/ParameterSelect/ParameterSelect';
 import KeywordInput from '../../../Shared/KeywordInput/KeywordInput';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
+import { useHandoff } from '../../../../../Shared/handoff';
 import {
     DEFAULT_ENIGMA_SETTINGS,
     REFLECTORS,
@@ -33,6 +34,7 @@ function replaceAt<T>(values: Triple<T>, index: number, value: T): Triple<T> {
 function EnigmaTool() {
     const [settings, setSettings] = useState<EnigmaSettings>(DEFAULT_ENIGMA_SETTINGS);
     const [input, setInput] = useState("");
+    useHandoff("enigma", handoff => setInput(handoff.text));
 
     const run = runEnigma(input, settings, 200);
     const lastPath = run.paths[run.paths.length - 1];

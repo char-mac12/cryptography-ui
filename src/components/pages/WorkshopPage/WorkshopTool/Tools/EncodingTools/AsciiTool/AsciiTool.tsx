@@ -6,6 +6,7 @@ import EncodingModeSelector from '../../../EncodingShared/EncodingModeSelector/E
 import EncodingTextArea from '../../../EncodingShared/EncodingTextArea/EncodingTextArea';
 import ParameterSelect from '../../../Shared/ParameterSelect/ParameterSelect';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
+import { useHandoff } from '../../../../../Shared/handoff';
 import { asciiToText, textToAscii, type AsciiFormat } from '../../../../../../../cryptography/encodings/ascii';
 
 const PRINTABLE = Array.from({ length: 95 }, (_, i) => i + 32);
@@ -14,6 +15,10 @@ function AsciiTool() {
     const [mode, setMode] = useState<'encode' | 'decode'>('encode');
     const [format, setFormat] = useState<AsciiFormat>('decimal');
     const [input, setInput] = useState("");
+    useHandoff("ascii", handoff => {
+        setMode("decode");
+        setInput(handoff.text);
+    });
 
     const output = mode === 'encode' ? textToAscii(input, format) : asciiToText(input, format);
     const text = mode === 'encode' ? input : output;

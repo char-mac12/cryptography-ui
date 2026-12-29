@@ -5,6 +5,7 @@ import CipherTextArea from '../../../CipherShared/CipherTextArea/CipherTextArea'
 import FrequencySection from '../../../CipherShared/FrequencySection/FrequencySection';
 import AtbashTable from './AtbashTable/AtbashTable';
 import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector';
+import { useHandoff } from '../../../../../Shared/handoff';
 import { atbash } from '../../../../../../../cryptography/ciphers/atbash';
 
 function AtbashTool() {
@@ -12,6 +13,11 @@ function AtbashTool() {
 
     const [plaintext, setPlaintext] = useState("");
     const [ciphertext, setCiphertext] = useState("");
+    useHandoff("atbash", handoff => {
+        setMode("decrypt");
+        setCiphertext(handoff.text);
+        setPlaintext(atbash(handoff.text));
+    });
 
     const handlePlaintextChange = (text: string) => {
         setPlaintext(text);

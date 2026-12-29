@@ -7,6 +7,7 @@ import FrequencySection from '../../../CipherShared/FrequencySection/FrequencySe
 import { decryptAffine, encryptAffine } from '../../../../../../../cryptography/ciphers/affine';
 import CipherParameter from '../../../CipherShared/CipherParameter/CipherParameter';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
+import { useHandoff } from '../../../../../Shared/handoff';
 import AffineConversionSection from './AffineConversionSection/AffineConversionSection';
 
 function AffineTool() {
@@ -17,6 +18,15 @@ function AffineTool() {
     
     const [plaintext, setPlaintext] = useState("");
     const [ciphertext, setCiphertext] = useState("");
+    useHandoff("affine", handoff => {
+        const newA = typeof handoff.params?.a === "number" ? handoff.params.a : a;
+        const newB = typeof handoff.params?.b === "number" ? handoff.params.b : b;
+        setMode("decrypt");
+        setA(newA);
+        setB(newB);
+        setCiphertext(handoff.text);
+        setPlaintext(decryptAffine(handoff.text, newA, newB));
+    });
     
     const handleAChange = (value: string) => { 
         const newA = Number(value); 

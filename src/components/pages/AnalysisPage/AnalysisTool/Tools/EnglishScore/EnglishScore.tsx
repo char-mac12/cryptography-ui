@@ -8,6 +8,7 @@ import BarChart from '../Shared/BarChart/BarChart';
 import ScoreGauge from '../Shared/ScoreGauge/ScoreGauge';
 import { analyseEnglishScore } from '../../../../../../cryptography/analysis/englishScore';
 import { normaliseText } from '../../../../../../cryptography/utils/textNormaliser';
+import { useHandoff } from '../../../../Shared/handoff';
 import '../Shared/analysisLayout.css';
 
 function describeScore(score: number) {
@@ -18,6 +19,7 @@ function describeScore(score: number) {
 
 function EnglishScore() {
     const [text, setText] = useState("");
+    useHandoff("english-score", handoff => setText(handoff.text));
 
     const letterCount = normaliseText(text).length;
     const hasResults = letterCount >= 4;

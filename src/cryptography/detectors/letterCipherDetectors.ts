@@ -102,6 +102,7 @@ export function detectCaesar(profile: LetterProfile): CipherPrediction | null {
         ],
         decryption: decryptCaesar(profile.text, shift),
         key: `shift ${shift}`,
+        keyParams: { shift },
         toolId: isRot13 ? "rot13" : "caesar",
         analysisIds: ["frequency-analysis", "chi-squared"],
     };
@@ -153,6 +154,7 @@ export function detectAffine(profile: LetterProfile): CipherPrediction | null {
         ],
         decryption,
         key: `a = ${key.a}, b = ${key.b}`,
+        keyParams: { a: key.a, b: key.b },
         toolId: "affine",
         analysisIds: ["frequency-analysis"],
     };
@@ -182,6 +184,7 @@ export function detectRailFence(profile: LetterProfile): CipherPrediction | null
         ],
         decryption: decryptRailFence(profile.letters, railCount),
         key: `${railCount} rails`,
+        keyParams: { rails: railCount },
         toolId: "rail-fence",
         analysisIds: ["english-score"],
     };
@@ -252,6 +255,7 @@ export function detectVigenere(profile: LetterProfile): CipherPrediction | null 
         ],
         decryption: best.decryption,
         key: best.key,
+        keyParams: { keyword: best.key },
         toolId: "vigenere",
         analysisIds: ["friedman-test", "kasiski-examination", "index-of-coincidence"],
     };

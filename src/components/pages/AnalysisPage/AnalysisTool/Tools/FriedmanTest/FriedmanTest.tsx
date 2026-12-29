@@ -16,10 +16,12 @@ import {
     likelyKeyLengthFromColumns,
 } from '../../../../../../cryptography/analysis/friedman';
 import { calculateIndexOfCoincidence } from '../../../../../../cryptography/analysis/indexOfCoincidence';
+import { useHandoff } from '../../../../Shared/handoff';
 import '../Shared/analysisLayout.css';
 
 function FriedmanTest() {
     const [text, setText] = useState("");
+    useHandoff("friedman-test", handoff => setText(handoff.text));
     const [maxKeyLength, setMaxKeyLength] = useState("12");
 
     const ic = calculateIndexOfCoincidence(text);

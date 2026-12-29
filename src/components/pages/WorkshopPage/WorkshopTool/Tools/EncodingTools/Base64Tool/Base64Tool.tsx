@@ -5,11 +5,16 @@ import ToolHeader from '../../../../../Shared/ToolHeader/ToolHeader';
 import EncodingModeSelector from '../../../EncodingShared/EncodingModeSelector/EncodingModeSelector';
 import EncodingTextArea from '../../../EncodingShared/EncodingTextArea/EncodingTextArea';
 import NoticeBox from '../../../Shared/NoticeBox/NoticeBox';
+import { useHandoff } from '../../../../../Shared/handoff';
 import { BASE64_ALPHABET, base64Groups, base64ToText, textToBase64 } from '../../../../../../../cryptography/encodings/base64';
 
 function Base64Tool() {
     const [mode, setMode] = useState<'encode' | 'decode'>('encode');
     const [input, setInput] = useState("");
+    useHandoff("base64", handoff => {
+        setMode("decode");
+        setInput(handoff.text);
+    });
 
     const decoded = mode === 'decode' ? base64ToText(input) : null;
     const invalid = mode === 'decode' && input.trim() !== '' && decoded === null;

@@ -5,6 +5,7 @@ import InfoPanel from '../../../../../Shared/InfoPanel/InfoPanel'
 import './BaconTool.css'
 import CipherModeSelector from '../../../CipherShared/CipherModeSelector/CipherModeSelector'
 import { decryptBacon, encryptBacon } from '../../../../../../../cryptography/ciphers/bacon'
+import { useHandoff } from '../../../../../Shared/handoff';
 import ParameterSelect from '../../../Shared/ParameterSelect/ParameterSelect'
 
 function BaconTool() {
@@ -13,6 +14,10 @@ function BaconTool() {
 
     const [plaintext, setPlaintext] = useState("");
     const [ciphertext, setCiphertext] = useState("");
+    useHandoff("bacon", handoff => {
+        setMode("decrypt");
+        setCiphertext(handoff.text);
+    });
 
     const displayedPlaintext =
         mode === "decrypt"
