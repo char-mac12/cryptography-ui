@@ -39,11 +39,17 @@ export function hasActiveFilters(filters: CatalogFilterState) {
 }
 
 /** Chips in the same group are either/or; different groups must all match. */
+/** Lower case without accents, so "vigenere" finds "Vigenère". */
+export function foldForSearch(text: string): string {
+    return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
 export function filterCatalog(tools: CatalogTool[], filters: CatalogFilterState): CatalogTool[] {
-    const query = filters.q.trim().toLowerCase();
+    const query = foldForSearch(filters.q.trim());
 
     return tools.filter(tool =>
-        (!query || [tool.title, tool.category, ...tool.tags].some(text => text.toLowerCase().includes(query))) &&
+        // The origin line ("1918 • Germany") and description count too.
+        (!query || [tool.title, tool.category, tool.origin, tool.description, ...tool.tags].some(text => foldForSearch(text).includes(query))) &&
         (filters.difficulty.length === 0 || filters.difficulty.includes(tool.difficulty)) &&
         (filters.status.length === 0 || filters.status.includes(tool.status)) &&
         (!filters.category || tool.category === filters.category) &&

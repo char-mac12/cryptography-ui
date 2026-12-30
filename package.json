@@ -15,7 +15,8 @@
     "deploy": "gh-pages -d dist",
     "build:quadgrams": "node scripts/buildQuadgramTable.mjs",
     "test:e2e": "playwright test",
-    "build:mcp": "vite build --config mcp/vite.config.ts"
+    "build:mcp": "vite build --config mcp/vite.config.ts",
+    "test:e2e:browsers": "playwright test -c playwright.xbrowser.config.ts"
   },
   "dependencies": {
     "katex": "^0.19.4",

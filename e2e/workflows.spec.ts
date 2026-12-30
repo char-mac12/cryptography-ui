@@ -94,7 +94,8 @@ test('work is still there after refreshing the page', async ({ page }) => {
     await expect(visibleTextareas(page).nth(1)).toHaveValue('LXFOPV EF RNHR')
 })
 
-test('a share link opens the tool with the same text and key in a fresh browser', async ({ page, context, browser }) => {
+test('a share link opens the tool with the same text and key in a fresh browser', async ({ page, context, browser, browserName }) => {
+    test.skip(browserName !== 'chromium', 'Reads the link back from the clipboard, which only Chromium allows in tests')
     await context.grantPermissions(['clipboard-read', 'clipboard-write'])
     await page.goto('#/workshop/vigenere')
     await page.locator('input.keyword-input:visible').first().fill('LEMON')
@@ -133,4 +134,17 @@ test('the built site installs a service worker and works offline', async ({ page
     await page.goto('#/detector')
     await expect(visibleTextareas(page).first()).toBeVisible()
     await context.setOffline(false)
+})
+
+test('number boxes in the modern demos can be cleared and retyped', async ({ page }) => {
+    for (const [route, label] of [['rsa', 'Public exponent e'], ['diffie-hellman', "Alice's secret a"]] as const) {
+        await page.goto(`#/reference/modern/${route}`)
+        const box = page.getByLabel(label, { exact: false }).first()
+        await box.click()
+        await box.press('ControlOrMeta+A')
+        await box.press('Backspace')
+        await expect(box).toHaveValue('')
+        await box.pressSequentially('17')
+        await expect(box).toHaveValue('17')
+    }
 })

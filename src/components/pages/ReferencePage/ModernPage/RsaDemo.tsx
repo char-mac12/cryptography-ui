@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import NumberInput from './NumberInput';
 import { decryptRsa, encryptRsa, isPrime, rsaKeys } from "../../../../cryptography/modern/rsa";
 
 const SMALL_PRIMES = Array.from({ length: 120 }, (_, i) => i + 2).filter(n => isPrime(BigInt(n)));
@@ -39,7 +40,7 @@ function RsaDemo() {
                     <PrimeSelect label="Prime q" value={q} onChange={setQ} />
                     <div className="modern-field">
                         <label htmlFor={eId}>Public exponent e</label>
-                        <input id={eId} type="number" className="modern-input" min={3} value={e} onChange={event => setE(Number(event.target.value) || 3)} />
+                        <NumberInput id={eId} min={3} value={e} onChange={setE} />
                     </div>
                 </div>
                 {keys.problem !== null ? (
@@ -59,7 +60,7 @@ function RsaDemo() {
                     <h2>Encrypt and decrypt a number</h2>
                     <div className="modern-field">
                         <label htmlFor={messageId}>Message (a number below {String(valid.n)})</label>
-                        <input id={messageId} type="number" className="modern-input" min={0} value={message} onChange={event => setMessage(Math.max(0, Number(event.target.value) || 0))} />
+                        <NumberInput id={messageId} min={0} value={message} onChange={setMessage} />
                     </div>
                     <ol className="modern-steps">
                         <li>Encrypt with the public key: c = m<sup>e</sup> mod n = {String(m)}<sup>{String(valid.e)}</sup> mod {String(valid.n)} = <strong>{String(c)}</strong></li>

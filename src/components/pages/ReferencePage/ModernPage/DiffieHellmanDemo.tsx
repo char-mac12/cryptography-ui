@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import NumberInput from './NumberInput';
 import { diffieHellman } from "../../../../cryptography/modern/diffieHellman";
 import { isPrime } from "../../../../cryptography/modern/rsa";
 import "./PaintMixing.css";
@@ -10,7 +11,7 @@ function NumberField({ label, value, onChange, max }: { label: string; value: nu
     return (
         <div className="modern-field">
             <label htmlFor={id}>{label}</label>
-            <input id={id} type="number" className="modern-input" min={1} max={max} value={value} onChange={event => onChange(Math.max(1, Math.min(max, Number(event.target.value) || 1)))} />
+            <NumberInput id={id} min={1} max={max} value={value} onChange={onChange} />
         </div>
     );
 }

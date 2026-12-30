@@ -122,7 +122,7 @@ function DetectorPage() {
     const { text: detectedText, result, pending } = useDetection(text);
     const hasText = detectedText.trim().length > 0;
 
-    const infoPanelText = "Paste a ciphertext and the detector tests it against every cipher and encoding in this guide. Encodings like Morse and Bacon are recognised by their symbols. For letter ciphers it brute-forces Caesar, Atbash, Affine and Rail Fence keys, solves Vigenère keys from the index of coincidence, breaks simple substitution ciphers by hill climbing, and checks structural clues for Playfair. Each attempt is ranked by how English the result reads.";
+    const infoPanelText = "Paste a ciphertext and the detector tests it against most of the ciphers and encodings in this guide. Encodings like Morse, Bacon and Base64, and symbol ciphers like ADFGVX, are recognised by their symbols. For letter ciphers it brute-forces Caesar, Atbash, Affine, Rail Fence and Scytale keys, solves Vigenère, Beaufort and Autokey keys from letter statistics, cracks 2×2 Hill and columnar transposition, breaks simple substitution by hill climbing, and checks structural clues for Playfair, Four-square and Bifid. Each attempt is ranked by how English the result reads. Machine ciphers like Enigma, and ciphers keyed by a book, leave no statistical fingerprint, so it can't spot those.";
 
     return (
         <section className="detector-page">

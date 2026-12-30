@@ -22,7 +22,8 @@ const confidence = (score: number) => Math.round(Math.max(0, Math.min(99, score)
 export function detectBeaufort(profile: LetterProfile): CipherPrediction | null {
     if (profile.letterCount < 30 || profile.ic >= MONO_IC + 0.005) return null;
     const crack = crackPolyalphabetic(profile.letters, "beaufort");
-    if (crack.keyLength < 2) return null;
+    // One repeated letter is a single reversed shift, which Affine covers.
+    if (crack.keyLength < 2 || new Set(crack.key).size === 1) return null;
     const decryption = beaufort(profile.text, crack.key);
     const score = calculateEnglishScore(decryption);
     if (score < READABLE_SCORE) return null;
