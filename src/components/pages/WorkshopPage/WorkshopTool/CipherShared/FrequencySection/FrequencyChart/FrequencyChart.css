@@ -67,3 +67,18 @@
 .frequency-column:hover .frequency-bar {
     background: var(--accent-hover);
 }
+/* Fixed label height, so the axis can line up with the bars' base. */
+.frequency-chart-row {
+    --axis-bottom: calc(1.2rem + 1px);
+}
+
+.frequency-column .frequency-bar-container {
+    flex: none;
+    height: calc(100% - 1.2rem);
+}
+
+.frequency-column > span {
+    flex: none;
+    height: 0.8rem;
+    line-height: 0.8rem;
+}

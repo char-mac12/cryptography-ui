@@ -1,0 +1,29 @@
+/* A row: the axis, then the plot, the same height. */
+.chart-with-axis {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.chart-with-axis > :last-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.chart-axis {
+    position: relative;
+    flex: 0 0 2.2rem;
+    /* Line the axis up with the bars' area, not the labels under them. */
+    margin-top: var(--axis-top, 0);
+    margin-bottom: var(--axis-bottom, 0);
+    color: var(--text-faint);
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    text-align: right;
+}
+
+.chart-axis span {
+    position: absolute;
+    right: 0;
+    transform: translateY(50%);
+    white-space: nowrap;
+}

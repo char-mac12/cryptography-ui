@@ -24,6 +24,8 @@
 .tool-muted {
     color: var(--text-muted);
     font-size: 0.8rem;
+    /* Notes often quote ciphertext, which has no spaces to wrap at. */
+    overflow-wrap: anywhere;
 }
 
 /* A scrollable table of conversions. */
