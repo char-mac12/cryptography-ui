@@ -47,3 +47,11 @@ describe('detecting more ciphers', () => {
         expect(best.primer).toBe('QUEEN')
     })
 })
+
+describe('no duplicate answers', () => {
+    it("doesn't also offer a Vigenère with a one-letter key for a Caesar text", () => {
+        const predictions = detectCipher(runCipher('encrypt', 'caesar' as never, TEXT, { shift: 7 })).predictions
+        expect(predictions[0].toolId).toBe('caesar')
+        expect(predictions.some(p => p.id === 'vigenere')).toBe(false)
+    })
+})

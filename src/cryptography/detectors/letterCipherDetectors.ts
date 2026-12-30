@@ -239,6 +239,12 @@ export function detectVigenere(profile: LetterProfile): CipherPrediction | null 
     });
     const best = bestBy(attempts, attempt => attempt.score).item;
 
+    // A key of one repeated letter (like "HH") is just a Caesar shift, which
+    // the Caesar detector already reports: listing it twice adds nothing.
+    if (new Set(best.key).size === 1) {
+        return null;
+    }
+
     // A solved key gives readable text; if it doesn't, it's still probably
     // polyalphabetic, so report it with lower confidence from the statistics.
     const readable = best.score >= READABLE_SCORE;

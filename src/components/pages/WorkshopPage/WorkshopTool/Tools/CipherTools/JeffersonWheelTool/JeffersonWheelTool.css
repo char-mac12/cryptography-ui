@@ -47,7 +47,9 @@
 
 .jefferson-disc .cipher,
 .jefferson-key.cipher {
-    background: color-mix(in srgb, var(--status-success) 22%, transparent);
+    /* A light tint, so the green text keeps 4.5:1 contrast in both themes
+       (22% fell to 4.0:1 in light mode in Safari). */
+    background: color-mix(in srgb, var(--status-success) 14%, transparent);
     color: var(--success-text);
 }
 

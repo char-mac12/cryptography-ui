@@ -83,3 +83,20 @@ describe('catalog filters', () => {
         expect(screen.getByRole('searchbox')).toHaveValue('')
     })
 })
+
+describe('catalog search', () => {
+    const search = async (q: string) => {
+        const { filterCatalog } = await import('../../components/pages/ToolCatalogPage/catalogFilters')
+        return filterCatalog(catalog as never, { q, difficulty: [], status: [], category: '', visualisation: false } as never).map(tool => tool.id)
+    }
+
+    it('ignores accents, so vigenere finds Vigenère', async () => {
+        expect(await search('vigenere')).toContain('vigenere')
+        expect(await search('VIGENERE')).toContain('vigenere')
+    })
+
+    it('searches the origin line and description', async () => {
+        expect(await search('1918')).toContain('adfgvx')
+        expect(await search('world war ii')).toContain('enigma')
+    })
+})
