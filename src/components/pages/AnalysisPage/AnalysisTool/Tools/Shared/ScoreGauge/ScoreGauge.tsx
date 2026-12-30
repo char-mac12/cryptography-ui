@@ -4,10 +4,12 @@ interface ScoreGaugeProps {
     /** Score from 0 to 100. */
     value: number;
     bands: { upTo: number; label: string }[];
+    /** Names the gauge for screen readers. */
+    label?: string;
 }
 
 /** A 0–100 horizontal gauge with labelled bands, e.g. "Random" to "English". */
-function ScoreGauge({ value, bands }: ScoreGaugeProps) {
+function ScoreGauge({ value, bands, label = 'Score' }: ScoreGaugeProps) {
     const clamped = Math.max(0, Math.min(100, value));
     const active = bands.find(band => clamped <= band.upTo) ?? bands[bands.length - 1];
 
@@ -16,6 +18,7 @@ function ScoreGauge({ value, bands }: ScoreGaugeProps) {
             <div
                 className="score-gauge-track"
                 role="meter"
+                aria-label={label}
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={Math.round(clamped)}

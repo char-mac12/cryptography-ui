@@ -1,14 +1,20 @@
 import AxeBuilder from '@axe-core/playwright'
+import fs from 'fs'
 import { test, expect, visibleTextareas } from './fixtures'
 
 // Every page, in both themes, checked against WCAG 2.1 A and AA with axe.
-const PAGES = [
+const LISTED = [
     '/catalog', '/workshop/caesar', '/workshop/vigenere', '/workshop/playfair', '/workshop/enigma',
     '/workshop/morse', '/workshop/autokey', '/workshop/beaufort', '/workshop/keyword-substitution', '/workshop/scytale', '/workshop/hill', '/workshop/bifid', '/workshop/four-square', '/workshop/adfgvx', '/workshop/pigpen', '/workshop/semaphore', '/workshop/rail-fence',
     '/analysis/overview', '/analysis/frequency-analysis', '/analysis/index-of-coincidence',
     '/analysis/kasiski-examination', '/detector', '/puzzles', '/puzzles/first-steps', '/learn', '/learn/first-codebreak', '/learn/beyond-one-alphabet', '/learn/how-enigma-fell', '/learn/babington-plot', '/learn/kryptos-k2', '/reference/timeline',
     '/reference/glossary', '/reference/tables', '/reference/modern/one-time-pad', '/reference/modern/diffie-hellman', '/reference/modern/rsa', '/reference/modern/hashing',
 ]
+
+// Plus every workshop tool and analysis, so a new one is checked automatically.
+const toolIds = [...fs.readFileSync('src/components/pages/WorkshopPage/WorkshopTool/availableTools.ts', 'utf8').matchAll(/^\s+"([a-z0-9-]+)",/gm)].map(m => `/workshop/${m[1]}`)
+const analysisIds = [...fs.readFileSync('src/data/analysis.ts', 'utf8').matchAll(/id: "([a-z0-9-]+)"/g)].map(m => `/analysis/${m[1]}`)
+const PAGES = [...new Set([...LISTED, ...toolIds, ...analysisIds])]
 
 for (const theme of ['dark', 'light'] as const) {
     for (const route of PAGES) {

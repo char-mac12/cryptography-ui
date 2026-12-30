@@ -70,7 +70,8 @@ function PolyalphabeticCrack({ ciphertext, kind, onUse }: Props) {
                             >
                                 <span className="poly-plot" aria-hidden="true">
                                     <span className="poly-bar" style={{ height: `${height(score.ic)}%` }}>
-                                        <span className="poly-value">{score.ic.toFixed(3).slice(1)}</span>
+                                        {/* Drawn by CSS from data-value, so it isn't part of the button's visible text, which must match its label. */}
+                                        <span className="poly-value" data-value={score.ic.toFixed(3).slice(1)} />
                                     </span>
                                 </span>
                                 <span className="poly-length-label">{score.length}</span>

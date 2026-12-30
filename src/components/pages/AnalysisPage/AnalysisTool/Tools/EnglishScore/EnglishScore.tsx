@@ -52,6 +52,7 @@ function EnglishScore() {
             >
                 {hasResults && (
                     <ScoreGauge
+                        label="English score"
                         value={result.overallScore}
                         bands={[
                             { upTo: 40, label: "Not English" },

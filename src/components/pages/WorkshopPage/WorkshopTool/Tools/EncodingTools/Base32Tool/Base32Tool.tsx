@@ -26,7 +26,7 @@ function Base32Tool() {
                 {groups.length === 0 ? (
                     <p className="tool-muted">Enter some text to see how it is split into 5-bit groups.</p>
                 ) : (
-                    <div className="tool-table-wrap">
+                    <div className="tool-table-wrap" tabIndex={0} role="region" aria-label="Base32 groups (scrolls sideways on small screens)">
                         <table className="tool-table">
                             <thead>
                                 <tr><th>Bytes</th><th>Bits</th><th>5-bit values</th><th>Output</th></tr>

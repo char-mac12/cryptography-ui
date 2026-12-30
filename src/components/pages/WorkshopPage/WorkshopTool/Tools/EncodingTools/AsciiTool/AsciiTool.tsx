@@ -56,7 +56,7 @@ function AsciiTool() {
                 {characters.length === 0 ? (
                     <p className="tool-muted">Enter some text to see each character's code.</p>
                 ) : (
-                    <div className="tool-table-wrap">
+                    <div className="tool-table-wrap" tabIndex={0} role="region" aria-label="Character codes (scrolls sideways on small screens)">
                         <table className="tool-table">
                             <thead>
                                 <tr><th>Character</th><th>Decimal</th><th>Hex</th><th>Binary</th></tr>

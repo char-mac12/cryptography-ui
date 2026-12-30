@@ -26,7 +26,7 @@ function UrlEncodingTool() {
                 {characters.length === 0 ? (
                     <p className="tool-muted">Enter some text to see how each character is encoded.</p>
                 ) : (
-                    <div className="tool-table-wrap">
+                    <div className="tool-table-wrap" tabIndex={0} role="region" aria-label="Encoded characters (scrolls sideways on small screens)">
                         <table className="tool-table">
                             <thead>
                                 <tr><th>Character</th><th>UTF-8 bytes (hex)</th><th>Encoded</th></tr>

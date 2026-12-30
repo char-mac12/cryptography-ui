@@ -24,7 +24,7 @@ function Grid({ title, text, keyword }: { title: string; text: string; keyword: 
     return (
         <section className="tool-section">
             <ToolHeader title={title} />
-            <div className="tool-table-wrap columnar-grid-wrap">
+            <div className="tool-table-wrap columnar-grid-wrap" tabIndex={0} role="region" aria-label="Transposition grid (scrolls sideways on small screens)">
                 <table className="tool-table columnar-grid">
                     <thead>
                         <tr>{[...key].map((char, column) => <th key={column}>{char}</th>)}</tr>

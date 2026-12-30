@@ -55,7 +55,7 @@ function BaudotTool() {
 
             <section className="tool-section">
                 <ToolHeader title="Letters and Figures" />
-                <div className="tool-table-wrap">
+                <div className="tool-table-wrap" tabIndex={0} role="region" aria-label="Baudot codes (scrolls sideways on small screens)">
                     <table className="tool-table">
                         <thead>
                             <tr><th>Code</th><th>Letters</th><th>Figures</th></tr>
