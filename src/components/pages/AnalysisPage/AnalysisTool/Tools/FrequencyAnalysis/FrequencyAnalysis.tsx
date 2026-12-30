@@ -70,6 +70,7 @@ function FrequencyAnalysis() {
                                 Object.entries(observed).map(([l, v]) => [l, Number(v.toFixed(1))])
                             )}
                             expected={ENGLISH_PERCENTAGES}
+                            unit="%"
                         />
                     </section>
 

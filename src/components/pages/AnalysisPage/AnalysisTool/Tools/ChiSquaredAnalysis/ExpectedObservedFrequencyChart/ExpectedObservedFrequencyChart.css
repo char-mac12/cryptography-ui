@@ -98,3 +98,8 @@
 .expected-marker {
     background: var(--chart-expected);
 }
+/* The bars' area: below the top padding, above the 1.5rem labels. */
+.expected-observed-row {
+    --axis-top: 1rem;
+    --axis-bottom: calc(1.5rem + 1px);
+}

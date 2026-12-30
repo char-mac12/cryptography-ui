@@ -1,13 +1,18 @@
+import ChartAxis from '../../../../../Shared/ChartAxis/ChartAxis';
+import { niceMax } from '../../../../../Shared/ChartAxis/niceMax';
 import './ExpectedObservedFrequencyChart.css';
 
 type ExpectedObservedFrequencyChartProps = {
     observed: Record<string, number>;
     expected: Record<string, number>;
+    /** Added after axis values, e.g. "%". */
+    unit?: string;
 };
 
 function ExpectedObservedFrequencyChart({
     observed,
-    expected
+    expected,
+    unit = ''
 }: ExpectedObservedFrequencyChartProps) {
 
     const letters = Array.from(
@@ -15,7 +20,7 @@ function ExpectedObservedFrequencyChart({
         (_, i) => String.fromCharCode(65 + i)
     );
 
-    const maxValue = Math.max(
+    const maxValue = niceMax(Math.max(
         ...letters.map((letter) =>
             Math.max(
                 observed[letter] || 0,
@@ -23,7 +28,7 @@ function ExpectedObservedFrequencyChart({
             )
         ),
         1
-    );
+    ));
 
     return (
         <div className="expected-observed-frequency-chart">
@@ -45,6 +50,8 @@ function ExpectedObservedFrequencyChart({
                 </tbody>
             </table>
 
+            <div className="chart-with-axis expected-observed-row">
+            <ChartAxis max={maxValue} unit={unit} />
             <div className="expected-observed-histogram" aria-hidden="true">
                 {letters.map((letter) => {
                     const observedValue =
@@ -91,6 +98,7 @@ function ExpectedObservedFrequencyChart({
                         </div>
                     );
                 })}
+            </div>
             </div>
 
             <div className="expected-observed-legend">

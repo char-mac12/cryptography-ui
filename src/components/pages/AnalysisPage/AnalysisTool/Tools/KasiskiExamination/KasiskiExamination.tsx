@@ -14,6 +14,13 @@ import '../Shared/analysisLayout.css';
 
 const MAX_FACTOR = 20;
 
+/** A long list cut to its first few numbers: a sequence repeated n times has n(n−1)/2 distances. */
+function shortList(values: number[], limit = 12): string {
+    return values.length <= limit
+        ? values.join(", ")
+        : `${values.slice(0, limit).join(", ")} … (${values.length - limit} more)`;
+}
+
 function KasiskiExamination() {
     const [text, setText] = useAnalysisText();
     useHandoff("kasiski-examination", handoff => setText(handoff.text));
@@ -91,8 +98,8 @@ function KasiskiExamination() {
                             rowKeys={report.sequences.map(s => s.sequence)}
                             rows={report.sequences.map(s => [
                                 s.sequence,
-                                s.positions.join(", "),
-                                s.distances.join(", "),
+                                shortList(s.positions),
+                                shortList(s.distances),
                                 s.factors.join(", ") || "—",
                             ])}
                         />

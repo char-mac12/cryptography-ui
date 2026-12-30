@@ -1,3 +1,5 @@
+import ChartAxis from '../../../../../Shared/ChartAxis/ChartAxis'
+import { niceMax } from '../../../../../Shared/ChartAxis/niceMax'
 import './FrequencyChart.css'
 
 type FrequencyChartProps = {
@@ -28,6 +30,8 @@ function FrequencyChart({ title, text }: FrequencyChartProps) {
         ...Object.values(counts),
         1
     );
+    // Bars are scaled to a round percentage, shown on the axis.
+    const top = niceMax(total === 0 ? 1 : (maxCount / total) * 100);
 
     return (
         <div className="frequency-chart">
@@ -53,13 +57,15 @@ function FrequencyChart({ title, text }: FrequencyChartProps) {
                 </tbody>
             </table>
 
+            <div className="chart-with-axis frequency-chart-row">
+            <ChartAxis max={top} unit="%" />
             <div className="frequency-histogram" aria-hidden="true">
                 {letters.map((letter) => {
                     const count = counts[letter] || 0;
-                    const height = (count / maxCount) * 100;
                     const percentage = total === 0
                         ? 0
                         : (count / total) * 100;
+                    const height = (percentage / top) * 100;
 
                     return (
                         <div 
@@ -80,6 +86,7 @@ function FrequencyChart({ title, text }: FrequencyChartProps) {
                         </div>
                     )
                 })}
+            </div>
             </div>
         </div>
     )
