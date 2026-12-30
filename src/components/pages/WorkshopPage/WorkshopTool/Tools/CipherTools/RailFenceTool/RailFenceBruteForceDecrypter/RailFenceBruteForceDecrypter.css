@@ -10,12 +10,15 @@
 .brute-force-parameters {
     margin-bottom: 1.5rem;
     display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
 }
 
 .rail-fence-brute-force table {
     width: 100%;
     border-collapse: collapse;
+    /* Long decryptions have no spaces to wrap at: let them break anywhere. */
+    table-layout: fixed;
 }
 
 .rail-fence-brute-force th {
@@ -34,9 +37,11 @@
 .rail-fence-brute-force td {
     color: var(--text-body);
     padding: 0.1rem 0;
+    overflow-wrap: anywhere;
 }
 
 /* Rail number */
+.rail-fence-brute-force th:first-child,
 .rail-fence-brute-force td:first-child {
     width: 80px;
 
