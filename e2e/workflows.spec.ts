@@ -148,3 +148,10 @@ test('number boxes in the modern demos can be cleared and retyped', async ({ pag
         await expect(box).toHaveValue('17')
     }
 })
+
+test('a historical Enigma message opens the machine with its settings', async ({ page }) => {
+    await page.goto('#/learn/barbarossa')
+    await page.getByRole('link', { name: /Enigma machine/ }).first().click()
+    await expect(page).toHaveURL(/#\/workshop\/enigma$/)
+    await expect(page.locator('main')).toContainText('AUFKL XABTE ILUNG')
+})
