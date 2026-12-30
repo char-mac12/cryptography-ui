@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { HISTORICAL_MESSAGES, HISTORICAL_PLAINTEXTS, findLessonOrMessage, siblingsOf } from '../../data/historicalMessages'
+import { GOLD_BUG_SYMBOLS, HISTORICAL_MESSAGES, HISTORICAL_PLAINTEXTS, findLessonOrMessage, siblingsOf } from '../../data/historicalMessages'
+import { decryptPlayfair } from '../../cryptography/ciphers/playfair'
 import { LEARNING_PATHS, type LessonStep } from '../../data/lessons'
 import { AVAILABLE_TOOL_IDS } from '../../components/pages/WorkshopPage/WorkshopTool/availableTools'
 import { analyses } from '../../data/analysis'
@@ -71,5 +72,27 @@ describe('historical messages', () => {
         expect(prediction.id).toBe('columnar-transposition')
         expect(prediction.key).toMatch(/^7 columns/)
         expect(normaliseText(prediction.decryption ?? '')).toContain('CANYOUSEEANYTHING')
+    })
+
+    it("Gold-Bug: Poe's counts are right, and the solver reads Kidd's directions", () => {
+        const count = (needle: string) => GOLD_BUG_SYMBOLS.split(needle).length - 1
+        expect(count('8')).toBe(33)
+        expect(count(';48')).toBe(7)
+        const text = textOf('gold-bug')
+        const counts = getLetterFrequencies(text)
+        expect(Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0]).toBe(answer(step('gold-bug', 'count')))
+        expect(normaliseText(solveSubstitution(text).plaintext)).toContain('DEATHSHEAD')
+    })
+
+    it('Barbarossa: the documented settings give the original German', () => {
+        const plain = HISTORICAL_PLAINTEXTS['barbarossa']
+        expect(plain.replace(/ /g, '')).toMatch(/^AUFKLXABTEILUNGXVONXKURTINOWAXKURTINOWAXNORDWESTL/)
+        expect(plain.replace(/ /g, '')).toContain('UMXEINSAQTDREINULLXUHR')
+    })
+
+    it('PT-109: the key reads the message, with TT coming out as SS', () => {
+        const plain = decryptPlayfair(textOf('pt-109'), 'ROYAL NEW ZEALAND NAVY')
+        expect(plain).toContain('CREWOFTWELVE')
+        expect(plain).toContain('BLACKESSSTRAIT')
     })
 })

@@ -3,7 +3,7 @@ import { test, expect } from './fixtures'
 const ROUTES = [
     '/', '/catalog', '/workshop/caesar', '/workshop/vigenere', '/workshop/playfair', '/workshop/enigma',
     '/workshop/rail-fence', '/workshop/pigpen', '/workshop/semaphore', '/analysis/frequency-analysis',
-    '/analysis/index-of-coincidence', '/analysis/kasiski-examination', '/detector', '/puzzles', '/puzzles/first-steps', '/learn', '/learn/first-codebreak', '/learn/beyond-one-alphabet', '/learn/how-enigma-fell', '/learn/babington-plot', '/learn/kryptos-k2',
+    '/analysis/index-of-coincidence', '/analysis/kasiski-examination', '/detector', '/puzzles', '/puzzles/first-steps', '/learn', '/learn/first-codebreak', '/learn/beyond-one-alphabet', '/learn/how-enigma-fell', '/learn/babington-plot', '/learn/kryptos-k2', '/learn/gold-bug', '/learn/barbarossa', '/learn/pt-109',
     '/reference/timeline', '/reference/glossary', '/reference/tables',
 ]
 

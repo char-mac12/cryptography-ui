@@ -32,10 +32,36 @@ function replaceAt<T>(values: Triple<T>, index: number, value: T): Triple<T> {
     return next;
 }
 
+const letterIndexes = (text: string): Triple<number> | null => {
+    const letters = text.toUpperCase().replace(/[^A-Z]/g, '');
+    return letters.length === 3 ? [...letters].map(letter => letter.charCodeAt(0) - 65) as Triple<number> : null;
+};
+
+/**
+ * Settings handed over with a message (e.g. from a historical message):
+ * rotors "II IV V", reflector "B", rings "BUL", positions "BLA" and plugboard
+ * pairs. Anything missing or unknown keeps the default.
+ */
+function settingsFromParams(params?: Record<string, string | number>): EnigmaSettings | null {
+    if (!params) return null;
+    const rotors = String(params.rotors ?? '').split(/\s+/).filter(name => name in ROTORS);
+    return {
+        rotors: rotors.length === 3 ? rotors as Triple<string> : DEFAULT_ENIGMA_SETTINGS.rotors,
+        reflector: String(params.reflector ?? '') in REFLECTORS ? String(params.reflector) : DEFAULT_ENIGMA_SETTINGS.reflector,
+        rings: letterIndexes(String(params.rings ?? '')) ?? DEFAULT_ENIGMA_SETTINGS.rings,
+        positions: letterIndexes(String(params.positions ?? '')) ?? DEFAULT_ENIGMA_SETTINGS.positions,
+        plugboard: typeof params.plugboard === 'string' ? params.plugboard : DEFAULT_ENIGMA_SETTINGS.plugboard,
+    };
+}
+
 function EnigmaTool() {
     const [settings, setSettings] = usePersistentState<EnigmaSettings>("enigma.settings", DEFAULT_ENIGMA_SETTINGS);
     const [input, setInput] = usePersistentState("enigma.input", "");
-    useHandoff("enigma", handoff => setInput(handoff.text));
+    useHandoff("enigma", handoff => {
+        setInput(handoff.text);
+        const next = settingsFromParams(handoff.params);
+        if (next) setSettings(next);
+    });
 
     const run = runEnigma(input, settings, 200);
     const lastPath = run.paths[run.paths.length - 1];
