@@ -8,6 +8,8 @@ import {
     type Rails,
     readRailsByRowAsList,
 } from "../../../../../../../../cryptography/ciphers/railFence";
+import { useCallback, useRef, useState } from "react";
+import { NARROW_WIDTH, columnsPerBlock } from './railBlocks'
 import './RailFenceVisualisation.css'
 
 type RailFenceVisualisationProps = {
@@ -17,28 +19,62 @@ type RailFenceVisualisationProps = {
     rails: number;
 };
 
-function RailGrid({ rails }: { rails: Rails }) {
+/** The container's width, kept up to date as it resizes. */
+function useWidth(): [(element: HTMLDivElement | null) => void, number] {
+    const [width, setWidth] = useState(0);
+    const observer = useRef<ResizeObserver | null>(null);
+    const ref = useCallback((element: HTMLDivElement | null) => {
+        observer.current?.disconnect();
+        if (!element) return;
+        setWidth(element.clientWidth);
+        if (typeof ResizeObserver === "undefined") return;
+        observer.current = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
+        observer.current.observe(element);
+    }, []);
+    return [ref, width];
+}
+
+/**
+ * The zig-zag, wrapped onto new blocks when it's wider than the space, so
+ * long messages stay readable. Blocks break after a whole zig-zag, so each
+ * one starts on the top rail just as the first does.
+ */
+function RailGrid({ rails, firstBlockOnly = false }: { rails: Rails; firstBlockOnly?: boolean }) {
+    const [ref, width] = useWidth();
+    const total = rails[0]?.length ?? 0;
+    const perBlock = width > 0 ? columnsPerBlock(width, rails.length, total) : total;
+    const allStarts = Array.from({ length: Math.ceil(total / perBlock) }, (_, i) => i * perBlock);
+    const starts = firstBlockOnly ? allStarts.slice(0, 1) : allStarts;
+    const narrow = width > 0 && width < NARROW_WIDTH;
+
     return (
-        <div className="rail-fence-grid">
-            {rails.map((rail, railIndex) => (
-                <div
-                    className="rail-fence-row"
-                    key={railIndex}
-                >
-                    {rail.map((character, columnIndex) => (
-                        <div
-                            className={
-                                character === null
-                                    ? "rail-fence-cell empty"
-                                    : "rail-fence-cell"
-                            }
-                            key={columnIndex}
-                        >
-                            {character}
-                        </div>
-                    ))}
+        <div className={`rail-fence-blocks${narrow ? " narrow" : ""}`} ref={ref}>
+            {starts.map(start => (
+                <div className="rail-fence-block" key={start}>
+                    {allStarts.length > 1 && !firstBlockOnly && (
+                        <span className="rail-fence-block-label">
+                            Letters {start + 1}–{Math.min(total, start + perBlock)}
+                        </span>
+                    )}
+                    <div className="rail-fence-grid">
+                        {rails.map((rail, railIndex) => (
+                            <div className="rail-fence-row" key={railIndex}>
+                                {rail.slice(start, start + perBlock).map((character, offset) => (
+                                    <div
+                                        className={character === null ? "rail-fence-cell empty" : "rail-fence-cell"}
+                                        key={start + offset}
+                                    >
+                                        {character}
+                                    </div>
+                                ))}
+                            </div>
+                        ))}
+                    </div>
                 </div>
             ))}
+            {firstBlockOnly && allStarts.length > 1 && (
+                <p className="rail-fence-block-label">The same pattern repeats for all {total} letters.</p>
+            )}
         </div>
     );
 }
@@ -148,6 +184,7 @@ function RailFenceVisualisation({
 
                 <RailGrid
                     rails={emptyRails}
+                    firstBlockOnly
                 />
             </div>
 
