@@ -31,9 +31,10 @@ function PolyalphabeticCrack({ ciphertext, kind, onUse }: Props) {
         [ciphertext, kind, length, automatic, enough],
     );
 
-    // Bars run from random text (0) to the higher of English and the best column (full height).
+    // Bars run from random text (the bottom) to the higher of English and the best column (full height).
+    // Starting at zero would squash every bar into the top quarter, where the differences don't show.
     const top = Math.max(ENGLISH_IC, ...scores.map(score => score.ic)) + 0.004;
-    const height = (ic: number) => Math.max(3, ((ic - RANDOM_IC) / (top - RANDOM_IC)) * 100);
+    const height = (ic: number) => Math.max(0, ((ic - RANDOM_IC) / (top - RANDOM_IC)) * 100);
     const reverse = kind === 'beaufort' ? ' (Beaufort reverses the shift: plain = key − cipher)' : '';
 
     return (
@@ -49,6 +50,13 @@ function PolyalphabeticCrack({ ciphertext, kind, onUse }: Props) {
                 <>
                     <h3 className="poly-step">1. Key length</h3>
                     <p className="tool-muted">Split the text into columns for each possible key length. When the length is right, each column is ordinary shifted English, so its index of coincidence jumps towards English ({ENGLISH_IC.toFixed(3)}). Multiples of the real length score well too, so the shortest high bar is the best guess. Click a bar to try another length.</p>
+                    <p className="tool-muted poly-scale-note">The scale starts at {RANDOM_IC.toFixed(3)}, what random letters score, not at zero, so that the differences show up.</p>
+                    <div className="poly-chart">
+                    <div className="poly-axis" aria-hidden="true">
+                        <span style={{ bottom: `${height(ENGLISH_IC)}%` }}>{ENGLISH_IC.toFixed(3)}</span>
+                        <span style={{ bottom: `${height((ENGLISH_IC + RANDOM_IC) / 2)}%` }}>{((ENGLISH_IC + RANDOM_IC) / 2).toFixed(3)}</span>
+                        <span style={{ bottom: '0%' }}>{RANDOM_IC.toFixed(3)}</span>
+                    </div>
                     <div className="poly-lengths" role="group" aria-label="Key length">
                         {scores.map(score => (
                             <button
@@ -57,13 +65,19 @@ function PolyalphabeticCrack({ ciphertext, kind, onUse }: Props) {
                                 className={score.length === result.keyLength ? 'poly-length chosen' : 'poly-length'}
                                 aria-pressed={score.length === result.keyLength}
                                 aria-label={`Key length ${score.length}, column IC ${score.ic.toFixed(3)}`}
+                                title={`Key length ${score.length}: column IC ${score.ic.toFixed(3)}`}
                                 onClick={() => setChosenLength(score.length)}
                             >
-                                <span className="poly-plot" aria-hidden="true"><span className="poly-bar" style={{ height: `${height(score.ic)}%` }} /></span>
+                                <span className="poly-plot" aria-hidden="true">
+                                    <span className="poly-bar" style={{ height: `${height(score.ic)}%` }}>
+                                        <span className="poly-value">{score.ic.toFixed(3).slice(1)}</span>
+                                    </span>
+                                </span>
                                 <span className="poly-length-label">{score.length}</span>
                             </button>
                         ))}
                         <span className="poly-english" style={{ top: `calc(var(--poly-plot-height) * ${1 - height(ENGLISH_IC) / 100})` }} aria-hidden="true">English</span>
+                    </div>
                     </div>
 
                     <h3 className="poly-step">2. Solve each column</h3>
