@@ -8,15 +8,18 @@ interface DataTableProps {
     rowKeys?: string[];
     /** Shown instead of the table when there are no rows. */
     emptyMessage?: string;
+    /** Names the scrolling box for screen readers. */
+    label?: string;
 }
 
-function DataTable({ headers, rows, rowKeys, emptyMessage }: DataTableProps) {
+function DataTable({ headers, rows, rowKeys, emptyMessage, label = 'Results table' }: DataTableProps) {
     if (rows.length === 0 && emptyMessage) {
         return <p className="data-table-empty">{emptyMessage}</p>;
     }
 
+    // Focusable, so keyboard users can scroll it when it overflows.
     return (
-        <div className="data-table-wrapper">
+        <div className="data-table-wrapper" tabIndex={0} role="region" aria-label={label}>
             <table className="data-table">
                 <thead>
                     <tr>

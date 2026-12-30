@@ -65,6 +65,10 @@
     transform: translateY(50%);
 }
 
+.poly-value::after {
+    content: attr(data-value);
+}
+
 .poly-value {
     position: absolute;
     bottom: 100%;

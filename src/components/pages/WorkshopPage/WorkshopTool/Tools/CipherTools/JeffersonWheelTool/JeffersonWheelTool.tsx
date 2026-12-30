@@ -63,7 +63,7 @@ function JeffersonWheelTool() {
                     <p className="tool-muted">Enter a message to set the discs.</p>
                 ) : (
                     <>
-                        <div className="jefferson-wheel" role="img" aria-label={`Discs set to the message, with the ciphertext ${offset} rows below`}>
+                        <div className="jefferson-wheel" tabIndex={0} role="img" aria-label={`Discs set to the message, with the ciphertext ${offset} rows below`}>
                             {letters.map((letter, i) => {
                                 const disc = order[i % order.length];
                                 return (

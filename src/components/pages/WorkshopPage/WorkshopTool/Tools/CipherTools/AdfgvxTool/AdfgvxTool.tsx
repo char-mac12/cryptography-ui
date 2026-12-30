@@ -22,7 +22,7 @@ function Grid({ grid }: { grid: AdfgvxGrid }) {
     const shown = grid.rows.slice(0, GRID_ROWS);
     return (
         <>
-            <div className="tool-table-wrap adfgvx-grid-wrap">
+            <div className="tool-table-wrap adfgvx-grid-wrap" tabIndex={0} role="region" aria-label="Transposition grid (scrolls sideways on small screens)">
                 <table className="tool-table adfgvx-grid" aria-label="Transposition grid">
                     <thead>
                         <tr>{grid.header.map((char, column) => <th key={column} scope="col">{char}</th>)}</tr>

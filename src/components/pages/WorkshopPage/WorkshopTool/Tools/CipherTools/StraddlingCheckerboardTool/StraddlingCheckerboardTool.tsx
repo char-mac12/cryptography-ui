@@ -58,7 +58,7 @@ function StraddlingCheckerboardTool() {
 
             <section className="tool-section">
                 <ToolHeader title="The Checkerboard" />
-                <div className="tool-table-wrap">
+                <div className="tool-table-wrap" tabIndex={0} role="region" aria-label="Checkerboard (scrolls sideways on small screens)">
                     <table className="tool-table checkerboard">
                         <thead>
                             <tr><th aria-label="Row" />{DIGITS.map(d => <th key={d}>{d}</th>)}</tr>

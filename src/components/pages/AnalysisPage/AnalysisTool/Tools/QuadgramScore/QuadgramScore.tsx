@@ -72,6 +72,7 @@ function QuadgramScore() {
                 {hasResults && (
                     <>
                         <ScoreGauge
+                            label="Quadgram score"
                             value={toPercent(score)}
                             bands={[
                                 { upTo: 40, label: "Random" },

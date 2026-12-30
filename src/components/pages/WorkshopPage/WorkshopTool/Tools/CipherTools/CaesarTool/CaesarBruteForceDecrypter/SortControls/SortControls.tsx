@@ -1,4 +1,4 @@
-import type { ChangeEvent } from "react";
+import { useId, type ChangeEvent } from "react";
 
 interface SortControlsProps {
     sortBy: 'score' | 'shift';
@@ -6,14 +6,15 @@ interface SortControlsProps {
 }
 
 function SortControls({ sortBy, onSortChange }: SortControlsProps) {
+    const id = useId();
     const handleChange = (e: ChangeEvent<HTMLSelectElement>) => {
         onSortChange(e.target.value as 'score' | 'shift');
     };
 
     return (
         <div className="sort-controls" style={{ marginBottom: '1rem' }}>
-            <label style={{ marginRight: '0.5rem' }}>Sort by:</label>
-            <select value={sortBy} onChange={handleChange}>
+            <label htmlFor={id} style={{ marginRight: '0.5rem' }}>Sort by:</label>
+            <select id={id} value={sortBy} onChange={handleChange}>
                 <option value="score">Fitness Score (Best Match First)</option>
                 <option value="shift">Shift Order (0 - 25)</option>
             </select>

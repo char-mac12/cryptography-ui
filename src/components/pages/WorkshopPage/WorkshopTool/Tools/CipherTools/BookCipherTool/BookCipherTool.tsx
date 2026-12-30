@@ -69,7 +69,7 @@ function BookCipherTool() {
             <section className="tool-section">
                 <ToolHeader title="Numbered Words" />
                 <p className="tool-muted">Words used by the current message are highlighted.</p>
-                <div className="book-words">
+                <div className="book-words" tabIndex={0} role="region" aria-label="Numbered words of the key text (scrolls sideways on small screens)">
                     {words.slice(0, SHOWN_WORDS).map((word, index) => (
                         <span key={index} className={used.has(index + 1) ? 'book-word used' : 'book-word'}>
                             <sup>{index + 1}</sup>{word}

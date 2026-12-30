@@ -67,7 +67,7 @@ function ColumnarTool() {
                     <p className="tool-muted">Enter a message to see it written under the keyword.</p>
                 ) : (
                     <>
-                        <div className="tool-table-wrap columnar-grid-wrap">
+                        <div className="tool-table-wrap columnar-grid-wrap" tabIndex={0} role="region" aria-label="Columnar grid (scrolls sideways on small screens)">
                             <table className="tool-table columnar-grid">
                                 <thead>
                                     <tr>{key.split('').map((char, column) => <th key={column}>{char}</th>)}</tr>
