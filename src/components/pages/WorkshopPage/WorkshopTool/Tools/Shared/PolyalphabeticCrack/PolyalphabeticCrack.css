@@ -31,9 +31,64 @@
     align-items: flex-end;
     width: 100%;
     height: var(--poly-plot-height);
+    border-bottom: 1px solid var(--border-strong);
+}
+
+/* The chart: a value axis on the left, then the bars. */
+.poly-chart {
+    --poly-plot-height: 7rem;
+    display: flex;
+    gap: 0.4rem;
+    max-width: 40rem;
+    /* Room above the tallest bar for its value. */
+    padding-top: 1rem;
+}
+
+.poly-chart .poly-lengths {
+    flex: 1;
+    min-width: 0;
+}
+
+.poly-axis {
+    position: relative;
+    flex: 0 0 2.6rem;
+    height: var(--poly-plot-height);
+    color: var(--text-faint);
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    text-align: right;
+}
+
+.poly-axis span {
+    position: absolute;
+    right: 0;
+    transform: translateY(50%);
+}
+
+.poly-value {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding-bottom: 0.1rem;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    white-space: nowrap;
+}
+
+.poly-length.chosen .poly-value {
+    color: var(--accent-primary);
+    font-weight: 700;
+}
+
+.poly-scale-note {
+    font-size: 0.75rem;
 }
 
 .poly-bar {
+    position: relative;
+    min-height: 2px;
     width: 100%;
     background: var(--border-strong);
     transition: background 0.15s;
@@ -116,4 +171,19 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.8rem;
+}
+
+/* Phones: twelve values don't fit side by side, so show only the chosen one. */
+@media (max-width: 520px) {
+    .poly-value {
+        display: none;
+    }
+
+    .poly-length.chosen .poly-value {
+        display: block;
+    }
+
+    .poly-chart {
+        padding-right: 0.5rem;
+    }
 }
